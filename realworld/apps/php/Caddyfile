@@ -1,0 +1,17 @@
+{
+	frankenphp {
+		worker {
+			file /app/index.php
+			num 8
+		}
+	}
+	admin off
+}
+
+:8000 {
+	root * /app
+	log {
+		level ERROR
+	}
+	php_server
+}

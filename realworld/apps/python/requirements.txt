@@ -1,0 +1,10 @@
+aiohttp
+asyncpg
+redis
+bcrypt
+argon2-cffi
+boto3
+PyJWT
+grpcio
+protobuf
+strawberry-graphql

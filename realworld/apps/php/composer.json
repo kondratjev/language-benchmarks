@@ -1,0 +1,12 @@
+{
+  "require": {
+    "aws/aws-sdk-php": "^3.370",
+    "firebase/php-jwt": "^7.3",
+    "guzzlehttp/guzzle": "^7.9",
+    "webonyx/graphql-php": "^15.54"
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}

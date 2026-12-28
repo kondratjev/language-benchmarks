@@ -1,0 +1,14 @@
+FROM oven/bun:1-alpine AS build
+WORKDIR /app
+COPY package.json ./
+RUN bun install --production
+COPY server.ts http.ts db.ts cache.ts auth.ts media.ts compute.ts qr.ts kdf.ts grpc.ts graphql.ts ./
+RUN bun compile --trim --no-compile-function-source --obfuscate server.ts --outfile server
+
+FROM alpine:3.20
+RUN apk add --no-cache libstdc++ libgcc ca-certificates
+WORKDIR /app
+COPY --from=build /app/server /app/server
+COPY events.proto ./
+EXPOSE 8000 8001
+CMD ["sh", "-c", "./server & ./server & wait"]

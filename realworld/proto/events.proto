@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package bench.events;
+
+option go_package = "rwgo/events;events";
+
+// Server-streaming tick events: Subscribe sends tick 0 immediately,
+// then one TickEvent every 250 ms until the client cancels.
+service EventStream {
+  rpc Subscribe(SubscribeRequest) returns (stream TickEvent);
+  rpc Unary(UnaryRequest) returns (UnaryResponse);
+  rpc Upload(stream Chunk) returns (UploadSummary);
+}
+
+message SubscribeRequest {}
+
+message TickEvent {
+  int64 tick = 1;
+}
+
+// Unary call: result = id * 31 + n (computed by server).
+message UnaryRequest {
+  int64 id = 1;
+  int64 n = 2;
+}
+
+message UnaryResponse {
+  int64 id = 1;
+  int64 result = 2;
+}
+
+// Client-streaming upload: server counts chunks and sums n.
+message Chunk {
+  int64 n = 1;
+}
+
+message UploadSummary {
+  int64 count = 1;
+  int64 sum = 2;
+}

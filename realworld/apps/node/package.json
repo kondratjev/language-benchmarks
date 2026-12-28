@@ -1,0 +1,19 @@
+{
+  "name": "rw-node",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "argon2": "^0.43.1",
+    "bcrypt": "^6.0.0",
+    "busboy": "^1.6.0",
+    "jose": "^6.3.1",
+    "postgres": "^3.4.5",
+    "redis": "^5.0.0",
+    "ws": "^8.23.4",
+    "@grpc/grpc-js": "^1.14.7",
+    "@grpc/proto-loader": "^0.8.1",
+    "graphql": "^17.1.0",
+    "graphql-yoga": "^6.2.1"
+  }
+}

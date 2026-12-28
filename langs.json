@@ -1,0 +1,403 @@
+{
+ "_comment": "Single registry of benchmark languages. To add a language: (1) add entry here, (2) add app under realworld/apps/<dir> with Dockerfile, (3) add micro/compute/<dir> if applicable, (4) optionally add per-language prose notes in report/sync generators. Everything else derives from this file.",
+ "langs": [
+  {
+   "id": "go",
+   "name": "Go",
+   "badgeName": "Go",
+   "color": "#0B7FA6",
+   "colorDark": "#56C7EE",
+   "runtimeVersion": "1.27.5",
+   "runtimeDesc": "net/http + pgx v5 + go-redis v9 + AWS S3 + golang-jwt/argon2id; micro: msgpack/v5, brotli, goccy/go-json; CGO_ENABLED=0, GOMEMLIMIT 256MiB (soft)",
+   "dir": "go",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "/app/compute_go",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>net/http</code>, оба vCPU",
+     "en": "<code>net/http</code>, both vCPUs"
+    },
+    "db": {
+     "ru": "<code>pgxpool</code> (20)",
+     "en": "<code>pgxpool</code> (20)"
+    },
+    "misc": {
+     "ru": "stdlib multipart, <code>golang-jwt</code>, <code>alexedwards/argon2id</code>, fan-out <code>net/http</code>",
+     "en": "stdlib multipart, <code>golang-jwt</code>, <code>alexedwards/argon2id</code>, fan-out <code>net/http</code>"
+    }
+   }
+  },
+  {
+   "id": "rust",
+   "name": "Rust",
+   "badgeName": "Rust",
+   "color": "#A9502B",
+   "colorDark": "#E0A17A",
+   "runtimeVersion": "1.100.1",
+   "runtimeDesc": "axum 0.8 + tokio-postgres/deadpool + redis + rust-s3 + jsonwebtoken/argon2; micro: serde_json, rmp-serde, flate2, brotli, ring; opt-level=3, lto=true, codegen-units=1, target-cpu=native (realworld)",
+   "dir": "rust",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "/app/rust_compute",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>axum</code>, оба vCPU",
+     "en": "<code>axum</code>, both vCPUs"
+    },
+    "db": {
+     "ru": "<code>deadpool-postgres</code> (20, <code>prepare_cached</code>)",
+     "en": "<code>deadpool-postgres</code> (20, <code>prepare_cached</code>)"
+    },
+    "misc": {
+     "ru": "<code>axum::Multipart</code>, <code>reqwest</code>, <code>rust-s3</code>, <code>libjwt</code>, <code>argon2</code>",
+     "en": "<code>axum::Multipart</code>, <code>reqwest</code>, <code>rust-s3</code>, <code>libjwt</code>, <code>argon2</code>"
+    }
+   }
+  },
+  {
+   "id": "kotlin",
+   "name": "Kotlin",
+   "badgeName": "Kotlin",
+   "color": "#7C3AED",
+   "colorDark": "#B79CFF",
+   "runtimeVersion": "2.5.0",
+   "runtimeDesc": "Ktor 3.1.3 (Netty) + HikariCP/pgjdbc + Jedis + AWS S3 + Nimbus JWT; micro: Jackson/msgpack, brotli4j, BouncyCastle; -Xmx256m, SerialGC",
+   "dir": "kotlin",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "java",
+    "-cp",
+    "/app/bench.jar:/app/lib/*",
+    "MainKt",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>Ktor</code> (Netty, один процесс)",
+     "en": "<code>Ktor</code> (Netty, one process)"
+    },
+    "db": {
+     "ru": "HikariCP + pgjdbc (20, prepared statements)",
+     "en": "HikariCP + pgjdbc (20, prepared statements)"
+    },
+    "misc": {
+     "ru": "<code>Jedis</code>, AWS SDK Java v2 S3, <code>kotlinx.serialization</code>, Nimbus JOSE+JWT, Ktor multipart, <code>jBCrypt</code>, Spring Crypto Argon2, корутины (async/await, Dispatchers.IO)",
+     "en": "<code>Jedis</code>, AWS SDK Java v2 S3, <code>kotlinx.serialization</code>, Nimbus JOSE+JWT, Ktor multipart, <code>jBCrypt</code>, Spring Crypto Argon2, coroutines (async/await, Dispatchers.IO)"
+    }
+   }
+  },
+  {
+   "id": "node",
+   "name": "Node",
+   "badgeName": "Node",
+   "color": "#3E7F3F",
+   "colorDark": "#86C97F",
+   "runtimeVersion": "26.15.1",
+   "runtimeDesc": "node:http + postgres.js + redis + @aws-sdk/s3 + jose/argon2; micro: @msgpack/msgpack",
+   "dir": "node",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "node",
+    "/app/bench.ts",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>node:http</code>, 2 воркера",
+     "en": "<code>node:http</code>, 2 workers"
+    },
+    "db": {
+     "ru": "<code>postgres.js</code> (2×10)",
+     "en": "<code>postgres.js</code> (2×10)"
+    },
+    "misc": {
+     "ru": "<code>busboy</code>, <code>jose</code>, <code>@aws-sdk/client-s3</code>, <code>redis</code> npm, <code>argon2</code>/<code>bcrypt</code> npm",
+     "en": "<code>busboy</code>, <code>jose</code>, <code>@aws-sdk/client-s3</code>, <code>redis</code> npm, <code>argon2</code>/<code>bcrypt</code> npm"
+    }
+   }
+  },
+  {
+   "id": "bun",
+   "name": "Bun JIT",
+   "badgeName": "Bun JIT",
+   "color": "#C23B75",
+   "colorDark": "#F27DB0",
+   "runtimeVersion": "1.5.0",
+   "runtimeDesc": "Bun.serve + Bun.sql + Bun.RedisClient/Bun.S3Client + jose; micro: @msgpack/msgpack",
+   "dir": "bun",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "bun",
+    "/app/bench.ts",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>Bun.serve</code>, 2 воркера",
+     "en": "<code>Bun.serve</code>, 2 workers"
+    },
+    "db": {
+     "ru": "встроенный <code>Bun.sql</code> (2×10)",
+     "en": "built-in <code>Bun.sql</code> (2×10)"
+    },
+    "misc": {
+     "ru": "встроенные <code>Bun.RedisClient</code>, <code>Bun.Image</code>, <code>Bun.password</code>, <code>Bun.S3Client</code>; <code>req.formData()</code>, <code>jose</code>",
+     "en": "built-in <code>Bun.RedisClient</code>, <code>Bun.Image</code>, <code>Bun.password</code>, <code>Bun.S3Client</code>; <code>req.formData()</code>, <code>jose</code>"
+    }
+   }
+  },
+  {
+   "id": "bun-aot",
+   "name": "Bun AOT",
+   "badgeName": "Bun AOT",
+   "color": "#CE7A26",
+   "colorDark": "#FF9E4D",
+   "runtimeVersion": "1.5.0",
+   "runtimeDesc": "Bun.serve + Bun.sql + Bun.RedisClient/Bun.S3Client + jose; micro: @msgpack/msgpack; bun compile --trim --no-compile-function-source --obfuscate, 43.2 MiB realworld / 38.4 MiB micro",
+   "dir": "bun",
+   "dockerfile": "Dockerfile.aot",
+   "microCmd": [
+    "/app/bench-aot",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "тот же код, <code>bun compile --trim --no-compile-function-source --obfuscate</code>, 2 процесса",
+     "en": "same code, <code>bun compile --trim --no-compile-function-source --obfuscate</code>, 2 processes"
+    },
+    "db": {
+     "ru": "<code>Bun.sql</code> (2×10)",
+     "en": "<code>Bun.sql</code> (2×10)"
+    },
+    "misc": {
+     "ru": "те же библиотеки, что у Bun JIT",
+     "en": "same libraries as Bun JIT"
+    }
+   }
+  },
+  {
+   "id": "deno",
+   "name": "Deno",
+   "badgeName": "Deno",
+   "color": "#0B8A7A",
+   "colorDark": "#3FD3B0",
+   "runtimeVersion": "2.9.10",
+   "runtimeDesc": "Deno.serve + npm postgres/redis/@aws-sdk/s3 + jose/hash-wasm; micro: npm:@msgpack/msgpack",
+   "dir": "deno",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "deno",
+    "run",
+    "-A",
+    "/app/bench.ts",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>Deno.serve</code>, 2 процесса (reusePort)",
+     "en": "<code>Deno.serve</code>, 2 processes (reusePort)"
+    },
+    "db": {
+     "ru": "npm <code>postgres</code> (2×10), <code>redis</code>",
+     "en": "npm <code>postgres</code> (2×10), <code>redis</code>"
+    },
+    "misc": {
+     "ru": "<code>hash-wasm</code> в 8 Web Workers, <code>req.formData()</code>, <code>jose</code>",
+     "en": "<code>hash-wasm</code> in 8 Web Workers, <code>req.formData()</code>, <code>jose</code>"
+    }
+   }
+  },
+  {
+   "id": "elixir",
+   "name": "Elixir",
+   "badgeName": "Elixir",
+   "color": "#7B3FA0",
+   "colorDark": "#D2A8FF",
+   "runtimeVersion": "1.19 / OTP 28",
+   "runtimeDesc": "Bandit + Plug + Postgrex/Redix + Joken/ExAws.S3; micro: msgpax, brotli; ERL_FLAGS +S 2:2 +SDcpu 8 +SDio 8",
+   "dir": "elixir",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "elixir",
+    "/app/bench.exs",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>Bandit</code> + <code>Plug</code>, 1 процесс",
+     "en": "<code>Bandit</code> + <code>Plug</code>, 1 process"
+    },
+    "db": {
+     "ru": "<code>Postgrex</code> (20)",
+     "en": "<code>Postgrex</code> (20)"
+    },
+    "misc": {
+     "ru": "<code>Redix</code>, <code>Req</code>/<code>Finch</code> (256 соединений), <code>Plug.Parsers</code>, <code>Joken</code>, <code>ExAws.S3</code>, <code>bcrypt_elixir</code> + <code>argon2_elixir</code> (8 dirty CPU schedulers)",
+     "en": "<code>Redix</code>, <code>Req</code>/<code>Finch</code> (256 connections), <code>Plug.Parsers</code>, <code>Joken</code>, <code>ExAws.S3</code>, <code>bcrypt_elixir</code> + <code>argon2_elixir</code> (8 dirty CPU schedulers)"
+    }
+   }
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "badgeName": "Python",
+   "color": "#2748C4",
+   "colorDark": "#7A9BFF",
+   "runtimeVersion": "3.15.3",
+   "runtimeDesc": "aiohttp + asyncpg + redis + PyJWT/boto3/argon2-cffi; micro: msgpack, cryptography, brotli",
+   "dir": "python",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "python",
+    "/app/bench.py",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>aiohttp.web</code>, 2 воркера",
+     "en": "<code>aiohttp.web</code>, 2 workers"
+    },
+    "db": {
+     "ru": "<code>asyncpg</code> (2×10)",
+     "en": "<code>asyncpg</code> (2×10)"
+    },
+    "misc": {
+     "ru": "<code>PyJWT</code>, <code>boto3</code>, <code>argon2-cffi</code>, multipart <code>aiohttp</code> (<code>MALLOC_ARENA_MAX=2</code>)",
+     "en": "<code>PyJWT</code>, <code>boto3</code>, <code>argon2-cffi</code>, <code>aiohttp</code> multipart (<code>MALLOC_ARENA_MAX=2</code>)"
+    }
+   }
+  },
+  {
+   "id": "php",
+   "name": "PHP",
+   "badgeName": "PHP",
+   "color": "#4F46C8",
+   "colorDark": "#9D9BF5",
+   "runtimeVersion": "8.6.1 / FrankenPHP",
+   "runtimeDesc": "FrankenPHP + PDO/pgsql + redis + firebase/php-jwt + aws-sdk-php; micro: msgpack, brotli; 8 workers, opcache JIT tracing (1255), memory_limit 32M, opcache 32M/16M jit",
+   "dir": "php",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "php",
+    "-d",
+    "opcache.enable_cli=1",
+    "-d",
+    "opcache.jit=tracing",
+    "-d",
+    "opcache.jit_buffer_size=64M",
+    "/app/bench.php",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "FrankenPHP worker mode, 8 воркеров",
+     "en": "FrankenPHP worker mode, 8 workers"
+    },
+    "db": {
+     "ru": "<code>PDO</code> + prepared statements (1 на воркер)",
+     "en": "<code>PDO</code> + prepared statements (1/worker)"
+    },
+    "misc": {
+     "ru": "<code>redis</code> ext, <code>firebase/php-jwt</code>, <code>$_FILES</code>, <code>aws-sdk-php</code>, OPcache+JIT",
+     "en": "<code>redis</code> ext, <code>firebase/php-jwt</code>, <code>$_FILES</code>, <code>aws-sdk-php</code>, OPcache+JIT"
+    }
+   }
+  },
+  {
+   "id": "csharp",
+   "name": "C#",
+   "badgeName": ".NET",
+   "color": "#B0308C",
+   "colorDark": "#F07AC8",
+   "runtimeVersion": "10.0.16",
+   "runtimeDesc": "ASP.NET Core (Kestrel) + Npgsql 10 + StackExchange.Redis + AWSSDK.S3/JWT; micro: BouncyCastle + MessagePack; ServerGC off",
+   "dir": "csharp",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "dotnet",
+    "/app/bench.dll",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "ASP.NET Core Minimal API (Kestrel)",
+     "en": "ASP.NET Core Minimal API (Kestrel)"
+    },
+    "db": {
+     "ru": "<code>Npgsql</code> (20)",
+     "en": "<code>Npgsql</code> (20)"
+    },
+    "misc": {
+     "ru": "<code>StackExchange.Redis</code>, <code>AWSSDK.S3</code>, <code>IFormFile</code> form binding, <code>Microsoft.IdentityModel.JsonWebTokens</code>, <code>libargon2</code>, <code>BCrypt.Net</code>",
+     "en": "<code>StackExchange.Redis</code>, <code>IFormFile</code> form binding, <code>Microsoft.IdentityModel.JsonWebTokens</code>, <code>libargon2</code>, <code>BCrypt.Net</code>"
+    }
+   }
+  },
+  {
+   "id": "java",
+   "name": "Java",
+   "badgeName": "Java",
+   "color": "#B8332A",
+   "colorDark": "#FF8A73",
+   "runtimeVersion": "25.0.5.1 Temurin",
+   "runtimeDesc": "JDK HttpServer + virtual threads + HikariCP/pgjdbc + Jedis + Nimbus JWT; micro: BouncyCastle, Jackson/msgpack, brotli4j; -Xmx256m, SerialGC",
+   "dir": "java",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "java",
+    "-cp",
+    "/app/bench.jar:/app/lib/*",
+    "Bench",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "JDK <code>HttpServer</code> + virtual threads",
+     "en": "JDK <code>HttpServer</code> + virtual threads"
+    },
+    "db": {
+     "ru": "<code>HikariCP</code> + <code>pgjdbc</code> (20, параллельные виртуальные потоки для <code>pipeline20</code>)",
+     "en": "<code>HikariCP</code> + <code>pgjdbc</code> (20, parallel virtual threads for <code>pipeline20</code>)"
+    },
+    "misc": {
+     "ru": "<code>Jedis</code>, Nimbus JOSE+JWT, Mime4j, <code>BouncyCastle</code>, <code>jBCrypt</code>",
+     "en": "<code>Jedis</code>, Nimbus JOSE+JWT, Mime4j, <code>BouncyCastle</code>, <code>jBCrypt</code>"
+    }
+   }
+  },
+  {
+   "id": "cpp",
+   "name": "C++",
+   "badgeName": "C++",
+   "color": "#0B6E4F",
+   "colorDark": "#6FE0B0",
+   "runtimeVersion": "g++ 15.2 / Drogon 1.9.14",
+   "runtimeDesc": "Drogon HTTP/ORM/Redis/HttpClient + libpq/OpenSSL/Argon2/libjwt, S3 SigV4; micro: OpenSSL, zlib/brotli, RapidJSON/PCRE2/msgpack; -O3 -march=native -flto",
+   "dir": "cpp",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "/app/bench_cpp",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>Drogon</code> HTTP (2 I/O loop; async ORM/Redis/HttpClient)",
+     "en": "<code>Drogon</code> HTTP (2 I/O loops; async ORM/Redis/HttpClient)"
+    },
+    "db": {
+     "ru": "Drogon ORM/libpq (20, async) + libpq pipeline (20 raw, <code>PQenterPipelineMode</code>)",
+     "en": "Drogon ORM/libpq (20, async) + libpq pipeline (20 raw, <code>PQenterPipelineMode</code>)"
+    },
+    "misc": {
+     "ru": "<code>Drogon RedisClient</code> (20, async), <code>drogon::HttpClient</code> (fan-out, пул соединений), drogon::HttpClient S3 SigV4, Drogon MultiPartParser, libjwt HS256, Argon2, libxcrypt bcrypt, свой QR/PNG",
+     "en": "<code>Drogon RedisClient</code> (20, async), <code>drogon::HttpClient</code> (fan-out, connection pool), drogon::HttpClient S3 SigV4, Drogon MultiPartParser, libjwt HS256, Argon2, libxcrypt bcrypt, own QR/PNG"
+    }
+   }
+  }
+ ]
+}

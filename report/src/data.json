@@ -1,0 +1,957 @@
+{
+ "COST_PROVIDERS": {
+  "hetzner": {
+   "cpu_type": "shared",
+   "name": "Hetzner Cloud",
+   "country": "Германия",
+   "region": "Германия, NBG1 (Nuremberg)",
+   "app": [
+    "CPX22 (2 vCPU/4 GB/80 GB)",
+    0.027383561643835614,
+    19.99
+   ],
+   "pg": [
+    "CPX22 (2 vCPU/4 GB/80 GB)",
+    0.027383561643835614,
+    19.99
+   ],
+   "redis": [
+    "CPX02 (1 vCPU/1 GB/20 GB)",
+    0.00889041095890411,
+    6.49
+   ],
+   "storage_included_gb": 180,
+   "storage_eur_gb_m": 0.0,
+   "backup_eur_gb_m": 0.0143,
+   "ipv4_eur_h": 0.0,
+   "ipv4_note": "включён",
+   "egress_eur_gb": 0.001,
+   "egress_note": "20 ТБ включено; сверх — €1/ТБ",
+   "note": "shared vCPU; ~300–500 Мбит/с на сервер; снапшот €0.0143/ГБ-мес; Cost-Optimized CX23 (2 vCPU/4 GB, €5.99/мес) ограниченно доступен",
+   "s3": [
+    "CPX02 (1 vCPU/1 GB/20 GB)",
+    0.00889041095890411,
+    6.49
+   ]
+  },
+  "scaleway": {
+   "cpu_type": "shared",
+   "name": "Scaleway",
+   "country": "Франция",
+   "region": "Франция, Париж (fr-par-1)",
+   "app": [
+    "DEV1-S (2 vCPU/2 GB)",
+    0.00898,
+    6.5554
+   ],
+   "pg": [
+    "DEV1-S (2 vCPU/2 GB)",
+    0.00898,
+    6.5554
+   ],
+   "redis": [
+    "STARDUST1-S (1 vCPU/1 GB)",
+    0.0006,
+    0.43799999999999994
+   ],
+   "storage_included_gb": 0,
+   "storage_eur_gb_m": 0.0949,
+   "backup_eur_gb_m": 0.035769999999999996,
+   "ipv4_eur_h": 0.005,
+   "ipv4_note": "flexible IPv4 €0.005/ч",
+   "egress_eur_gb": 0.0,
+   "egress_note": "исходящий трафик включён в цену инстанса",
+   "note": "shared vCPU, 200/100 Мбит/с; блок-сторадж 5K IOPS €0.00013/ГБ-ч; с 01.01.2027 анонсирован рост",
+   "s3": [
+    "STARDUST1-S (1 vCPU/1 GB)",
+    0.0006,
+    0.43799999999999994
+   ]
+  },
+  "digitalocean": {
+   "cpu_type": "shared",
+   "name": "DigitalOcean",
+   "country": "США",
+   "region": "Амстердам/Франкфурт (EUR-пересчёт)",
+   "app": [
+    "Basic 2 vCPU/2 GB",
+    0.024657534246575342,
+    18.0
+   ],
+   "pg": [
+    "Basic 2 vCPU/2 GB",
+    0.024657534246575342,
+    18.0
+   ],
+   "redis": [
+    "Basic 1 vCPU/512 MB",
+    0.005479452054794521,
+    4.0
+   ],
+   "storage_included_gb": 130,
+   "storage_eur_gb_m": 0.0,
+   "backup_eur_gb_m": 0.05619,
+   "ipv4_eur_h": 0.0,
+   "ipv4_note": "включён",
+   "egress_eur_gb": 0.009365,
+   "egress_note": "6.5 ТБ включено; сверх $0.01/ГБ",
+   "note": "shared vCPU; диски 60+60+10 ГБ включены; снапшот $0.06/ГБ-мес",
+   "s3": [
+    "Basic 1 vCPU/512 MB",
+    0.005479452054794521,
+    4.0
+   ]
+  },
+  "gcp": {
+   "cpu_type": "shared",
+   "name": "Google Cloud",
+   "country": "США",
+   "region": "Франкфурт, europe-west3 (USD→EUR)",
+   "app": [
+    "e2-medium (2 shared vCPU/4 GB)",
+    0.0404568,
+    29.533464000000002
+   ],
+   "pg": [
+    "e2-medium (2 shared vCPU/4 GB)",
+    0.0404568,
+    29.533464000000002
+   ],
+   "redis": [
+    "e2-small (2 shared vCPU/2 GB)",
+    0.0202284,
+    14.766732000000001
+   ],
+   "storage_included_gb": 0,
+   "storage_eur_gb_m": 0.10466203093528748,
+   "backup_eur_gb_m": 0.05145883187651634,
+   "ipv4_eur_h": 0.0046825,
+   "ipv4_note": "1 внешний IPv4 $0.005/ч",
+   "egress_eur_gb": 0.10466203093528748,
+   "egress_note": "премиум-трафик $0.12/ГиБ (1–1024 ГиБ)",
+   "note": "e2 shared vCPU; pd-balanced $0.12/ГиБ-мес, snapshot $0.059/ГиБ-мес",
+   "s3": [
+    "e2-small (2 shared vCPU/2 GB)",
+    0.0202284,
+    14.766732000000001
+   ]
+  },
+  "aws": {
+   "cpu_type": "dedicated",
+   "name": "AWS",
+   "country": "США",
+   "region": "Франкфурт, eu-central-1 (USD→EUR)",
+   "app": [
+    "c7g.large Graviton3 (2 vCPU/4 GB)",
+    0.07726125,
+    56.400712500000004
+   ],
+   "pg": [
+    "c7g.large Graviton3 (2 vCPU/4 GB)",
+    0.07726125,
+    56.400712500000004
+   ],
+   "redis": [
+    "t4g.small (2 burstable vCPU/2 GB)",
+    0.017980799999999998,
+    13.125983999999999
+   ],
+   "storage_included_gb": 0,
+   "storage_eur_gb_m": 0.0891548,
+   "backup_eur_gb_m": 0.050571,
+   "ipv4_eur_h": 0.0046825,
+   "ipv4_note": "1 public IPv4 $0.005/ч",
+   "egress_eur_gb": 0.084285,
+   "egress_note": "до 10 ТБ $0.09/ГБ (100 ГБ/мес бесплатно)",
+   "note": "c7g — dedicated Graviton3 (T4 burstable не тянет 100% CPU); gp3 $0.0952/ГБ-мес, snapshot $0.054/ГБ-мес",
+   "s3": [
+    "t4g.small (2 burstable vCPU/2 GB)",
+    0.017980799999999998,
+    13.125983999999999
+   ]
+  },
+  "azure": {
+   "cpu_type": "shared",
+   "name": "Microsoft Azure",
+   "country": "США",
+   "region": "Германия, Frankfurt (Germany West Central)",
+   "app": [
+    "B2s (2 vCPU/4 GB)",
+    0.0389584,
+    28.439632
+   ],
+   "pg": [
+    "B2s (2 vCPU/4 GB)",
+    0.0389584,
+    28.439632
+   ],
+   "redis": [
+    "B1s (1 vCPU/1 GB)",
+    0.0097396,
+    7.109908
+   ],
+   "storage_included_gb": 0,
+   "storage_eur_gb_m": 0.05619,
+   "backup_eur_gb_m": 0.046825000000000006,
+   "ipv4_eur_h": 0.0046825,
+   "ipv4_note": "1 public IPv4 $0.005/ч",
+   "egress_eur_gb": 0.08147549999999999,
+   "egress_note": "100 ГБ/мес бесплатно; далее $0.087/ГБ",
+   "note": "B2s/B1s shared vCPU; Standard SSD $0.06/ГБ-мес, snapshot $0.05/ГБ-мес",
+   "s3": [
+    "B1s (1 vCPU/1 GB)",
+    0.0097396,
+    7.109908
+   ]
+  },
+  "ovh": {
+   "cpu_type": "shared",
+   "name": "OVHcloud",
+   "country": "Франция",
+   "region": "Франция, Гравлин (GRA11)",
+   "app": [
+    "d2-2 (2 vCPU/2 GB)",
+    0.01,
+    7.3
+   ],
+   "pg": [
+    "d2-2 (2 vCPU/2 GB)",
+    0.01,
+    7.3
+   ],
+   "redis": [
+    "c1-1 (1 vCPU/2 GB)",
+    0.006,
+    4.38
+   ],
+   "storage_included_gb": 0,
+   "storage_eur_gb_m": 0.04,
+   "backup_eur_gb_m": 0.02,
+   "ipv4_eur_h": 0.0,
+   "ipv4_note": "включён",
+   "egress_eur_gb": 0.0,
+   "egress_note": "исходящий трафик включён",
+   "note": "Public Cloud shared vCPU; Block Storage €0.04/ГБ-мес, snapshot €0.02/ГБ-мес",
+   "s3": [
+    "c1-1 (1 vCPU/2 GB)",
+    0.006,
+    4.38
+   ]
+  },
+  "vultr": {
+   "cpu_type": "shared",
+   "name": "Vultr",
+   "country": "США",
+   "region": "Германия, Франкфурт (USD→EUR)",
+   "app": [
+    "Cloud Compute 2 vCPU/4 GB",
+    0.030789041095890406,
+    22.476
+   ],
+   "pg": [
+    "Cloud Compute 2 vCPU/4 GB",
+    0.030789041095890406,
+    22.476
+   ],
+   "redis": [
+    "Cloud Compute 1 vCPU/1 GB",
+    0.007697260273972602,
+    5.619
+   ],
+   "storage_included_gb": 210,
+   "storage_eur_gb_m": 0.0,
+   "backup_eur_gb_m": 0.046825000000000006,
+   "ipv4_eur_h": 0.0,
+   "ipv4_note": "включён",
+   "egress_eur_gb": 0.009365,
+   "egress_note": "2 ТБ включено; сверх $0.01/ГБ",
+   "note": "shared vCPU; диски 80+80+25+25 ГБ включены; snapshot $0.05/ГБ-мес",
+   "s3": [
+    "Cloud Compute 1 vCPU/1 GB",
+    0.007697260273972602,
+    5.619
+   ]
+  },
+  "linode": {
+   "cpu_type": "shared",
+   "name": "Linode (Akamai)",
+   "country": "США",
+   "region": "Германия, Франкфурт (USD→EUR)",
+   "app": [
+    "Linode 4 GB (2 vCPU/4 GB)",
+    0.030789041095890406,
+    22.476
+   ],
+   "pg": [
+    "Linode 4 GB (2 vCPU/4 GB)",
+    0.030789041095890406,
+    22.476
+   ],
+   "redis": [
+    "Nanode 1 GB (1 vCPU/1 GB)",
+    0.006414383561643836,
+    4.6825
+   ],
+   "storage_included_gb": 210,
+   "storage_eur_gb_m": 0.0,
+   "backup_eur_gb_m": 0.0140475,
+   "ipv4_eur_h": 0.0,
+   "ipv4_note": "включён",
+   "egress_eur_gb": 0.0046825,
+   "egress_note": "4 ТБ включено; сверх $0.005/ГБ",
+   "note": "shared vCPU; диски 80+80+25+25 ГБ включены; backup $0.015/ГБ-мес",
+   "s3": [
+    "Nanode 1 GB (1 vCPU/1 GB)",
+    0.006414383561643836,
+    4.6825
+   ]
+  },
+  "selectel": {
+   "cpu_type": "dedicated",
+   "name": "Selectel",
+   "country": "Россия",
+   "region": "Россия, Москва / Санкт-Петербург (ru-9a, ru-6a)",
+   "app": [
+    "Standard Line 2 vCPU/4 GB",
+    0.03971185319245231,
+    28.989652830490186
+   ],
+   "pg": [
+    "Standard Line 2 vCPU/4 GB",
+    0.03971185319245231,
+    28.989652830490186
+   ],
+   "redis": [
+    "Standard Line 1 vCPU/1 GB",
+    0.01567574798248215,
+    11.44329602721197
+   ],
+   "storage_included_gb": 0,
+   "storage_eur_gb_m": 0.115171473087657,
+   "backup_eur_gb_m": 0.05136487897863791,
+   "ipv4_eur_h": 0.0029641522398722643,
+   "ipv4_note": "189.57 ₽/мес",
+   "egress_eur_gb": 0.010272975795727583,
+   "egress_note": "3 ТБ/мес на аккаунт включено; сверх — 0.90 ₽/ГБ",
+   "note": "Standard Line: 2 vCPU/4 GB и 1 vCPU/1 GB без диска; базовый SSD 10.09 ₽/ГБ-мес; бэкап 4.50 ₽/ГБ-мес; цены с НДС 22%",
+   "s3": [
+    "Standard Line 1 vCPU/1 GB",
+    0.01567574798248215,
+    11.44329602721197
+   ]
+  },
+  "timeweb": {
+   "cpu_type": "dedicated",
+   "name": "Timeweb Cloud",
+   "country": "Россия",
+   "region": "Россия, Москва / Санкт-Петербург",
+   "app": [
+    "Cloud-50 (2 vCPU/4 GB/50 GB NVMe)",
+    0.06004296355493746,
+    43.83136339510435
+   ],
+   "pg": [
+    "Cloud-50 (2 vCPU/4 GB/50 GB NVMe)",
+    0.06004296355493746,
+    43.83136339510435
+   ],
+   "redis": [
+    "Cloud-15 (1 vCPU/1 GB/15 GB NVMe)",
+    0.021577940027555653,
+    15.751896220115626
+   ],
+   "storage_included_gb": 130,
+   "storage_eur_gb_m": 0.0,
+   "backup_eur_gb_m": 0.06848650530485055,
+   "ipv4_eur_h": 0.0,
+   "ipv4_note": "включён в тариф",
+   "egress_eur_gb": 0.0,
+   "egress_note": "трафик безлимитный, включён",
+   "note": "Cloud-50/Cloud-15 с NVMe и IPv4; автобэкап 6 ₽/ГБ-мес; сетевые диски по заявке; цены с НДС",
+   "s3": [
+    "Cloud-15 (1 vCPU/1 GB/15 GB NVMe)",
+    0.021577940027555653,
+    15.751896220115626
+   ]
+  },
+  "yandex": {
+   "cpu_type": "dedicated",
+   "name": "Yandex Cloud",
+   "country": "Россия",
+   "region": "Россия, Москва / Санкт-Петербург (ru-central1)",
+   "app": [
+    "2 vCPU 100% Ice Lake / 4 GB",
+    0.04337478669307201,
+    31.663594285942565
+   ],
+   "pg": [
+    "2 vCPU 100% Ice Lake / 4 GB",
+    0.04337478669307201,
+    31.663594285942565
+   ],
+   "redis": [
+    "2 vCPU 100% Ice Lake / 1 GB",
+    0.032074513317771676,
+    23.414394721973323
+   ],
+   "storage_included_gb": 0,
+   "storage_eur_gb_m": 0.16581724376059398,
+   "backup_eur_gb_m": 0.04249587654165977,
+   "ipv4_eur_h": 0.003007927312989036,
+   "ipv4_note": "1 публичный IPv4 0.26352 ₽/ч",
+   "egress_eur_gb": 0.016208472922147964,
+   "egress_note": "первые 100 ГБ/мес бесплатно; далее 1.42 ₽/ГБ",
+   "note": "2 vCPU 100% Ice Lake: 1.24 ₽/vCPU-ч + 0.33 ₽/ГБ RAM-ч; сетевой SSD 0.0199 ₽/ГБ-ч; снимок 0.0051 ₽/ГБ-ч; цены с НДС",
+   "s3": [
+    "2 vCPU 100% Ice Lake / 1 GB",
+    0.032074513317771676,
+    23.414394721973323
+   ]
+  },
+  "vkcloud": {
+   "cpu_type": "dedicated",
+   "name": "VK Cloud",
+   "country": "Россия",
+   "region": "Россия, Москва / Санкт-Петербург",
+   "app": [
+    "2 vCPU Cascade Lake / 4 GB",
+    0.03959082909403689,
+    28.90130523864693
+   ],
+   "pg": [
+    "2 vCPU Cascade Lake / 4 GB",
+    0.03959082909403689,
+    28.90130523864693
+   ],
+   "redis": [
+    "1 vCPU Cascade Lake / 1 GB",
+    0.016308544528072857,
+    11.905237505493186
+   ],
+   "storage_included_gb": 0,
+   "storage_eur_gb_m": 0.1483874281605095,
+   "backup_eur_gb_m": 0.03013406233413424,
+   "ipv4_eur_h": 0.002923967235618049,
+   "ipv4_note": "187 ₽/30 дн",
+   "egress_eur_gb": 0.0,
+   "egress_note": "трафик ВМ не тарифицируется (1 Гбит/с); S3 Hotbox egress 1.31 ₽/ГБ",
+   "note": "Cascade Lake 820 ₽/vCPU/30 дн, RAM 223 ₽/ГБ/30 дн, SSD 13 ₽/ГБ/30 дн, снимок 2.64 ₽/ГБ/30 дн; трафик ВМ бесплатный; цены с НДС (до 31.12.2026)",
+   "s3": [
+    "1 vCPU Cascade Lake / 1 GB",
+    0.016308544528072857,
+    11.905237505493186
+   ]
+  }
+ },
+ "EGRESS_BYTES": {
+  "db_read": 55,
+  "db_write": 11,
+  "db_join": 10383,
+  "batch_write": 23,
+  "auth": 190,
+  "upload": 42,
+  "media": 28,
+  "media_read": 262144,
+  "stream": 1048576,
+  "parse": 27,
+  "large_json": 175451,
+  "aggregate": 19,
+  "cache_read": 55,
+  "cache_mixed": 55,
+  "qr": 700,
+  "password": 11,
+  "argon2": 11,
+  "hash": 92,
+  "mixed": 82.85,
+  "pipeline20": 22,
+  "transfer": 11,
+  "sse": 2736,
+  "ws": 400,
+  "grpc": 400
+ },
+ "USD_EUR": 0.9365,
+ "RUB_EUR": 0.011414417550808425,
+ "COST_TARGET_UTIL": 0.7,
+ "COST_STORAGE_GB": 60,
+ "COST_BACKUP_GB": 20,
+ "COST_IPV4_COUNT": 1,
+ "HOURS_PER_MONTH": 730,
+ "STACK_INFO": null,
+ "SCENARIOS": [
+  [
+   "db_read",
+   "DB read",
+   "Один SELECT по индексу"
+  ],
+  [
+   "db_write",
+   "DB write",
+   "INSERT под общей блокировкой"
+  ],
+  [
+   "db_join",
+   "Complex SELECT (JOIN)",
+   "JOIN links и link_stats · 100 строк, сортировка по clicks"
+  ],
+  [
+   "batch_write",
+   "Batch write",
+   "20 строк одним multi-row INSERT (40 параметров)"
+  ],
+  [
+   "pipeline20",
+   "Pipeline 20 SQL",
+   "20 SELECT в одном HTTP-запросе"
+  ],
+  [
+   "transfer",
+   "Transfer FOR UPDATE",
+   "Перевод между 10 счетами в одной транзакции"
+  ],
+  [
+   "pg_types",
+   "PG types",
+   "50 строк × 18 типов PostgreSQL: декодирование типов драйвером и JSON-кодирование каждого типа"
+  ],
+  [
+   "range_scan",
+   "Range scan",
+   "Скан по индексу от zipf-старта (len 1–100) с 5% вставок"
+  ],
+  [
+   "latency_floor",
+   "Latency floor",
+   "Фиксированные 1000 rps на db_read: p99 и CPU на запрос почти без нагрузки"
+  ],
+  [
+   "cache_read",
+   "Cache read",
+   "Redis (TTL 100 мс) + склейка одновременных запросов"
+  ],
+  [
+   "cache_mixed",
+   "Cache mixed",
+   "50% горячий ключ (попадания) / 50% 20 000 холодных ключей (промахи), Redis TTL 100 мс"
+  ],
+  [
+   "media",
+   "Media S3+PG",
+   "256 КБ в S3 + запись в PostgreSQL"
+  ],
+  [
+   "media_read",
+   "S3 read",
+   "GET готового объекта 256 КБ из MinIO"
+  ],
+  [
+   "upload",
+   "Upload",
+   "Загрузка multipart, 2×100 КБ"
+  ],
+  [
+   "stream",
+   "Stream",
+   "1 МиБ, 16 кусков по 64 КБ"
+  ],
+  [
+   "aggregate",
+   "Aggregate",
+   "3 параллельных запроса по 75 мс"
+  ],
+  [
+   "sse",
+   "SSE events",
+   "5000 соединений, tick каждые 250 мс"
+  ],
+  [
+   "ws",
+   "WebSocket events",
+   "5000 WS-соединений, tick каждые 250 мс"
+  ],
+  [
+   "ws_broadcast",
+   "WS broadcast",
+   "200 коннектов: одно сообщение веером всем"
+  ],
+  [
+   "grpc",
+   "gRPC streaming",
+   "5000 gRPC-стримов, tick каждые 250 мс"
+  ],
+  [
+   "grpc_unary",
+   "gRPC unary",
+   "Unary-вызовы: id → id*31+n, c=64"
+  ],
+  [
+   "grpc_client_stream",
+   "gRPC client-streaming",
+   "10 чанков одним Upload-вызовом: count/sum на half-close"
+  ],
+  [
+   "delay",
+   "Async delay",
+   "Таймер 10 мс без CPU, c=1000"
+  ],
+  [
+   "static_file",
+   "Static file serving",
+   "Файл 256 КиБ с диска на каждый запрос, без БД"
+  ],
+  [
+   "parse",
+   "Parse",
+   "JSON из 2000 объектов"
+  ],
+  [
+   "large_json",
+   "Large JSON response",
+   "JSON из 2000 объектов, сериализация ответа"
+  ],
+  [
+   "nested",
+   "Nested JSON",
+   "Дерево объектов: глубина 7, ширина 4 (5461 узел)"
+  ],
+  [
+   "compression",
+   "Compression (gzip)",
+   "Тот же large_json, сжатый gzip на лету (уровень 6)"
+  ],
+  [
+   "csv_import",
+   "CSV import",
+   "Импорт CSV multipart: парсинг, валидация и bulk-insert 10000 строк"
+  ],
+  [
+   "csv_export",
+   "CSV export",
+   "Потоковый экспорт CSV с кавычками RFC 4180 (10000 строк)"
+  ],
+  [
+   "graphql",
+   "GraphQL (nested)",
+   "Фиксированный вложенный запрос: link → stats → link"
+  ],
+  [
+   "fortunes",
+   "Fortunes",
+   "Фортуны: БД + сортировка + HTML-шаблон"
+  ],
+  [
+   "qr",
+   "QR PNG",
+   "QR v2-M → PNG 396×396"
+  ],
+  [
+   "auth",
+   "Auth",
+   "HS256 JWT: подпись → проверка, 2 HTTP-вызова"
+  ],
+  [
+   "password",
+   "Password",
+   "Хеш и проверка пароля (bcrypt, cost 10)"
+  ],
+  [
+   "argon2",
+   "Password hash (Argon2id, 16 MiB)",
+   "2 прохода, 1 поток · хеш + проверка (8 параллельно)"
+  ],
+  [
+   "hash",
+   "Hash SHA-256",
+   "SHA-256 по 1 МиБ тела"
+  ],
+  [
+   "mixed",
+   "Mixed workload",
+   "70% чтение / 15% кэш / 10% запись / 5% QR · задержка — чтение"
+  ]
+ ],
+ "SCENARIO_GROUPS": [
+  [
+   "db",
+   "Базы данных",
+   "Databases",
+   [
+    "db_read",
+    "db_write",
+    "db_join",
+    "batch_write",
+    "pipeline20",
+    "transfer",
+    "pg_types",
+    "range_scan",
+    "latency_floor"
+   ]
+  ],
+  [
+   "cache",
+   "Кэш и S3",
+   "Cache & S3",
+   [
+    "cache_read",
+    "cache_mixed",
+    "media",
+    "media_read"
+   ]
+  ],
+  [
+   "stream",
+   "Стриминг и транспорт",
+   "Streaming & transport",
+   [
+    "upload",
+    "stream",
+    "aggregate",
+    "sse",
+    "ws",
+    "ws_broadcast",
+    "grpc",
+    "grpc_unary",
+    "grpc_client_stream",
+    "delay",
+    "static_file"
+   ]
+  ],
+  [
+   "ser",
+   "Сериализация и генерация",
+   "Serialization & generation",
+   [
+    "parse",
+    "large_json",
+    "nested",
+    "compression",
+    "csv_import",
+    "csv_export",
+    "graphql",
+    "fortunes",
+    "qr"
+   ]
+  ],
+  [
+   "crypto",
+   "Криптография",
+   "Cryptography",
+   [
+    "auth",
+    "password",
+    "argon2",
+    "hash"
+   ]
+  ],
+  [
+   "mixed",
+   "Интегральная нагрузка",
+   "Mixed workload",
+   [
+    "mixed"
+   ]
+  ]
+ ],
+ "COST_TEXT_EN": {
+  "hetzner": {
+   "country": "Germany",
+   "region": "Germany, NBG1 (Nuremberg)",
+   "ipv4_note": "included",
+   "egress_note": "20 TB included; overage €1/TB",
+   "note": "shared vCPU; ~300–500 Mbit/s per server; snapshot €0.0143/GB-mo; Cost-Optimized CX23 (2 vCPU/4 GB, €5.99/mo) limited availability"
+  },
+  "scaleway": {
+   "country": "France",
+   "region": "France, Paris (fr-par-1)",
+   "ipv4_note": "flexible IPv4 €0.005/h",
+   "egress_note": "egress included in instance price",
+   "note": "shared vCPU, 200/100 Mbit/s; Block Storage 5K IOPS €0.00013/GB-h; price increase announced from 2027-01-01"
+  },
+  "digitalocean": {
+   "country": "USA",
+   "region": "Amsterdam/Frankfurt (USD→EUR)",
+   "ipv4_note": "included",
+   "egress_note": "6.5 TB included; overage $0.01/GB",
+   "note": "shared vCPU; 60+60+10 GB disks included; snapshot $0.06/GB-mo"
+  },
+  "gcp": {
+   "country": "USA",
+   "region": "Frankfurt, europe-west3 (USD→EUR)",
+   "ipv4_note": "1 external IPv4 $0.005/h",
+   "egress_note": "Premium Tier $0.12/GiB (1–1024 GiB)",
+   "note": "e2 shared vCPU; pd-balanced $0.12/GiB-mo, snapshot $0.059/GiB-mo"
+  },
+  "aws": {
+   "country": "USA",
+   "region": "Frankfurt, eu-central-1 (USD→EUR)",
+   "ipv4_note": "1 public IPv4 $0.005/h",
+   "egress_note": "up to 10 TB $0.09/GB (100 GB/mo free)",
+   "note": "c7g — dedicated Graviton3 (T4 burstable cannot sustain 100% CPU); gp3 $0.0952/GB-mo, snapshot $0.054/GB-mo"
+  },
+  "azure": {
+   "country": "USA",
+   "region": "Germany, Frankfurt (Germany West Central)",
+   "ipv4_note": "1 public IPv4 $0.005/h",
+   "egress_note": "100 GB/mo free; then $0.087/GB",
+   "note": "B2s/B1s shared vCPU; Standard SSD $0.06/GB-mo, snapshot $0.05/GB-mo"
+  },
+  "ovh": {
+   "country": "France",
+   "region": "France, Gravelines (GRA11)",
+   "ipv4_note": "included",
+   "egress_note": "egress included",
+   "note": "Public Cloud shared vCPU; Block Storage €0.04/GB-mo, snapshot €0.02/GB-mo"
+  },
+  "vultr": {
+   "country": "USA",
+   "region": "Germany, Frankfurt (USD→EUR)",
+   "ipv4_note": "included",
+   "egress_note": "2 TB included; overage $0.01/GB",
+   "note": "shared vCPU; 80+80+25+25 GB disks included; snapshot $0.05/GB-mo"
+  },
+  "linode": {
+   "country": "USA",
+   "region": "Germany, Frankfurt (USD→EUR)",
+   "ipv4_note": "included",
+   "egress_note": "4 TB included; overage $0.005/GB",
+   "note": "shared vCPU; 80+80+25+25 GB disks included; backup $0.015/GB-mo"
+  },
+  "selectel": {
+   "country": "Russia",
+   "region": "Russia, Moscow / St. Petersburg (ru-9a, ru-6a)",
+   "ipv4_note": "189.57 RUB/mo",
+   "egress_note": "3 TB/mo included per account; overage 0.90 RUB/GB",
+   "note": "Standard Line: 2 vCPU/4 GB and 1 vCPU/1 GB without disk; base SSD 10.09 RUB/GB-mo; backup 4.50 RUB/GB-mo; prices incl. 22% VAT"
+  },
+  "timeweb": {
+   "country": "Russia",
+   "region": "Russia, Moscow / St. Petersburg",
+   "ipv4_note": "included in plan",
+   "egress_note": "unlimited traffic included",
+   "note": "Cloud-50/Cloud-15 with NVMe and IPv4; auto-backup 6 RUB/GB-mo; network disks on request; prices incl. VAT"
+  },
+  "yandex": {
+   "country": "Russia",
+   "region": "Russia, Moscow / St. Petersburg (ru-central1)",
+   "ipv4_note": "1 public IPv4 0.26352 RUB/h",
+   "egress_note": "first 100 GB/mo free; then 1.42 RUB/GB",
+   "note": "2 vCPU 100% Ice Lake: 1.24 RUB/vCPU-h + 0.33 RUB/GB RAM-h; network SSD 0.0199 RUB/GB-h; snapshot 0.0051 RUB/GB-h; prices incl. VAT"
+  },
+  "vkcloud": {
+   "country": "Russia",
+   "region": "Russia, Moscow / St. Petersburg",
+   "ipv4_note": "187 RUB/30 days",
+   "egress_note": "VM traffic not billed (1 Gbit/s); S3 Hotbox egress 1.31 RUB/GB",
+   "note": "Cascade Lake 820 RUB/vCPU/30 days, RAM 223 RUB/GB/30 days, SSD 13 RUB/GB/30 days, snapshot 2.64 RUB/GB/30 days; VM traffic free; prices incl. VAT (until 2026-12-31)"
+  }
+ },
+ "MICRO_BENCHES": [
+  [
+   "fib",
+   "Рекурсивный fib(38)"
+  ],
+  [
+   "sieve",
+   "Решето Эратосфена до 50 млн"
+  ],
+  [
+   "sort",
+   "Сортировка 2 млн u32"
+  ],
+  [
+   "dot",
+   "Скалярное произведение 4 млн float64"
+  ],
+  [
+   "matmul",
+   "Матрица 120×120 float64 × 3"
+  ],
+  [
+   "bigint",
+   "2000! на произвольной точности"
+  ],
+  [
+   "hash",
+   "FNV-1a, 64 МиБ × 4"
+  ],
+  [
+   "sha256",
+   "SHA-256, 64 МиБ"
+  ],
+  [
+   "hmac",
+   "HMAC-SHA256, 4 КиБ × 20 000"
+  ],
+  [
+   "ed25519",
+   "Подпись и проверка Ed25519, 10 тыс."
+  ],
+  [
+   "aesgcm",
+   "AES-256-GCM: 4 КиБ × 20 000, encrypt+decrypt"
+  ],
+  [
+   "json",
+   "Разбор и сборка JSON, 100 тыс."
+  ],
+  [
+   "jsonschema",
+   "Валидация JSON по схеме, 2000 документов"
+  ],
+  [
+   "msgpack",
+   "Кодирование и декодирование MessagePack, 200 тыс."
+  ],
+  [
+   "ndjson",
+   "Поток NDJSON, 850 тыс. строк"
+  ],
+  [
+   "url",
+   "Разбор URL + query/form, 2000 итераций"
+  ],
+  [
+   "datetime",
+   "Формат+парсинг ISO8601 туда-обратно, 10000 меток"
+  ],
+  [
+   "html",
+   "UTF-8 валидация + HTML-экранирование, 64 КиБ × 1000"
+  ],
+  [
+   "base64",
+   "Base64 encode/decode, 64 КиБ × 200"
+  ],
+  [
+   "gzip",
+   "Сжатие и распаковка gzip, 200×64 КиБ"
+  ],
+  [
+   "brotli",
+   "Brotli q4: сжатие и распаковка, 200×64 КиБ"
+  ],
+  [
+   "regex",
+   "100 тыс. × 16 регулярных выражений для e-mail"
+  ],
+  [
+   "alloc",
+   "500 тыс. записей"
+  ],
+  [
+   "spawn",
+   "100 тыс. лёгких задач"
+  ],
+  [
+   "lru",
+   "LRU-кэш, 500 тыс. операций"
+  ]
+ ],
+ "HEAT_COLORS": [
+  "rgba(34,197,94,.16)",
+  "rgba(132,204,22,.18)",
+  "rgba(234,179,8,.22)",
+  "rgba(249,115,22,.26)",
+  "rgba(239,68,68,.30)",
+  "rgba(220,38,38,.42)"
+ ]
+}

@@ -1,0 +1,10 @@
+data
+results
+bin
+node_modules
+.venv
+**/__pycache__
+compute/rust/target
+
+**/bin
+**/obj

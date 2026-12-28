@@ -1,0 +1,37 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+micro/.venv/
+
+# Build outputs and local dependencies
+target/
+target-native/
+_build/
+deps/
+node_modules/
+micro/bin/
+
+# Generated benchmark inputs (run.py recreates them)
+micro/data/
+realworld/fixtures/
+
+# Logs
+*.log
+
+# Local tool artifacts
+uploads/
+
+# Secrets and caches (never commit)
+.env
+.env.*
+!.env.example
+.ruff_cache/
+
+# Per-language hyperfine dumps (merged into hyperfine.json)
+micro/results/hyperfine-*.json

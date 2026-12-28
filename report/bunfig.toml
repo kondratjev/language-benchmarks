@@ -1,0 +1,12 @@
+[fmt]
+printWidth = 120
+# semi = false
+
+[lint]
+# typeAware = true   # also run the rules that need types
+
+[lint.rules]
+# raw.json shapes are dynamic; explicit any is used at data edges
+"@typescript-eslint/no-explicit-any" = "off"
+# "no-console" = "warn"
+# "eqeqeq" = ["error", "smart"]
