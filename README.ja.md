@@ -4,13 +4,13 @@
 
 ![License](https://img.shields.io/badge/License-MIT-green) ![Languages](https://img.shields.io/badge/Languages-13-blue) ![Tests](https://img.shields.io/badge/Tests-42-blue) ![Offline](https://img.shields.io/badge/Offline-no_CDN-lightgrey)
 
-十三件の実装が 42 件のテストに合格します。十二言語がそれぞれ一件の実装を提供し、Bun AOT が Bun コードのコンパイル済みバリアントを加えます。`realworld/` のスタンドは PostgreSQL、Redis、MinIO S3 上で HTTP アプリケーションを実行します。`micro/` のセットは CPU と CLI タスクを実行します。インタラクティブレポートは [`index.html`](index.html)（EN）と [`index.ru.html`](index.ru.html)（RU）にあります。レポートは CDN なしでオフラインで動作します。ローカルビルドは `bun run report/src/main.tsx` によって実行されます。`benchmarks` リポジトリが公開された後、GitHub Pages が [EN](https://kondratjev.github.io/benchmarks/index.html) と [RU](https://kondratjev.github.io/benchmarks/index.ru.html) ページを提供します。生データは `*/results/raw.json` にあります。
+十三件の実装が 42 件のテストに合格します。十二言語がそれぞれ一件の実装を提供し、Bun AOT が Bun コードのコンパイル済みバリアントを加えます。`realworld/` のスタンドは PostgreSQL、Redis、MinIO S3 上で HTTP アプリケーションを実行します。`micro/` のセットは CPU と CLI タスクを実行します。インタラクティブレポートは [`index.html`](index.html)（EN）と [`index.ru.html`](index.ru.html)（RU）にあります。レポートは CDN なしでオフラインで動作します。ローカルビルドは `bun run report/src/main.tsx` によって実行されます。`benchmarks` リポジトリが公開された後、GitHub Pages が [EN](https://kondratjev.github.io/language-benchmarks/index.html) と [RU](https://kondratjev.github.io/language-benchmarks/index.ru.html) ページを提供します。生データは `*/results/raw.json` にあります。
 
 ## ナビゲーション
 
 | 内容 | 場所 | 中身 |
 |---|---|---|
-| **レポート** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [ブラウザで開く](https://kondratjev.github.io/benchmarks/index.html)（`bun run report/src/main.tsx`）| ヘッダーのフラグ切替; 実装 13 件 × テスト 42 件; 表、SVG チャート、コンパクトなシナリオ行、言語フィルター、ツールチップ、チャートや表の PNG エクスポート; 通貨切替 € / $ / ₽ を備えた 13 プロバイダーの CPU 利用率、リソース同等性、フルスタックコスト（CIS を含む: Selectel、Timeweb Cloud、Yandex Cloud、VK Cloud; 各プロバイダーの出身国が示されます）|
+| **レポート** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [ブラウザで開く](https://kondratjev.github.io/language-benchmarks/index.html)（`bun run report/src/main.tsx`）| ヘッダーのフラグ切替; 実装 13 件 × テスト 42 件; 表、SVG チャート、コンパクトなシナリオ行、言語フィルター、ツールチップ、チャートや表の PNG エクスポート; 通貨切替 € / $ / ₽ を備えた 13 プロバイダーの CPU 利用率、リソース同等性、フルスタックコスト（CIS を含む: Selectel、Timeweb Cloud、Yandex Cloud、VK Cloud; 各プロバイダーの出身国が示されます）|
 | **Real-world** | [`realworld/`](realworld/README.md) | Docker: 12 言語 + Bun AOT、HTTP + PostgreSQL 17 + Redis 7 + MinIO S3、38 シナリオ、アプリケーションあたり 2 vCPU / 512 MiB の制限 |
 | **Micro / CLI** | [`micro/`](micro/README.md) | 同一の CPU ワークロード 25 件 + hyperfine（wall/CPU/RSS）、ローカルまたは Linux コンテナ内 |
 | **サマリー** | `realworld/results/summary.md`、`micro/results/summary.md` | 最新実行の Markdown 表 |

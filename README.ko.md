@@ -4,13 +4,13 @@
 
 ![License](https://img.shields.io/badge/License-MIT-green) ![Languages](https://img.shields.io/badge/Languages-13-blue) ![Tests](https://img.shields.io/badge/Tests-42-blue) ![Offline](https://img.shields.io/badge/Offline-no_CDN-lightgrey)
 
-열세 개 구현이 42개 테스트를 통과합니다. 언어 열두 개가 구현 하나씩을 기여하고 Bun AOT는 Bun 코드의 컴파일 변형을 더합니다. `realworld/`의 스탠드는 PostgreSQL, Redis, MinIO S3 위에서 HTTP 애플리케이션을 실행합니다. `micro/`의 집합은 CPU와 CLI 작업을 실행합니다. 대화형 리포트는 [`index.html`](index.html) (EN)과 [`index.ru.html`](index.ru.html) (RU)에 있습니다. 리포트는 CDN 없이 오프라인으로 동작합니다. 로컬 빌드는 `bun run report/src/main.tsx`를 통해 실행됩니다. `benchmarks` 저장소가 공개된 뒤 GitHub Pages가 [EN](https://kondratjev.github.io/benchmarks/index.html)와 [RU](https://kondratjev.github.io/benchmarks/index.ru.html) 페이지를 제공합니다. 원본 데이터는 `*/results/raw.json`에 있습니다.
+열세 개 구현이 42개 테스트를 통과합니다. 언어 열두 개가 구현 하나씩을 기여하고 Bun AOT는 Bun 코드의 컴파일 변형을 더합니다. `realworld/`의 스탠드는 PostgreSQL, Redis, MinIO S3 위에서 HTTP 애플리케이션을 실행합니다. `micro/`의 집합은 CPU와 CLI 작업을 실행합니다. 대화형 리포트는 [`index.html`](index.html) (EN)과 [`index.ru.html`](index.ru.html) (RU)에 있습니다. 리포트는 CDN 없이 오프라인으로 동작합니다. 로컬 빌드는 `bun run report/src/main.tsx`를 통해 실행됩니다. `benchmarks` 저장소가 공개된 뒤 GitHub Pages가 [EN](https://kondratjev.github.io/language-benchmarks/index.html)와 [RU](https://kondratjev.github.io/language-benchmarks/index.ru.html) 페이지를 제공합니다. 원본 데이터는 `*/results/raw.json`에 있습니다.
 
 ## 탐색
 
 | 무엇 | 어디에 | 안에 무엇이 있는가 |
 |---|---|---|
-| **리포트** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [브라우저에서 열기](https://kondratjev.github.io/benchmarks/index.html) (`bun run report/src/main.tsx`) | 헤더의 국기 전환기; 구현 13개 × 테스트 42개; 표, SVG 차트, 간결한 시나리오 행, 언어 필터, 툴팁, 차트나 표의 PNG 내보내기; 통화 전환기 € / $ / ₽를 갖춘 13개 제공업체의 CPU 사용률, 자원 동등성, 전체 스택 비용 (CIS 포함: Selectel, Timeweb Cloud, Yandex Cloud, VK Cloud; 각 제공업체의 출신 국가가 표기됨) |
+| **리포트** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [브라우저에서 열기](https://kondratjev.github.io/language-benchmarks/index.html) (`bun run report/src/main.tsx`) | 헤더의 국기 전환기; 구현 13개 × 테스트 42개; 표, SVG 차트, 간결한 시나리오 행, 언어 필터, 툴팁, 차트나 표의 PNG 내보내기; 통화 전환기 € / $ / ₽를 갖춘 13개 제공업체의 CPU 사용률, 자원 동등성, 전체 스택 비용 (CIS 포함: Selectel, Timeweb Cloud, Yandex Cloud, VK Cloud; 각 제공업체의 출신 국가가 표기됨) |
 | **Real-world** | [`realworld/`](realworld/README.md) | Docker: 언어 12개 + Bun AOT, HTTP + PostgreSQL 17 + Redis 7 + MinIO S3, 시나리오 38개, 애플리케이션당 2 vCPU / 512 MiB 한도 |
 | **Micro / CLI** | [`micro/`](micro/README.md) | 동일한 CPU 워크로드 25개 + hyperfine (wall/CPU/RSS), 로컬 또는 Linux 컨테이너 |
 | **요약** | `realworld/results/summary.md`, `micro/results/summary.md` | 최신 실행의 Markdown 표 |

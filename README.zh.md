@@ -4,13 +4,13 @@
 
 ![License](https://img.shields.io/badge/License-MIT-green) ![Languages](https://img.shields.io/badge/Languages-13-blue) ![Tests](https://img.shields.io/badge/Tests-42-blue) ![Offline](https://img.shields.io/badge/Offline-no_CDN-lightgrey)
 
-十三个实现通过了 42 项测试。十二种语言各贡献一个实现，Bun AOT 则为 Bun 代码增加一个编译变体。`realworld/` 中的测试台运行基于 PostgreSQL、Redis 和 MinIO S3 的 HTTP 应用。`micro/` 中的集合运行 CPU 和 CLI 任务。交互式报告位于 [`index.html`](index.html)（EN）和 [`index.ru.html`](index.ru.html)（RU）。报告无需 CDN 即可离线工作。本地构建通过 `bun run report/src/main.tsx` 运行。GitHub Pages 在 `benchmarks` 仓库发布后提供 [EN](https://kondratjev.github.io/benchmarks/index.html) 和 [RU](https://kondratjev.github.io/benchmarks/index.ru.html) 页面。原始数据位于 `*/results/raw.json`。
+十三个实现通过了 42 项测试。十二种语言各贡献一个实现，Bun AOT 则为 Bun 代码增加一个编译变体。`realworld/` 中的测试台运行基于 PostgreSQL、Redis 和 MinIO S3 的 HTTP 应用。`micro/` 中的集合运行 CPU 和 CLI 任务。交互式报告位于 [`index.html`](index.html)（EN）和 [`index.ru.html`](index.ru.html)（RU）。报告无需 CDN 即可离线工作。本地构建通过 `bun run report/src/main.tsx` 运行。GitHub Pages 在 `benchmarks` 仓库发布后提供 [EN](https://kondratjev.github.io/language-benchmarks/index.html) 和 [RU](https://kondratjev.github.io/language-benchmarks/index.ru.html) 页面。原始数据位于 `*/results/raw.json`。
 
 ## 导航
 
 | 内容 | 位置 | 包含什么 |
 |---|---|---|
-| **报告** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [在浏览器中打开](https://kondratjev.github.io/benchmarks/index.html)（`bun run report/src/main.tsx`）| 页眉中的旗帜切换器；13 个实现 × 42 项测试；表格、SVG 图表、紧凑的场景行、语言过滤器、工具提示、将图表或表格导出为 PNG；13 家供应商的 CPU 利用率、资源等价性和全栈成本，带货币切换器 € / $ / ₽（包括独联体：Selectel、Timeweb Cloud、Yandex Cloud、VK Cloud；注明每家供应商的来源国家）|
+| **报告** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [在浏览器中打开](https://kondratjev.github.io/language-benchmarks/index.html)（`bun run report/src/main.tsx`）| 页眉中的旗帜切换器；13 个实现 × 42 项测试；表格、SVG 图表、紧凑的场景行、语言过滤器、工具提示、将图表或表格导出为 PNG；13 家供应商的 CPU 利用率、资源等价性和全栈成本，带货币切换器 € / $ / ₽（包括独联体：Selectel、Timeweb Cloud、Yandex Cloud、VK Cloud；注明每家供应商的来源国家）|
 | **真实世界** | [`realworld/`](realworld/README.md) | Docker：12 种语言 + Bun AOT，HTTP + PostgreSQL 17 + Redis 7 + MinIO S3，38 个场景，每应用限额 2 vCPU / 512 MiB |
 | **Micro / CLI** | [`micro/`](micro/README.md) | 25 项相同的 CPU 工作负载 + hyperfine（wall/CPU/RSS），本地或在 Linux 容器中运行 |
 | **汇总** | `realworld/results/summary.md`、`micro/results/summary.md` | 最新运行的 Markdown 表格 |

@@ -5,7 +5,7 @@
   "descTxt": "Go、Rust、Kotlin、Node、Bun、Deno、Elixir、Python、PHP、C#、Java、C++ による1つのHTTPアプリケーションの13実装のベンチマーク：RPS、レイテンシ、メモリ、CPU、コスト。同一のワークロードとチェックサム。",
   "keywords": "ベンチマーク、プログラミング言語、Go、Rust、Kotlin、Node.js、Bun、Deno、Elixir、Python、PHP、C#、Java、C++、HTTP、PostgreSQL、Redis、パフォーマンス、RPS、レイテンシ",
   "ogLocale": "ja_JP",
-  "canonical": "https://kondratjev.github.io/benchmarks/index.ja.html",
+  "canonical": "https://kondratjev.github.io/language-benchmarks/index.ja.html",
   "subTxt": "同一アプリケーションの十三実装（12言語と Bun AOT）：PostgreSQL、Redis、S3（MinIO）を備えた Docker HTTP スタックと、独立した CPU/CLI マイクロベンチマーク。入力、チェックサム、および 2 vCPU / 512 MiB の制限はすべての言語で同じです。詳細は <code>realworld/results/</code> と <code>micro/results/</code> にあります。",
   "tabAria": "レポートのセクション",
   "tabOverview": "概要",

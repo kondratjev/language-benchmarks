@@ -5,7 +5,7 @@
   "descTxt": "Συγκριτικές μετρήσεις 13 υλοποιήσεων μίας εφαρμογής HTTP σε Go, Rust, Kotlin, Node, Bun, Deno, Elixir, Python, PHP, C#, Java, C++: RPS, λανθάνωση, μνήμη, CPU και κόστος. Ίδια φόρτα εργασίας και αθροίσματα ελέγχου.",
   "keywords": "συγκριτικές μετρήσεις, γλώσσες προγραμματισμού, Go, Rust, Kotlin, Node.js, Bun, Deno, Elixir, Python, PHP, C#, Java, C++, HTTP, PostgreSQL, Redis, απόδοση, RPS, λανθάνωση",
   "ogLocale": "el_GR",
-  "canonical": "https://kondratjev.github.io/benchmarks/index.el.html",
+  "canonical": "https://kondratjev.github.io/language-benchmarks/index.el.html",
   "subTxt": "Δεκατρία υλοποιήσεις μίας εφαρμογής (12 γλώσσες και Bun AOT): μία στοίβα HTTP Docker με PostgreSQL, Redis και S3 (MinIO), καθώς και μία ξεχωριστή μικρομέτρηση CPU/CLI. Τα δεδομένα εισόδου, τα αθροίσματα ελέγχου και τα όρια 2 vCPU / 512 MiB είναι ίδια για κάθε γλώσσα. Λεπτομέρειες στα <code>realworld/results/</code> και <code>micro/results/</code>.",
   "tabAria": "Ενότητες αναφοράς",
   "tabOverview": "Επισκόπηση",

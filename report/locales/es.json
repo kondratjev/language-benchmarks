@@ -5,7 +5,7 @@
   "descTxt": "Benchmarks de 13 implementaciones de una misma aplicación HTTP en Go, Rust, Kotlin, Node, Bun, Deno, Elixir, Python, PHP, C#, Java, C++: RPS, latencia, memoria, CPU y coste. Cargas de trabajo y sumas de comprobación idénticas.",
   "keywords": "benchmarks, lenguajes de programación, Go, Rust, Kotlin, Node.js, Bun, Deno, Elixir, Python, PHP, C#, Java, C++, HTTP, PostgreSQL, Redis, rendimiento, RPS, latencia",
   "ogLocale": "es_ES",
-  "canonical": "https://kondratjev.github.io/benchmarks/index.es.html",
+  "canonical": "https://kondratjev.github.io/language-benchmarks/index.es.html",
   "subTxt": "Trece implementaciones de una misma aplicación (12 lenguajes y Bun AOT): un stack HTTP en Docker con PostgreSQL, Redis y S3 (MinIO), más un microbenchmark separado de CPU/CLI. Las entradas, las sumas de comprobación y los límites de 2 vCPU / 512 MiB son los mismos para todos los lenguajes. Los detalles están en <code>realworld/results/</code> y <code>micro/results/</code>.",
   "tabAria": "Secciones del informe",
   "tabOverview": "Resumen",

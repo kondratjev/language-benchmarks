@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kondratjev.github.io/benchmarks/sitemap.xml
+Sitemap: https://kondratjev.github.io/language-benchmarks/sitemap.xml

@@ -5,7 +5,7 @@
   "descTxt": "Go, Rust, Kotlin, Node, Bun, Deno, Elixir, Python, PHP, C#, Java, C++로 구현한 하나의 HTTP 애플리케이션 구현체 13개에 대한 벤치마크: RPS, 지연 시간, 메모리, CPU 및 비용. 동일한 워크로드와 체크섬.",
   "keywords": "벤치마크, 프로그래밍 언어, Go, Rust, Kotlin, Node.js, Bun, Deno, Elixir, Python, PHP, C#, Java, C++, HTTP, PostgreSQL, Redis, 성능, RPS, 지연 시간",
   "ogLocale": "ko_KR",
-  "canonical": "https://kondratjev.github.io/benchmarks/index.ko.html",
+  "canonical": "https://kondratjev.github.io/language-benchmarks/index.ko.html",
   "subTxt": "하나의 애플리케이션에 대한 구현체 열세 개(언어 12개와 Bun AOT): PostgreSQL, Redis 및 S3(MinIO)를 갖춘 Docker HTTP 스택과 별도의 CPU/CLI 마이크로벤치마크. 모든 언어에 대해 입력, 체크섬 및 2 vCPU / 512 MiB 제한이 동일합니다. 자세한 내용은 <code>realworld/results/</code>와 <code>micro/results/</code>에 있습니다.",
   "tabAria": "보고서 섹션",
   "tabOverview": "개요",

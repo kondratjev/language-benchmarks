@@ -5,7 +5,7 @@
   "descTxt": "Бенчмарки 13 реализаций одного HTTP-приложения на Go, Rust, Kotlin, Node, Bun, Deno, Elixir, Python, PHP, C#, Java, C++: RPS, задержки, память, CPU и стоимость. Одинаковые сценарии и проверки.",
   "keywords": "бенчмарки языков программирования, Go, Rust, Kotlin, Node.js, Bun, Deno, Elixir, Python, PHP, C#, Java, C++, HTTP, PostgreSQL, Redis, производительность, RPS, задержки",
   "ogLocale": "ru_RU",
-  "canonical": "https://kondratjev.github.io/benchmarks/index.ru.html",
+  "canonical": "https://kondratjev.github.io/language-benchmarks/index.ru.html",
   "subTxt": "Тринадцать реализаций одного приложения (12 языков + Bun AOT): HTTP-стенд с PostgreSQL, Redis и S3 (MinIO) в Docker плюс отдельный CPU/CLI-микробенчмарк. Одинаковые входные данные, checksums и лимиты 2 vCPU / 512 MiB. Подробности — в <code>realworld/results/</code> и <code>micro/results/</code>.",
   "tabAria": "Разделы отчёта",
   "tabOverview": "Обзор",

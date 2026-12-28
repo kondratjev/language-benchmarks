@@ -282,15 +282,15 @@ export async function main(): Promise<void> {
             <meta name="keywords" content={B.keywords} />
             <meta name="robots" content="index, follow" />
             <link rel="canonical" href={B.canonical} />
-            <link rel="alternate" hreflang="ru" href="https://kondratjev.github.io/benchmarks/index.ru.html" />
-            <link rel="alternate" hreflang="en" href="https://kondratjev.github.io/benchmarks/" />
-            <link rel="alternate" hreflang="zh" href="https://kondratjev.github.io/benchmarks/index.zh.html" />
-            <link rel="alternate" hreflang="ko" href="https://kondratjev.github.io/benchmarks/index.ko.html" />
-            <link rel="alternate" hreflang="ja" href="https://kondratjev.github.io/benchmarks/index.ja.html" />
-            <link rel="alternate" hreflang="el" href="https://kondratjev.github.io/benchmarks/index.el.html" />
-            <link rel="alternate" hreflang="es" href="https://kondratjev.github.io/benchmarks/index.es.html" />
-            <link rel="alternate" hreflang="x-default" href="https://kondratjev.github.io/benchmarks/" />
-            <meta property="og:image" content="https://kondratjev.github.io/benchmarks/og-image.png" />
+            <link rel="alternate" hreflang="ru" href="https://kondratjev.github.io/language-benchmarks/index.ru.html" />
+            <link rel="alternate" hreflang="en" href="https://kondratjev.github.io/language-benchmarks/" />
+            <link rel="alternate" hreflang="zh" href="https://kondratjev.github.io/language-benchmarks/index.zh.html" />
+            <link rel="alternate" hreflang="ko" href="https://kondratjev.github.io/language-benchmarks/index.ko.html" />
+            <link rel="alternate" hreflang="ja" href="https://kondratjev.github.io/language-benchmarks/index.ja.html" />
+            <link rel="alternate" hreflang="el" href="https://kondratjev.github.io/language-benchmarks/index.el.html" />
+            <link rel="alternate" hreflang="es" href="https://kondratjev.github.io/language-benchmarks/index.es.html" />
+            <link rel="alternate" hreflang="x-default" href="https://kondratjev.github.io/language-benchmarks/" />
+            <meta property="og:image" content="https://kondratjev.github.io/language-benchmarks/og-image.png" />
             <meta property="og:image:alt" content={B.seoTitle} />
             <meta property="og:type" content="website" />
             <meta property="og:site_name" content={B.seoTitle} />
@@ -299,7 +299,7 @@ export async function main(): Promise<void> {
             <meta property="og:url" content={B.canonical} />
             <meta property="og:locale" content={B.ogLocale} />
             <meta name="twitter:card" content="summary_large_image" />
-            <meta name="twitter:image" content="https://kondratjev.github.io/benchmarks/og-image.png" />
+            <meta name="twitter:image" content="https://kondratjev.github.io/language-benchmarks/og-image.png" />
             <meta name="twitter:title" content={B.seoTitle} />
             <meta name="twitter:description" content={B.descTxt} />
             <script type="application/ld+json">{jsonLd}</script>
@@ -375,7 +375,7 @@ export async function main(): Promise<void> {
                   </button>
                   <a
                     class="gh-link"
-                    href="https://github.com/kondratjev/benchmarks"
+                    href="https://github.com/kondratjev/language-benchmarks"
                     aria-label="GitHub"
                     title={B.ghTitle}
                   >
@@ -456,19 +456,19 @@ export async function main(): Promise<void> {
   await Bun.write(ROOT + "report.css", CSS);
   await Bun.write(
     ROOT + "robots.txt",
-    "User-agent: *\nAllow: /\n\nSitemap: https://kondratjev.github.io/benchmarks/sitemap.xml\n",
+    "User-agent: *\nAllow: /\n\nSitemap: https://kondratjev.github.io/language-benchmarks/sitemap.xml\n",
   );
   await Bun.write(
     ROOT + "sitemap.xml",
     '<?xml version="1.0" encoding="UTF-8"?>\n' +
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-      `  <url><loc>https://kondratjev.github.io/benchmarks/</loc><lastmod>${seoDate}</lastmod></url>\n` +
-      `  <url><loc>https://kondratjev.github.io/benchmarks/index.ru.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
-      `  <url><loc>https://kondratjev.github.io/benchmarks/index.el.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
-      `  <url><loc>https://kondratjev.github.io/benchmarks/index.es.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
-      `  <url><loc>https://kondratjev.github.io/benchmarks/index.zh.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
-      `  <url><loc>https://kondratjev.github.io/benchmarks/index.ko.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
-      `  <url><loc>https://kondratjev.github.io/benchmarks/index.ja.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
+      `  <url><loc>https://kondratjev.github.io/language-benchmarks/</loc><lastmod>${seoDate}</lastmod></url>\n` +
+      `  <url><loc>https://kondratjev.github.io/language-benchmarks/index.ru.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
+      `  <url><loc>https://kondratjev.github.io/language-benchmarks/index.el.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
+      `  <url><loc>https://kondratjev.github.io/language-benchmarks/index.es.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
+      `  <url><loc>https://kondratjev.github.io/language-benchmarks/index.zh.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
+      `  <url><loc>https://kondratjev.github.io/language-benchmarks/index.ko.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
+      `  <url><loc>https://kondratjev.github.io/language-benchmarks/index.ja.html</loc><lastmod>${seoDate}</lastmod></url>\n` +
       "</urlset>\n",
   );
   for (const [path, size] of written) {
