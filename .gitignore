@@ -11,6 +11,7 @@ micro/.venv/
 
 # Build outputs and local dependencies
 .dart_tool/
+.build/
 target/
 target-native/
 _build/

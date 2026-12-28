@@ -1,0 +1,5 @@
+module CBcrypt [system] {
+    header "/usr/include/crypt.h"
+    link "crypt"
+    export *
+}

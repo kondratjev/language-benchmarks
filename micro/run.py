@@ -134,6 +134,7 @@ def compute_impls():
         ("cpp", [BIN / "cpp/bench_cpp", data]),
         ("dart", [BIN / "dart-bench", data]),
         ("ruby", ["ruby", "--yjit", ROOT / "compute/ruby/bench.rb", data]),
+        ("swift", [BIN / "swift-bench", data]),
     ]
 
 
@@ -324,6 +325,21 @@ def build(only_langs=None, rebuild=False):
             raise SystemExit("ruby not found (use --docker for Ruby)")
         log("build: ruby compute")
         sh(["bundle", "install", "--quiet"], cwd=ROOT / "compute/ruby")
+    if not only_langs or "swift" in only_langs:
+        if not shutil.which("swift"):
+            raise SystemExit("swift not found (use --docker for Swift)")
+        log("build: swift compute (release)")
+        sh(
+            ["swift", "build", "-c", "release", "--product", "Bench"],
+            cwd=ROOT / "compute/swift",
+        )
+        sh(
+            [
+                "cp",
+                str(ROOT / "compute/swift/.build/release/Bench"),
+                str(BIN / "swift-bench"),
+            ]
+        )
     log("build: done")
 
 

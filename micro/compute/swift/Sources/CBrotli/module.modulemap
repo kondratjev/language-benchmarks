@@ -1,0 +1,10 @@
+module CBrotli [system] {
+    header "/usr/include/brotli/encode.h"
+    header "/usr/include/brotli/decode.h"
+
+    link "brotlienc"
+    link "brotlidec"
+    link "brotlicommon"
+
+    export *
+}

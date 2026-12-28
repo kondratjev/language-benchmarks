@@ -208,6 +208,25 @@ COPY --from=ruby-build /src /app
 COPY compute/ruby/Gemfile compute/ruby/Gemfile.lock* ./
 ENTRYPOINT []
 
+FROM swift:6.2 AS swift-build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libbrotli-dev zlib1g-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY compute/swift/Package.swift compute/swift/Package.resolved* ./
+RUN swift package resolve
+COPY compute/swift/Sources ./Sources
+RUN swift build -c release --product Bench
+
+FROM swift:6.2-slim AS swift
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        libbrotli1 zlib1g \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=hyperfine /usr/local/bin/hyperfine /usr/local/bin/hyperfine
+WORKDIR /app
+COPY --from=swift-build /src/.build/release/Bench /app/bench
+ENTRYPOINT []
+
 FROM dart:3.14.5 AS dart-build
 WORKDIR /src
 COPY compute/dart/pubspec.yaml compute/dart/pubspec.lock ./

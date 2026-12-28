@@ -458,6 +458,35 @@
      "en": "<code>redis</code> (pool), <code>aws-sdk-s3</code>, <code>graphql-ruby</code>, <code>jwt</code>, <code>argon2</code>/<code>bcrypt</code> (semaphore 8), <code>websocket-driver</code>, stdlib <code>csv</code>"
     }
    }
+  },
+  {
+   "id": "swift",
+   "name": "Swift",
+   "badgeName": "Swift",
+   "color": "#F05138",
+   "colorDark": "#FF7A5C",
+   "runtimeVersion": "6.2.4",
+   "runtimeDesc": "hummingbird + postgres-nio + valkey-swift; micro: swift-crypto, msgpack; native binary (swift build -c release)",
+   "dir": "swift",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "/app/bench",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>hummingbird</code> (SwiftNIO, 1 процесс)",
+     "en": "<code>hummingbird</code> (SwiftNIO, 1 process)"
+    },
+    "db": {
+     "ru": "<code>postgres-nio</code> (пул, 1 процесс)",
+     "en": "<code>postgres-nio</code> (pool, 1 process)"
+    },
+    "misc": {
+     "ru": "<code>valkey-swift</code>, <code>jwt-kit</code>, <code>soto</code> S3, <code>graphql-swift</code>, <code>grpc-swift</code>, libargon2 FFI, libxcrypt bcrypt",
+     "en": "<code>valkey-swift</code>, <code>jwt-kit</code>, <code>soto</code> S3, <code>graphql-swift</code>, <code>grpc-swift</code>, libargon2 FFI, libxcrypt bcrypt"
+    }
+   }
   }
  ]
 }
