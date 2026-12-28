@@ -63,50 +63,50 @@ Java keeps all classes in `src/main/java/` (`Main`, `Http`, `Db`, `Cache`, `Auth
 
 ## Results
 
-Tables for all 13 implementations sit in [`results/summary.md`](results/summary.md) and [`../index.html`](../index.html). Tables cover RPS, p50/p95/p99, memory, CPU, sweep, step-load, and cache stats. The excerpts below come from `results/raw.json`. They cover 13 implementations across 38 scenarios. Tables below show streaming establishment errors for php and kotlin on ws and grpc. They also show argon2 timeouts for deno.
+Tables for all 16 implementations sit in [`results/summary.md`](results/summary.md) and [`../index.html`](../index.html). Tables cover RPS, p50/p95/p99, memory, CPU, sweep, step-load, and cache stats. The excerpts below come from `results/raw.json`. They cover 16 implementations across 38 scenarios. Tables below show streaming establishment errors for php and kotlin on ws and grpc. They also show argon2 timeouts for deno.
 
 ### Throughput, RPS (median)
 
 | scenario | go | rust | kotlin | node | bun | bun-aot | deno | elixir | python | php | csharp | java | cpp |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| db_read | 62 726 | 71 166 | 25 274 | 32 861 | 65 525 | 64 475 | 39 626 | 25 235 | 17 849 | 8 078 | 36 328 | 54 690 | 52 492 | 21 731 |
-| db_write | 13 288 | 14 854 | 18 067 | 13 491 | 14 898 | 15 388 | 13 522 | 11 201 | 14 072 | 3 049 | 12 972 | 17 289 | 15 016 | 8 480 |
-| db_join | 3 609 | 3 544 | 3 895 | 3 773 | 3 394 | 3 410 | 3 639 | 3 403 | 4 478 | 3 543 | 3 452 | 3 686 | 3 509 | 3 674 |
-| batch_write | 10 817 | 10 918 | 11 709 | 8 230 | 11 299 | 11 723 | 9 217 | 8 982 | 9 107 | 2 869 | 9 535 | 12 927 | 12 303 | 8 441 |
-| pipeline20 | 7 744 | 5 437 | 3 668 | 5 047 | 5 581 | 5 226 | 5 975 | 1 619 | 1 185 | 3 428 | 6 613 | 3 451 | 6 566 | 1 806 |
-| transfer | 1 501 | 1 952 | 2 288 | 1 457 | 1 897 | 2 001 | 1 736 | 1 567 | 1 345 | 2 145 | 1 923 | 2 376 | 1 640 | 1 343 |
-| pg_types | 10 174 | 11 055 | 4 660 | 2 449 | 8 066 | 8 952 | 3 008 | 3 451 | 1 662 | 3 347 | 9 953 | 10 048 | 11 052 | 1 903 |
-| range_scan | 28 768 | 30 714 | 15 595 | 13 440 | 29 821 | 30 215 | 23 733 | 15 506 | 10 022 | 5 090 | 21 617 | 26 252 | 25 715 | 8 497 |
-| latency_floor | 1 017 | 1 016 | 1 015 | 1 017 | 1 014 | 1 016 | 1 016 | 1 014 | 1 014 | 1 013 | 1 015 | 1 014 | 1 017 | 1 015 |
-| cache_read | 47 917 | 93 647 | 53 214 | 65 593 | 69 823 | 68 716 | 71 241 | 34 746 | 22 694 | 9 405 | 63 520 | 68 109 | 61 513 | 33 889 |
-| cache_mixed | 39 459 | 70 207 | 29 885 | 29 402 | 61 706 | 60 681 | 34 720 | 21 508 | 10 731 | 6 424 | 45 594 | 45 780 | 38 595 | 19 856 |
-| media | 184 | 203 | 166 | 179 | 223 | 223 | 171 | 117 | 175 | 69.1 | 162 | 164 | 178 | 201 |
-| media_read | 683 | 476 | 672 | 675 | 689 | 696 | 658 | 535 | 553 | 234 | 683 | 688 | 684 | 643 |
-| upload | 6 113 | 14 712 | 2 793 | 4 936 | 15 464 | 17 580 | 2 270 | 1 969 | 5 544 | 2 855 | 2 953 | 6 398 | 6 225 | 734 |
-| stream | 15 632 | 15 477 | 1 648 | 12 054 | 10 861 | 10 638 | 11 464 | 8 904 | 12 761 | 5 877 | 4 047 | 12 296 | 12 834 | 12 152 |
-| aggregate | 801 | 700 | 266 | 744 | 794 | 803 | 790 | 663 | 736 | 94.5 | 780 | 730 | 798 | 747 |
-| sse | 20 000 | 20 760 | 20 300 | 20 627 | 20 000 | 20 000 | 20 000 | 19 631 | 20 035 | 15 204 | 21 064 | 20 000 | 20 000 | 19 817 |
-| ws | 18 504 | 19 536 | 0.0 | 19 871 | 19 660 | 19 647 | 18 778 | 19 524 | 19 930 | 20 000 | 19 984 | 19 963 | 18 435 | 19 891 |
-| ws_broadcast | 2 628 | 2 453 | 1 104 | 2 056 | 16 293 | 21 258 | 2 481 | 903 | 2 016 | 0.0 | 4 327 | 2 664 | 2 771 | 1 102 |
-| grpc | 19 981 | 20 691 | 19 846 | 19 038 | 20 138 | 20 081 | 16 736 | 20 354 | 20 175 | 0.0 | 20 160 | 20 138 | 20 407 | 20 388 |
-| grpc_unary | 55 393 | 63 112 | 41 950 | 11 788 | 29 600 | 23 451 | 9 896 | 21 742 | 14 409 | 0.0 | 54 616 | 39 070 | 56 385 | 20 856 |
-| grpc_client_stream | 42 980 | 57 946 | 15 246 | 9 537 | 21 580 | 14 899 | 8 079 | 18 856 | 9 000 | 0.0 | 44 473 | 13 070 | 33 018 | 9 200 |
-| delay | 65 754 | 69 937 | 64 931 | 68 865 | 74 719 | 73 459 | 68 226 | 54 609 | 54 990 | 683 | 69 284 | 49 489 | 70 648 | 39 856 |
-| static_file | 46 546 | 10 707 | 4 813 | 4 736 | 43 445 | 44 121 | 9 915 | 13 236 | 9 005 | 9 363 | 13 760 | 19 157 | 44 976 | 9 129 |
-| parse | 7 459 | 10 468 | 2 881 | 3 192 | 6 197 | 11 393 | 5 192 | 1 794 | 2 302 | 2 256 | 4 675 | 8 423 | 10 111 | 2 585 |
-| large_json | 3 889 | 4 240 | 3 463 | 3 132 | 5 744 | 6 363 | 4 111 | 742 | 1 451 | 3 086 | 3 036 | 5 262 | 7 597 | 1 268 |
-| nested | 3 427 | 11 098 | 7 132 | 5 503 | 7 523 | 11 721 | 7 311 | 1 067 | 742 | 2 533 | 3 799 | 16 749 | 9 887 | 863 |
-| compression | 1 480 | 1 098 | 1 145 | 1 420 | 2 080 | 2 133 | 1 929 | 568 | 836 | 1 177 | 1 637 | 1 374 | 1 759 | 812 |
-| csv_import | 15.8 | 19.3 | 15.2 | 23.4 | 21.3 | 22.4 | 24.4 | 25.8 | 17.9 | 12.1 | 23.6 | 16.3 | 14.1 | 23.8 |
-| csv_export | 540 | 1 405 | 2 271 | 155 | 430 | 570 | 196 | 24.8 | 134 | 436 | 696 | 1 338 | 2 438 | 246 |
-| graphql | 5 985 | 11 266 | 984 | 4 738 | 17 453 | 17 317 | 6 653 | 4 741 | 1 109 | 2 276 | 8 301 | 11 874 | 14 676 | 7 344 |
-| fortunes | 50 041 | 65 286 | 29 726 | 27 298 | 60 922 | 60 208 | 30 471 | 19 897 | 17 510 | 5 272 | 43 665 | 53 252 | 46 441 | 13 502 |
-| qr | 32 498 | 51 594 | 36 235 | 10 356 | 37 816 | 41 821 | 13 188 | 3 808 | 6 556 | 3 501 | 36 814 | 32 660 | 38 843 | 51 923 |
-| auth | 36 192 | 51 706 | 39 963 | 16 285 | 38 380 | 38 424 | 15 879 | 18 861 | 16 406 | 6 576 | 38 244 | 33 154 | 41 778 | 15 699 |
-| password | 14.9 | 10.3 | 8.0 | 13.4 | 15.5 | 15.6 | 9.2 | 17.0 | 10.6 | 9.6 | 13.2 | 13.1 | 12.6 | 6.4 |
-| argon2 | 43.1 | 34.0 | 19.9 | 43.4 | 52.2 | 52.2 | 18.8 | 64.8 | 34.2 | 28.0 | 58.6 | 36.9 | 50.9 | 6.4 |
-| hash | 1 677 | 553 | 1 295 | 991 | 2 047 | 2 257 | 2 042 | 1 867 | 2 122 | 124 | 1 576 | 2 235 | 1 285 | 158 |
-| mixed | 51 577 | 62 085 | 31 948 | 20 655 | 55 220 | 55 367 | 28 307 | 18 037 | 13 454 | 5 048 | 37 453 | 44 615 | 48 764 | 20 493 |
+| db_read | 62 726 | 71 166 | 25 274 | 32 861 | 65 525 | 64 475 | 39 626 | 25 235 | 17 849 | 8 078 | 36 328 | 54 690 | 52 492 | 21 731 | 7 870 | 17 423 |
+| db_write | 13 288 | 14 854 | 18 067 | 13 491 | 14 898 | 15 388 | 13 522 | 11 201 | 14 072 | 3 049 | 12 972 | 17 289 | 15 016 | 8 480 | 6 279 | 12 257 |
+| db_join | 3 609 | 3 544 | 3 895 | 3 773 | 3 394 | 3 410 | 3 639 | 3 403 | 4 478 | 3 543 | 3 452 | 3 686 | 3 509 | 3 674 | 2 953 | 2 067 |
+| batch_write | 10 817 | 10 918 | 11 709 | 8 230 | 11 299 | 11 723 | 9 217 | 8 982 | 9 107 | 2 869 | 9 535 | 12 927 | 12 303 | 8 441 | 5 204 | 9 798 |
+| pipeline20 | 7 744 | 5 437 | 3 668 | 5 047 | 5 581 | 5 226 | 5 975 | 1 619 | 1 185 | 3 428 | 6 613 | 3 451 | 6 566 | 1 806 | 1 722 | 1 422 |
+| transfer | 1 501 | 1 952 | 2 288 | 1 457 | 1 897 | 2 001 | 1 736 | 1 567 | 1 345 | 2 145 | 1 923 | 2 376 | 1 640 | 1 343 | 1 090 | 1 517 |
+| pg_types | 10 174 | 11 055 | 4 660 | 2 449 | 8 066 | 8 952 | 3 008 | 3 451 | 1 662 | 3 347 | 9 953 | 10 048 | 11 052 | 1 903 | 1 366 | 470 |
+| range_scan | 28 768 | 30 714 | 15 595 | 13 440 | 29 821 | 30 215 | 23 733 | 15 506 | 10 022 | 5 090 | 21 617 | 26 252 | 25 715 | 8 497 | 5 499 | 5 820 |
+| latency_floor | 1 017 | 1 016 | 1 015 | 1 017 | 1 014 | 1 016 | 1 016 | 1 014 | 1 014 | 1 013 | 1 015 | 1 014 | 1 017 | 1 015 | 1 015 | 1 014 |
+| cache_read | 47 917 | 93 647 | 53 214 | 65 593 | 69 823 | 68 716 | 71 241 | 34 746 | 22 694 | 9 405 | 63 520 | 68 109 | 61 513 | 33 889 | 9 085 | 19 131 |
+| cache_mixed | 39 459 | 70 207 | 29 885 | 29 402 | 61 706 | 60 681 | 34 720 | 21 508 | 10 731 | 6 424 | 45 594 | 45 780 | 38 595 | 19 856 | 6 025 | 8 910 |
+| media | 184 | 203 | 166 | 179 | 223 | 223 | 171 | 117 | 175 | 69.1 | 162 | 164 | 178 | 201 | 180 | 75.9 |
+| media_read | 683 | 476 | 672 | 675 | 689 | 696 | 658 | 535 | 553 | 234 | 683 | 688 | 684 | 643 | 623 | 284 |
+| upload | 6 113 | 14 712 | 2 793 | 4 936 | 15 464 | 17 580 | 2 270 | 1 969 | 5 544 | 2 855 | 2 953 | 6 398 | 6 225 | 883 | 604 | 1 403 |
+| stream | 15 632 | 15 477 | 1 648 | 12 054 | 10 861 | 10 638 | 11 464 | 8 904 | 12 761 | 5 877 | 4 047 | 12 296 | 12 834 | 12 152 | 6 541 | 9 184 |
+| aggregate | 801 | 700 | 266 | 744 | 794 | 803 | 790 | 663 | 736 | 94.5 | 780 | 730 | 798 | 747 | 768 | 33.5 |
+| sse | 20 000 | 20 760 | 20 300 | 20 627 | 20 000 | 20 000 | 20 000 | 19 631 | 20 035 | 15 204 | 21 064 | 20 000 | 20 000 | 19 817 | 20 011 | 18 833 |
+| ws | 18 504 | 19 536 | 0.0 | 19 871 | 19 660 | 19 647 | 18 778 | 19 524 | 19 930 | 20 000 | 19 984 | 19 963 | 18 435 | 19 891 | 12 421 | 19 652 |
+| ws_broadcast | 2 628 | 2 453 | 1 104 | 2 056 | 16 293 | 21 258 | 2 481 | 903 | 2 016 | 0.0 | 4 327 | 2 664 | 2 771 | 1 102 | 65.3 | 1 032 |
+| grpc | 19 981 | 20 691 | 19 846 | 19 038 | 20 138 | 20 081 | 16 736 | 20 354 | 20 175 | 0.0 | 20 160 | 20 138 | 20 407 | 20 388 | 4 054 | 13 369 |
+| grpc_unary | 55 393 | 63 112 | 41 950 | 11 788 | 29 600 | 23 451 | 9 896 | 21 742 | 14 409 | 0.0 | 54 616 | 39 070 | 56 385 | 20 856 | 5 891 | 10 697 |
+| grpc_client_stream | 42 980 | 57 946 | 15 246 | 9 537 | 21 580 | 14 899 | 8 079 | 18 856 | 9 000 | 0.0 | 44 473 | 13 070 | 33 018 | 9 200 | 2 862 | 7 075 |
+| delay | 65 754 | 69 937 | 64 931 | 68 865 | 74 719 | 73 459 | 68 226 | 54 609 | 54 990 | 683 | 69 284 | 49 489 | 70 648 | 39 856 | 8 717 | 24 789 |
+| static_file | 46 546 | 10 707 | 4 813 | 4 736 | 43 445 | 44 121 | 9 915 | 13 236 | 9 005 | 9 363 | 13 760 | 19 157 | 44 976 | 9 129 | 5 275 | 10 450 |
+| parse | 7 459 | 10 468 | 2 881 | 3 192 | 6 197 | 11 393 | 5 192 | 1 794 | 2 302 | 2 256 | 4 675 | 8 423 | 10 111 | 2 585 | 1 921 | 225 |
+| large_json | 3 889 | 4 240 | 3 463 | 3 132 | 5 744 | 6 363 | 4 111 | 742 | 1 451 | 3 086 | 3 036 | 5 262 | 7 597 | 1 268 | 918 | 971 |
+| nested | 3 427 | 11 098 | 7 132 | 5 503 | 7 523 | 11 721 | 7 311 | 1 067 | 742 | 2 533 | 3 799 | 16 749 | 9 887 | 1 857 | 769 | 3 013 |
+| compression | 1 480 | 1 098 | 1 145 | 1 420 | 2 080 | 2 133 | 1 929 | 568 | 836 | 1 177 | 1 637 | 1 374 | 1 759 | 812 | 554 | 544 |
+| csv_import | 15.8 | 19.3 | 15.2 | 23.4 | 21.3 | 22.4 | 24.4 | 25.8 | 17.9 | 12.1 | 23.6 | 16.3 | 14.1 | 23.8 | 18.3 | 18.3 |
+| csv_export | 540 | 1 405 | 2 271 | 155 | 430 | 570 | 196 | 24.8 | 134 | 436 | 696 | 1 338 | 2 438 | 298 | 122 | 24.2 |
+| graphql | 5 985 | 11 266 | 984 | 4 738 | 17 453 | 17 317 | 6 653 | 4 741 | 1 109 | 2 276 | 8 301 | 11 874 | 14 676 | 7 344 | 2 211 | 1 631 |
+| fortunes | 50 041 | 65 286 | 29 726 | 27 298 | 60 922 | 60 208 | 30 471 | 19 897 | 17 510 | 5 272 | 43 665 | 53 252 | 46 441 | 13 502 | 4 784 | 11 599 |
+| qr | 32 498 | 51 594 | 36 235 | 10 356 | 37 816 | 41 821 | 13 188 | 3 808 | 6 556 | 3 501 | 36 814 | 32 660 | 38 843 | 51 923 | 13 894 | 30 225 |
+| auth | 36 192 | 51 706 | 39 963 | 16 285 | 38 380 | 38 424 | 15 879 | 18 861 | 16 406 | 6 576 | 38 244 | 33 154 | 41 778 | 15 699 | 4 983 | 8 648 |
+| password | 14.9 | 10.3 | 8.0 | 13.4 | 15.5 | 15.6 | 9.2 | 17.0 | 10.6 | 9.6 | 13.2 | 13.1 | 12.6 | 6.4 | 10.8 | 10.0 |
+| argon2 | 43.1 | 34.0 | 19.9 | 43.4 | 52.2 | 52.2 | 18.8 | 64.8 | 34.2 | 28.0 | 58.6 | 36.9 | 50.9 | 6.4 | 58.2 | 38.9 |
+| hash | 1 677 | 553 | 1 295 | 991 | 2 047 | 2 257 | 2 042 | 1 867 | 2 122 | 124 | 1 576 | 2 235 | 1 285 | 158 | 447 | 1 536 |
+| mixed | 51 577 | 62 085 | 31 948 | 20 655 | 55 220 | 55 367 | 28 307 | 18 037 | 13 454 | 5 048 | 37 453 | 44 615 | 48 764 | 20 493 | 7 342 | 13 321 |
 
 ### Argon2id (m=16384 KiB, t=2, p=1, PHC hash+verify, semaphore 8, c=64)
 
@@ -114,11 +114,13 @@ Tables for all 13 implementations sit in [`results/summary.md`](results/summary.
 |---|---:|---:|---:|---:|---:|
 | elixir | 65 | 984.4 | 993.0 | 130.9 | 98.8 / 75% |
 | csharp | 59 | 1 036.3 | 2 094.1 | 287.1 | 287.1 / 100% |
+| ruby | 58 | 1 100.0 | 2 173.7 | 503.1 | 227.7 / 45% |
 | bun-aot | 52 | 1 095.4 | 1 465.7 | 87.5 | 19.5 / 22% |
 | bun | 52 | 1 176.3 | 1 401.6 | 114.8 | 42.3 / 37% |
 | cpp | 51 | 1 106.8 | 2 308.7 | 189.4 | 45.9 / 24% |
 | node | 43 | 1 017.6 | 2 113.4 | 223.4 | 101.1 / 45% |
 | go | 43 | 1 457.0 | 1 688.3 | 257.1 | 240.2 / 93% |
+| swift | 39 | 1 697.0 | 1 909.8 | 303.2 | 303.0 / 100% |
 | java | 37 | 1 703.1 | 1 809.2 | 417.2 | 404.1 / 97% |
 | python | 34 | 1 806.1 | 2 203.2 | 407.4 | 287.1 / 70% |
 | rust | 34 | 1 887.2 | 2 011.5 | 162.0 | 33.7 / 21% |
@@ -146,6 +148,8 @@ Eight slots and memory bandwidth cap Argon2 throughput. The table above lists RP
 | dart | 20 493 | 5.63 | 6.61 | 1.18× | 3.14 / 5.28 | 3.13 |
 | elixir | 18 037 | 3.90 | 5.32 | 1.36× | 3.56 / 4.70 | 9.83 |
 | python | 13 454 | 7.53 | 11.32 | 1.50× | 5.08 / 8.84 | 5.45 |
+| swift | 13 321 | 39.11 | 45.15 | 1.15× | 2.65 / 11.44 | 39.93 |
+| ruby | 7 342 | 13.73 | 15.32 | 1.12× | 8.58 / 12.83 | 12.72 |
 | php | 5 048 | 18.70 | 28.79 | 1.54× | 11.95 / 23.58 | 31.25 |
 
 ### Transfer FOR UPDATE (10 hot accounts)
@@ -162,10 +166,12 @@ Eight slots and memory bandwidth cap Argon2 throughput. The table above lists RP
 | deno | 1 736 | 125.9 |
 | cpp | 1 640 | 156.0 |
 | elixir | 1 567 | 108.4 |
+| swift | 1 517 | 115.3 |
 | go | 1 501 | 164.8 |
 | node | 1 457 | 146.4 |
 | python | 1 345 | 162.7 |
 | dart | 1 343 | 131.1 |
+| ruby | 1 090 | 263.8 |
 
 ### Pipeline 20 SQL
 
@@ -183,7 +189,9 @@ Eight slots and memory bandwidth cap Argon2 throughput. The table above lists RP
 | java | 3 451 | 63.3 |
 | php | 3 428 | 39.6 |
 | dart | 1 806 | 59.5 |
+| ruby | 1 722 | 153.6 |
 | elixir | 1 619 | 63.5 |
+| swift | 1 422 | 65.1 |
 | python | 1 185 | 138.7 |
 
 ### Sweep c=1000, idle, cold start
@@ -203,23 +211,25 @@ Eight slots and memory bandwidth cap Argon2 throughput. The table above lists RP
 | elixir | 22 003 | 54 | 85.8 | 532 |
 | python | 18 187 | 161 | 159.9 | 1010 |
 | dart | 15 719 | 80 | 15.7 | 113 |
+| swift | 15 467 | 1050 | 23.7 | 213 |
 | php | 8 274 | 179 | 260.5 | 596 |
+| ruby | 3 875 | 3190 | 174.8 | 898 |
 
 ## Observations
 
 - In `mixed`, Rust, Bun AOT, Bun JIT, and Go lead the throughput table. C++ follows them. Degradation divides mixed read p99 by isolated db_read p99. Values under 1× mean the mixed run stayed smoother. JIT warmup and noise can produce that shape. Values over 1× point to event loop or CPU saturation.
-- `transfer` keeps every balance sum unchanged. PostgreSQL row locks on 10 hot rows serialize the work. Java tops the transfer table. Dart closes it. The full order sits in the transfer table above.
+- `transfer` keeps every balance sum unchanged. PostgreSQL row locks on 10 hot rows serialize the work. Java tops the transfer table. Ruby closes it. The full order sits in the transfer table above.
 - `pipeline20` ranks Go first. Python closes the table. The pipeline table above lists every result.
-- Cache reads hit Redis through singleflight in `cache_read`. `cache_mixed` mixes one hot key with many cold keys. Rust leads `cache_read`. Rust leads `cache_mixed`. PHP trails both cache scenarios. PHP routes cache misses through a distributed Redis lock across 8 workers. A network round trip slows that path. The other stacks resolve misses in process. Tables above list cache throughput and p99 values.
-- Step-load climbs open loop traffic in steps. Rust posts the highest Max Clean RPS. PHP posts the lowest. Breaking Point marks the first step with errors over 1% or responses slower than the 100 ms SLA. Step-load values live in `results/summary.md` and `../index.html`.
+- Cache reads hit Redis through singleflight in `cache_read`. `cache_mixed` mixes one hot key with many cold keys. Rust leads `cache_read`. Rust leads `cache_mixed`. Ruby trails both cache scenarios. PHP routes cache misses through a distributed Redis lock across 8 workers. A network round trip slows that path. The other stacks resolve misses in process. Tables above list cache throughput and p99 values.
+- Step-load climbs open loop traffic in steps. Rust posts the highest Max Clean RPS. Ruby posts the lowest. Breaking Point marks the first step with errors over 1% or responses slower than the 100 ms SLA. Step-load values live in `results/summary.md` and `../index.html`.
 - Media writes run MinIO S3 PUT plus a PostgreSQL insert. Bun JIT leads the media table. PHP trails it. MinIO caps the scenario at 1 vCPU and 256 MiB. SDK clients add CPU overhead on top of MinIO work. Ranges and per stack values sit in the media rows of `results/summary.md` and `../index.html`.
-- JWT auth signs and verifies HS256 across 2 HTTP calls. Rust leads the auth table. PHP trails it. Tables above list flows per second, p99, and peak memory.
-- `db_join` joins `links` and `link_stats` over 100 rows. Python leads the join table. Bun JIT trails it.
+- JWT auth signs and verifies HS256 across 2 HTTP calls. Rust leads the auth table. Ruby trails it. Tables above list flows per second, p99, and peak memory.
+- `db_join` joins `links` and `link_stats` over 100 rows. Python leads the join table. Swift trails it.
 - `batch_write` writes 20 rows in one multi-row INSERT with 40 parameters. Java leads the batch table. PHP trails it.
 - `media_read` reads the seeded object from MinIO through each stack S3 client. Bun AOT leads the table. PHP trails it.
 - `large_json` serializes 2000 objects. C++ leads the table. Elixir trails it. Serialization dominates this scenario.
 - Each stack generates QR codes itself. Each stack builds QR v2-M with mask 0 and a 1-bit PNG. Decoded pixels match across stacks. The pixel hash in the limitations section identifies the shared image. Dart leads the qr table. PHP trails it. Python precomputes GF tables and the layout. Go pools buffers and compresses with zlib BestSpeed.
-- Errors show up in `password`, `argon2`, `ws`, `grpc`, `grpc_unary`, `csv_export`, `grpc_client_stream`, `ws_broadcast` streaming establishment. Tables and `../index.html` list errors and peak memory per scenario. No run crossed the 512 MiB limit.
+- Errors show up in `upload`, `large_json`, `parse`, `password`, `argon2`, `hash`, `sse`, `ws`, `grpc`, `grpc_unary`, `csv_import`, `csv_export`, `grpc_client_stream`, `ws_broadcast` streaming establishment. Tables and `../index.html` list errors and peak memory per scenario. No run crossed the 512 MiB limit.
 
 ## Run and limitations
 
@@ -237,5 +247,5 @@ Incremental mode accepts `--only` and `--langs`. Operators pass lists separated 
 - One machine (M1 Pro, OrbStack) runs everything. Loadgen shares VM CPU and network with the app. Spread reaches tens of percent between runs on some scenarios. See `Run-to-run spread` in `results/summary.md` and the report. Host background load sometimes drops a flow onto an E-core.
 - The cgroup limit is 2 vCPU. Go, Rust, and Kotlin each run both vCPUs in one process. Node, Bun JIT, Python, and Deno each run 2 workers or processes. Elixir runs one process. PHP runs 8 FrankenPHP workers.
 - Singleflight differs per stack. Go, Rust, Kotlin, Elixir, C#, and Java run singleflight in process. Node, Bun JIT, Python, and Deno each keep an inflight map per worker or process, across 2 workers or processes. PHP uses a distributed Redis lock (`SET NX PX 2000` plus polling). The worker model causes this difference. `cache_db_queries` measures a delta across 1 s warmup and 3 measurements of 3 s. Table totals therefore run higher than the counter. `pipeline20` also differs per stack. Some drivers lack pipelining. The scenario shows how each stack handles pipelining. `post_anon_mib` records memory after 2 s idle without forced GC.
-- `/qr`: all 13 implementations generate QR v2-M v19 with fixed mask 0. They encode a 1-bit grayscale PNG at 396×396. All 13 use the same 44 RS codewords RS(28+16) and the same masks. Decoded pixels match 1:1. The pixel hash is `8570d99d1623`. Compression uses zlib level 1, with Go at BestSpeed. `/password` runs bcrypt cost 10, so hash plus verify runs 2 KDFs. `/transfer` locks accounts in id order and avoids deadlocks. The sum of balances stays invariant.
+- `/qr`: all 16 implementations generate QR v2-M v19 with fixed mask 0. They encode a 1-bit grayscale PNG at 396×396. All 16 use the same 44 RS codewords RS(28+16) and the same masks. Decoded pixels match 1:1. The pixel hash is `8570d99d1623`. Compression uses zlib level 1, with Go at BestSpeed. `/password` runs bcrypt cost 10, so hash plus verify runs 2 KDFs. `/transfer` locks accounts in id order and avoids deadlocks. The sum of balances stays invariant.
 - `/argon2` runs Argon2id v19 with m=16384 KiB, t=2, p=1, salt 16 bytes, and 32 byte output. Hash plus verify runs 2 KDFs with a PHC string (`$argon2id$v=19$m=16384,t=2,p=1$...`). Bun uses a 32 byte salt because `Bun.password` sets no salt. Rust uses `argon2` (`hash_password` and `verify_password`). Bun uses `Bun.password`. Its API sets no parallelism option, so the code checks the `p=1` PHC prefix. Python uses `argon2-cffi`. PHP uses `password_hash` and `password_verify`. Go uses `alexedwards/argon2id`. Kotlin uses Spring Crypto `Argon2PasswordEncoder`. Node uses the `argon2` package (argon2id plus PHC). Deno uses `hash-wasm` argon2id plus PHC. Elixir uses `argon2_elixir` (`hash_pwd_salt` and `verify_pass`, m_cost=14). C# uses `libargon2` plus PHC. Java uses `BouncyCastle` plus PHC. C++ uses `libargon2` plus PHC. Each language allows 8 concurrent slots. Go uses `chan`. Rust uses `tokio::sync::Semaphore`. Kotlin uses a coroutine `Semaphore`. C++ uses `counting_semaphore<8>`. Node, Bun JIT, and Python limit 4 per process across 2 processes. PHP uses `flock` on 8 lock files. Deno uses 8 Web Workers. Peak memory stays within the 512 MiB limit. Rust calls `mallopt`. Glibc otherwise holds 16 MiB chunks and the container dies by OOM.

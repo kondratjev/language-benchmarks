@@ -403,6 +403,65 @@ def compute_bench(only_benches=None, only_langs=None):
     return raw, samples
 
 
+def hyperfine_by_bench(only_langs=None, rebuild=False):
+    """Per-bench hyperfine: wall/CPU/RSS for each bench via MICRO_ONLY."""
+    if not DOCKER and not shutil.which("hyperfine"):
+        print("hyperfine not found; skipping", file=sys.stderr)
+        return None
+    if DOCKER:
+        BIN.mkdir(exist_ok=True)
+        build_docker(only_langs, rebuild)
+    else:
+        build(only_langs, rebuild)
+    langs = [l for l in LANGS if not only_langs or l in only_langs]
+    out = {}
+    for lang in langs:
+        out[lang] = {}
+        for bench in BENCHES:
+            tmp = RESULTS / f"hfbb-{lang}-{bench}.json"
+            hf_args = [
+                "hyperfine",
+                "--warmup",
+                "1",
+                "--runs",
+                "3",
+                "--metrics",
+                "time_wall_clock,time_cpu,memory_peak_resident",
+                "--export-json",
+                str(tmp) if not DOCKER else f"/results/{tmp.name}",
+                "--command-name",
+                bench,
+            ]
+            env = None
+            if DOCKER:
+                cmd_str = shlex.join(CONTAINER_CMDS[lang])
+                args = (
+                    docker_prefix(
+                        lang,
+                        {"MICRO_ONLY": bench},
+                        extra_volumes=[(RESULTS, "/results")],
+                    )
+                    + hf_args
+                    + [cmd_str]
+                )
+            else:
+                cmd_str = shlex.join([str(x) for x in dict(compute_impls())[lang]])
+                args = hf_args + [cmd_str]
+                env = {**os.environ, "MICRO_ONLY": bench}
+            log(f"hfbb: {lang}:{bench}")
+            proc = subprocess.run(args, cwd=ROOT, stdin=subprocess.DEVNULL, env=env)
+            if proc.returncode != 0:
+                raise SystemExit(f"hyperfine-by-bench failed for {lang}:{bench}")
+            summary = json.loads(tmp.read_text())["results"][0]["summary"]
+            out[lang][bench] = {
+                "wall_s": summary["time_wall_clock"]["mean"],
+                "cpu_s": summary["time_cpu"]["mean"],
+                "rss_mib": summary["memory_peak_resident"]["mean"] / 1048576,
+            }
+            tmp.unlink(missing_ok=True)
+    return out
+
+
 def hyperfine_bench(only_langs=None):
     if not DOCKER and not shutil.which("hyperfine"):
         print("hyperfine not found; skipping", file=sys.stderr)
@@ -555,6 +614,7 @@ def write_summary(raw):
 def parse_args():
     only = langs = None
     force_hf = False
+    hfbb = False
     docker = DOCKER
     rebuild = False
     args = sys.argv[1:]
@@ -563,6 +623,8 @@ def parse_args():
         a = args[i]
         if a == "--hyperfine":
             force_hf = True
+        elif a == "--hyperfine-by-bench":
+            hfbb = True
         elif a == "--docker":
             docker = True
         elif a == "--local":
@@ -586,7 +648,7 @@ def parse_args():
         else:
             raise SystemExit(f"unknown argument: {a}")
         i += 1
-    return only, langs, force_hf, docker, rebuild
+    return only, langs, force_hf, docker, rebuild, hfbb
 
 
 def merge_runs(old_runs, new_runs):
@@ -610,8 +672,41 @@ def merge_runs(old_runs, new_runs):
 
 def main():
     global DOCKER
-    only, langs_filter, force_hf, docker, rebuild = parse_args()
+    only, langs_filter, force_hf, docker, rebuild, hfbb = parse_args()
     DOCKER = docker
+    if hfbb:
+        if langs_filter:
+            bad = [l for l in langs_filter if l not in LANGS]
+            if bad:
+                raise SystemExit(f"unknown lang: {', '.join(bad)}")
+        RESULTS.mkdir(exist_ok=True)
+        ensure_ndjson(DATA)
+        res = hyperfine_by_bench(langs_filter, rebuild)
+        raw_path = RESULTS / "raw.json"
+        prev = {}
+        if raw_path.exists():
+            try:
+                prev = json.loads(raw_path.read_text())
+            except ValueError:
+                prev = {}
+        merged = dict(prev.get("hyperfine_by_bench") or {})
+        for lang, benches in (res or {}).items():
+            merged[lang] = benches
+        prev["hyperfine_by_bench"] = merged
+        raw_path.write_text(json.dumps(prev, indent=2))
+        if shutil.which("bun"):
+            _rp = subprocess.run(
+                ["bun", "run", str(ROOT.parent / "report/src/main.tsx")],
+                capture_output=True,
+                text=True,
+            )
+            if _rp.returncode != 0:
+                print(
+                    f"WARNING report generator failed rc={_rp.returncode}: {_rp.stderr[-500:]}",
+                    file=sys.stderr,
+                )
+        log("hyperfine-by-bench done")
+        return
     if only:
         bad = [b for b in only if b not in BENCHES]
         if bad:

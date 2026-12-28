@@ -621,6 +621,67 @@ export function mainScript(v: MainScriptVars, pngJson: string, usdRate: string, 
     if (savedView !== "summary" && !VIEWS[savedView]) savedView = "summary";
     applyView(savedView);
   }
+  const MICRO_VIEW_OF_HEADING = {
+    "micro-summary": "summary",
+    "micro-time": "summary",
+    "micro-time-grouped": "time",
+    "micro-cpu": "cpu",
+    "micro-ram": "ram",
+    "micro-leaders": "summary",
+    "micro-spread": "summary",
+    "micro-hf": "summary",
+  };
+  const selectMicroView = (v) => {
+    const b = document.querySelector('.micro-switch [data-micro-view="' + v + '"]');
+    if (b) b.click();
+  };
+  const microViewBtns = Array.from(document.querySelectorAll(".micro-switch [data-micro-view]"));
+  if (microViewBtns.length) {
+    const MIEWS = {
+      time: ["micro-time-grouped"],
+      cpu: ["micro-cpu"],
+      ram: ["micro-ram"],
+    };
+    const SUMMARY_MHEADINGS = ["micro-summary", "micro-time", "micro-leaders", "micro-spread", "micro-hf"];
+    const ALL_MHEADINGS = ["micro-summary", "micro-time", "micro-time-grouped", "micro-cpu", "micro-ram", "micro-leaders", "micro-spread", "micro-hf"];
+    const setSegM = (id, show) => {
+      const first = document.getElementById(id);
+      if (!first) return;
+      const apply = (el) => {
+        const wasHidden = el.style.display === "none";
+        el.style.display = show ? "" : "none";
+        if (!show) el.classList.remove("seg-in");
+        else if (wasHidden) {
+          el.classList.remove("seg-in");
+          void el.offsetWidth;
+          el.classList.add("seg-in");
+        }
+      };
+      apply(first);
+      if (first.tagName === "SECTION" || id === "micro-workloads") return;
+      let el = first.nextElementSibling;
+      while (el) {
+        apply(el);
+        el = el.nextElementSibling;
+        if (el && (el.tagName === "H3" || el.tagName === "H2")) break;
+      }
+    };
+    const applyMicroView = (v) => {
+      ALL_MHEADINGS.forEach((id) =>
+        setSegM(
+          id,
+          (v === "summary" && SUMMARY_MHEADINGS.includes(id)) || (MIEWS[v] || []).includes(id),
+        ),
+      );
+      microViewBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.microView === v)));
+      try { localStorage.setItem("bench-report-microview", v); } catch (e) {}
+    };
+    microViewBtns.forEach((b) => b.addEventListener("click", () => applyMicroView(b.dataset.microView)));
+    let savedMicroView = "summary";
+    try { savedMicroView = localStorage.getItem("bench-report-microview") || "summary"; } catch (e) {}
+    if (savedMicroView !== "summary" && !MIEWS[savedMicroView]) savedMicroView = "summary";
+    applyMicroView(savedMicroView);
+  }
   document.querySelectorAll("svg.chart.has-legend").forEach((svg) => {
     const groups = Array.from(svg.children).filter((el) => el.tagName.toLowerCase() === "g" && el.dataset.lang);
     if (groups.length < 2) return;
@@ -646,6 +707,8 @@ export function mainScript(v: MainScriptVars, pngJson: string, usdRate: string, 
       if (panel && activateTab) activateTab(panel.id, false);
       const vw = RW_VIEW_OF_HEADING[id];
       if (vw) selectRwView(vw);
+      const mv = MICRO_VIEW_OF_HEADING[id];
+      if (mv) selectMicroView(mv);
       openFold(target);
     }
   }));
@@ -656,6 +719,8 @@ export function mainScript(v: MainScriptVars, pngJson: string, usdRate: string, 
       if (panel && activateTab) activateTab(panel.id, false);
       const hv = RW_VIEW_OF_HEADING[location.hash.slice(1)];
       if (hv) selectRwView(hv);
+      const mhv = MICRO_VIEW_OF_HEADING[location.hash.slice(1)];
+      if (mhv) selectMicroView(mhv);
       openFold(target);
       requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
     }

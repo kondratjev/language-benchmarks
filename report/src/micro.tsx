@@ -56,7 +56,7 @@ export function buildMicro(): [body: string, date: string] {
   const langs = LANGS.filter((l) => `${l}:fib` in med);
   const date: string = raw.meta?.date ?? "";
 
-  const charts: string[] = [];
+  const chartByBench = new Map<string, string>();
   for (const [bench, descRu] of MICRO_BENCHES) {
     const desc = MICRO_DESCS[currentLang]?.[bench] ?? MICRO_DESCS.en[bench] ?? descRu;
     const entries: Array<readonly [string, number, string]> = langs
@@ -70,7 +70,8 @@ export function buildMicro(): [body: string, date: string] {
       2,
       1,
     );
-    charts.push(
+    chartByBench.set(
+      bench,
       hbarChart(bench, desc + (useLog ? t("micro001") : ""), entries, {
         fmt: (v) => n(v, digits),
         log: useLog,
@@ -81,7 +82,49 @@ export function buildMicro(): [body: string, date: string] {
       }),
     );
   }
-  const grid = charts.join("");
+  // Grouped composite profiles (mirrors the RW profile charts): geometric
+  // mean of per-benchmark min/value ratios within each category.
+  const MICRO_GROUPS: Array<[string, string[]]> = [
+    ["micro030", ["fib", "sieve", "dot", "matmul", "bigint", "sort"]],
+    ["micro031", ["hash", "sha256", "hmac", "ed25519", "aesgcm"]],
+    ["micro032", ["json", "msgpack", "ndjson", "regex", "html", "url", "base64", "gzip", "brotli"]],
+    ["micro033", ["lru", "alloc", "spawn", "datetime", "jsonschema"]],
+  ];
+  const geoMicro = (ratios: number[]): number => {
+    const rs = ratios
+      .filter((r) => Number.isFinite(r))
+      .map((r) => Math.max(1e-3, Math.min(1.0, r)));
+    if (!rs.length) return 0;
+    return 100.0 * rs.reduce((a, r) => a * r, 1) ** (1.0 / rs.length);
+  };
+  const profileCharts: string[] = [];
+  for (const [titleKey, benches] of MICRO_GROUPS) {
+    const mins = benches.map((b) => {
+      const vs = langs
+        .map((l) => med[`${l}:${b}`])
+        .filter((v): v is number => typeof v === "number" && v > 0);
+      return vs.length ? Math.min(...vs) : 1;
+    });
+    const entries = langs
+      .map((l) => {
+        const ratios = benches
+          .map((b, i) => {
+            const v = med[`${l}:${b}`];
+            return typeof v === "number" && v > 0 ? mins[i] / v : null;
+          })
+          .filter((v): v is number => v !== null);
+        return [l, geoMicro(ratios), COLORS[l]] as [string, number, string];
+      })
+      .sort((a, b) => b[1] - a[1]);
+    profileCharts.push(
+      hbarChart(t(titleKey), t("micro034", benches.length), entries, {
+        fmt: (v) => n(v, 0),
+        rowH: 22,
+        labelW: 62,
+      }),
+    );
+  }
+  let grid = "";
 
   const rows: TableCell[][] = MICRO_BENCHES.map(([bench]) => [
     bench,
@@ -91,6 +134,152 @@ export function buildMicro(): [body: string, date: string] {
     best: "min",
     fmt: (v) => n(v, 1),
   });
+
+  // Metric sections (picker views): time grouped charts always; CPU/RAM from
+  // per-bench hyperfine when measured for at least two languages.
+  const hfbb: Record<string, Record<string, {wall_s: number; cpu_s: number; rss_mib: number}>> =
+    raw.hyperfine_by_bench ?? {};
+  const cpuLangs = langs.filter((l) => hfbb[l]);
+  const metricSection = (
+    headingId: string,
+    titleKey: string,
+    chartsByBench: Map<string, string>,
+  ): string => {
+    let html = `<h3 id="${headingId}">${t(titleKey)}</h3>`;
+    const seen = new Set<string>();
+    for (const [gk, benches] of MICRO_GROUPS) {
+      const inner = benches
+        .map((b) => {
+          seen.add(b);
+          return chartsByBench.get(b) ?? "";
+        })
+        .join("");
+      if (inner) html += `<div class="chart-group"><h4>${t(gk)}</h4></div><div class="grid two">${inner}</div>`;
+    }
+    const left = MICRO_BENCHES.map(([b]) => b)
+      .filter((b) => !seen.has(b))
+      .map((b) => chartsByBench.get(b) ?? "")
+      .join("");
+    if (left) html += `<div class="grid two">${left}</div>`;
+    return html;
+  };
+  const buildMetricCharts = (
+    pick: (l: string, b: string) => number | undefined,
+    intDigits: number,
+    fracDigits: number,
+    unit: string,
+  ): Map<string, string> => {
+    const m = new Map<string, string>();
+    for (const [bench, descRu] of MICRO_BENCHES) {
+      const desc = MICRO_DESCS[currentLang]?.[bench] ?? MICRO_DESCS.en[bench] ?? descRu;
+      const entries = cpuLangs
+        .map((l) => [l, pick(l, bench), COLORS[l]] as const)
+        .filter((e): e is readonly [string, number, string] => typeof e[1] === "number" && (e[1] as number) > 0)
+        .map((e) => [e[0], e[1] as number, e[2]] as const)
+        .sort((a, b) => a[1] - b[1]);
+      if (!entries.length) continue;
+      const vals = entries.map((e) => e[1]);
+      const useLog = vals.length > 0 && Math.max(...vals) / Math.min(...vals) > 30;
+      const d = labelDigits(vals, intDigits, fracDigits);
+      m.set(
+        bench,
+        hbarChart(bench, desc + (useLog ? t("micro001") : ""), entries, {
+          fmt: (v) => n(v, d),
+          log: useLog,
+          unit,
+          rowH: 22,
+          labelW: 58,
+        }),
+      );
+    }
+    return m;
+  };
+  // Row-by-row blocks (mirrors RW scen_rows): one row per language per
+  // benchmark — time bar, peak RSS, CPU time, ⏱ spread tooltip.
+  const benchRuns = (bench: string): Record<string, number[]> => {
+    const out: Record<string, number[]> = {};
+    for (const [lang, runs] of Object.entries<any>(raw.compute?.raw ?? {})) {
+      const vals: number[] = [];
+      for (const run of runs ?? []) {
+        for (const row of run ?? []) {
+          if (row.bench === bench && typeof row.ms === "number" && row.ms > 0) vals.push(row.ms);
+        }
+      }
+      if (vals.length) out[lang] = vals;
+    }
+    return out;
+  };
+  const rowsParts: string[] = [];
+  for (const [gk, benches] of MICRO_GROUPS) {
+    rowsParts.push(`<div class="scen-group"><h4>${t(gk)}</h4></div>`);
+    for (const bench of benches) {
+      const descRu = MICRO_BENCHES.find(([b]) => b === bench)?.[1] ?? bench;
+      const desc = MICRO_DESCS[currentLang]?.[bench] ?? MICRO_DESCS.en[bench] ?? descRu;
+      const runsByLang = benchRuns(bench);
+      const present = langs.filter((l) => typeof med[`${l}:${bench}`] === "number" && med[`${l}:${bench}`] > 0);
+      if (!present.length) continue;
+      const mn = Math.min(...present.map((l) => med[`${l}:${bench}`]));
+      const digits = labelDigits(
+        present.map((l) => med[`${l}:${bench}`]),
+        2,
+        1,
+      );
+      const sorted = [...present].sort((a, b) => med[`${a}:${bench}`] - med[`${b}:${bench}`]);
+      const rowHtml: string[] = [];
+      for (const l of sorted) {
+        const v = med[`${l}:${bench}`];
+        const runs = runsByLang[l] ?? [v];
+        const rmin = Math.min(...runs);
+        const rmax = Math.max(...runs);
+        const spread = v > 0 ? ((rmax - rmin) / v) * 100 : 0;
+        const barW = Math.max(2.0, (100.0 * mn) / v);
+        const tip = t("micro044", LANG_NAMES[l], n(v, digits), n(rmin, digits), n(rmax, digits), n(spread, 0));
+        const bar = (x: number): number => (rmax > 0 ? Math.max(4.0, Math.min(100.0, (100.0 * x) / rmax)) : 4.0);
+        const tipHtml =
+          `<span class="tip-title">${bench} · ${LANG_NAMES[l]}</span>` +
+          `<span class="tip-row"><span class="tip-k">min</span><span class="tip-v">${n(rmin, digits)} ms</span><span class="tip-bar"><i style="width:${n(bar(rmin), 1)}%;background:#3FB68B"></i></span></span>` +
+          `<span class="tip-row"><span class="tip-k">med</span><span class="tip-v">${n(v, digits)} ms</span><span class="tip-bar"><i style="width:${n(bar(v), 1)}%;background:#E8A33D"></i></span></span>` +
+          `<span class="tip-row"><span class="tip-k">max</span><span class="tip-v">${n(rmax, digits)} ms</span><span class="tip-bar"><i style="width:${n(bar(rmax), 1)}%;background:#E05656"></i></span></span>` +
+          `<span class="tip-foot">spread <b>${n(spread, 0)}%</b></span>`;
+        const rss = hfbb[l]?.[bench]?.rss_mib;
+        const cpuCell = hfbb[l]?.[bench];
+        const cpuMs = cpuCell ? cpuCell.cpu_s * 1000 : undefined;
+        const cpuCores = cpuCell && cpuCell.wall_s > 0 ? cpuCell.cpu_s / cpuCell.wall_s : undefined;
+        rowHtml.push(
+          `<div class="srow" data-lang="${l}">` +
+            `<span class="slang" style="color:${COLORS[l]}">${LANG_NAMES[l]}</span>` +
+            `<div class="srps"><div class="strack"><i style="width:${n(barW, 1)}%;background:${COLORS[l]}"></i></div><b>${n(v, digits)} ms</b><span class="lat-hint" data-tip="${esc(tip)}" data-tip-html="${esc(tipHtml)}" role="img" aria-label="${esc(tip)}">⏱</span></div>` +
+            `<div class="smem"><span>${rss ? n(rss, 1) : "—"}${rss ? t("rw123") : ""}</span></div>` +
+            `<div class="scpu">${cpuMs !== undefined && cpuCores !== undefined ? `<span>CPU ${n(cpuCores, 2)} c / ${n((cpuCores / 2) * 100, 0)}%</span><span class="cpu-ms">${n(cpuMs, cpuMs < 1 ? 4 : 2)} ms</span>` : cpuMs !== undefined ? `<span class="cpu-ms">${n(cpuMs, cpuMs < 1 ? 4 : 2)} ms</span>` : ""}</div>` +
+            `</div>`,
+        );
+      }
+      rowsParts.push(
+        `<div class="scen-block"><div class="scen-head"><b>${esc(bench)}</b><span title="${esc(MICRO_WHY[currentLang]?.[bench] ?? MICRO_WHY.en[bench] ?? descRu)}">${esc(desc)}</span></div>` +
+          rowHtml.join("") +
+          `</div>`,
+      );
+    }
+  }
+  const rowsHtml = rowsParts.join("");
+  grid = `<section id="micro-summary"><h3>${t("micro048")}</h3><div class="scen-grid">${rowsHtml}</div><div class="grid two">${profileCharts.join("")}</div>${table}</section>`;
+  grid += `<div id="micro-time"><h3>${t("micro040")}</h3><div class="grid two">${MICRO_BENCHES.map(([b]) => chartByBench.get(b) ?? "").join("")}</div></div>`;
+  grid += metricSection("micro-time-grouped", "micro045", chartByBench);
+  if (cpuLangs.length >= 2) {
+    grid += metricSection(
+      "micro-cpu",
+      "micro046",
+      buildMetricCharts((l, b) => {
+        const v = hfbb[l]?.[b]?.cpu_s;
+        return v ? v * 1000 : undefined;
+      }, 2, 1, " ms"),
+    );
+    grid += metricSection(
+      "micro-ram",
+      "micro047",
+      buildMetricCharts((l, b) => hfbb[l]?.[b]?.rss_mib, 1, 0, " MiB"),
+    );
+  }
 
   // checksums
   const checksums = new Map<string, Map<string, Set<string>>>();
@@ -121,10 +310,6 @@ export function buildMicro(): [body: string, date: string] {
       ok++;
   }
   const total = allBenches.size;
-  const checksumBadge =
-    total && ok === total
-      ? `<span class="badge ok">${t("micro003")}: ${ok}/${total}</span>`
-      : `<span class="badge bad">${t("micro004")}: ${ok}/${total}</span>`;
 
   const hf = raw.hyperfine || {};
   const results: any[] = hf.results || [];
@@ -359,26 +544,32 @@ export function buildMicro(): [body: string, date: string] {
       `</span></h3>\n  ${spreadTable}`;
   }
 
+  const microPicker =
+    `<div class="view-switch micro-switch" role="group" aria-label="${t("micro043")}">` +
+    `<button type="button" data-micro-view="summary" aria-pressed="true">${t("micro036")}</button>` +
+    `<button type="button" data-micro-view="time" aria-pressed="false">${t("micro040")}</button>` +
+    (cpuLangs.length >= 2
+      ? `<button type="button" data-micro-view="cpu" aria-pressed="false">${t("micro041")}</button>` +
+        `<button type="button" data-micro-view="ram" aria-pressed="false">${t("micro042")}</button>`
+      : "") +
+    `</div>`;
+  const leadersHtml = leadersTxt
+    ? `<h3 id="micro-leaders">${t("micro035")}</h3><div class="notes-card"><ul class="notes"><li>${leadersTxt}</li></ul></div>`
+    : "";
+
   let body: string;
   if (currentLang === "en") {
     body = (
       <section id="micro" class="tab-panel">
-        <h2>Micro / CLI (CPU only)</h2>
+        <div class="cost-head"><h2>Micro / CLI (CPU only)</h2>{microPicker}</div>
         <p class="lead">
           {MICRO_BENCHES.length} identical workloads, the same input; each language lives in{" "}
-          <code>{"micro/compute/&lt;lang&gt;/"}</code>. Median of {nRuns} runs, hyperfine — process-level metrics. Date:{" "}
-          {esc(date)}. {checksumBadge}
+          <code>{"micro/compute/&lt;lang&gt;/"}</code>. Median of {nRuns} runs, hyperfine — process-level metrics. NDJSON: file <code>data/events.ndjson</code> — 850,000 lines (65.34 MiB by the spec format; checksum{" "}
+          <code>738462:313846546141:922703641</code> identical across all {langs.length}). Date: {esc(date)}.
         </p>
-        <p class="lead">
-          NDJSON: file <code>data/events.ndjson</code> — 850,000 lines (65.34 MiB by the spec format; checksum{" "}
-          <code>738462:313846546141:922703641</code> identical across all {langs.length}).
-        </p>
-        <h3 id="micro-workloads">
-          Workloads — median ms <span class="hint">(lower is better)</span>
-        </h3>
-        <div class="grid two">{grid}</div>
-        {table}
-        {spreadHtml}
+        {grid}
+        
+        {leadersHtml}{spreadHtml}
         <h3 id="micro-hf">Process-level (hyperfine)</h3>
         <div class="grid two">
           {hfChart}
@@ -428,21 +619,15 @@ export function buildMicro(): [body: string, date: string] {
   } else if (currentLang === "zh") {
     body = (
       <section id="micro" class="tab-panel">
-        <h2>微基准 / CLI（仅 CPU）</h2>
+        <div class="cost-head"><h2>微基准 / CLI（仅 CPU）</h2>{microPicker}</div>
         <p class="lead">
           {MICRO_BENCHES.length} 个相同负载，相同输入；每种语言位于 <code>{"micro/compute/&lt;lang&gt;/"}</code>.
-          中位数，{nRuns} 次运行，hyperfine — 进程级指标。日期： {esc(date)}. {checksumBadge}
+          中位数，{nRuns} 次运行，hyperfine — 进程级指标。NDJSON：文件 <code>data/events.ndjson</code> — 850,000 行（按规范格式 65.34 MiB；校验和{" "}
+          <code>738462:313846546141:922703641</code> 在全部 {langs.length} 种语言中一致）。日期：{esc(date)}。
         </p>
-        <p class="lead">
-          NDJSON：文件 <code>data/events.ndjson</code> — 850,000 行（按规范格式 65.34 MiB；校验和{" "}
-          <code>738462:313846546141:922703641</code> 在全部 {langs.length} 种语言中一致）。
-        </p>
-        <h3 id="micro-workloads">
-          各负载 — 中位数，毫秒 <span class="hint">（越低越好）</span>
-        </h3>
-        <div class="grid two">{grid}</div>
-        {table}
-        {spreadHtml}
+        {grid}
+        
+        {leadersHtml}{spreadHtml}
         <h3 id="micro-hf">进程级指标 (hyperfine)</h3>
         <div class="grid two">
           {hfChart}
@@ -488,22 +673,16 @@ export function buildMicro(): [body: string, date: string] {
   } else if (currentLang === "ko") {
     body = (
       <section id="micro" class="tab-panel">
-        <h2>마이크로벤치마크 / CLI (CPU 전용)</h2>
+        <div class="cost-head"><h2>마이크로벤치마크 / CLI (CPU 전용)</h2>{microPicker}</div>
         <p class="lead">
           {MICRO_BENCHES.length}개의 동일한 워크로드, 동일한 입력; 각 언어는{" "}
           <code>{"micro/compute/&lt;lang&gt;/"}</code>에 있습니다. {nRuns}회 실행의 중앙값, hyperfine — 프로세스 수준
-          지표. 날짜: {esc(date)}. {checksumBadge}
+          지표. NDJSON: 파일 <code>data/events.ndjson</code> — 850,000줄 (사양 형식 기준 65.34 MiB; 체크섬{" "}
+          <code>738462:313846546141:922703641</code>은(는) {langs.length}개 전체에서 동일합니다). 날짜: {esc(date)}.
         </p>
-        <p class="lead">
-          NDJSON: 파일 <code>data/events.ndjson</code> — 850,000줄 (사양 형식 기준 65.34 MiB; 체크섬{" "}
-          <code>738462:313846546141:922703641</code>은(는) {langs.length}개 전체에서 동일합니다).
-        </p>
-        <h3 id="micro-workloads">
-          워크로드 — 중앙값, ms <span class="hint">(낮을수록 좋음)</span>
-        </h3>
-        <div class="grid two">{grid}</div>
-        {table}
-        {spreadHtml}
+        {grid}
+        
+        {leadersHtml}{spreadHtml}
         <h3 id="micro-hf">프로세스 수준 (hyperfine)</h3>
         <div class="grid two">
           {hfChart}
@@ -553,21 +732,15 @@ export function buildMicro(): [body: string, date: string] {
   } else if (currentLang === "ja") {
     body = (
       <section id="micro" class="tab-panel">
-        <h2>マイクロベンチマーク / CLI（CPUのみ）</h2>
+        <div class="cost-head"><h2>マイクロベンチマーク / CLI（CPUのみ）</h2>{microPicker}</div>
         <p class="lead">
           {MICRO_BENCHES.length} 件の同一ワークロード、同じ入力；各言語は <code>{"micro/compute/&lt;lang&gt;/"}</code>{" "}
-          にあります。{nRuns} 回実行の中央値、hyperfine — プロセスレベルの指標。日付： {esc(date)}. {checksumBadge}
+          にあります。{nRuns} 回実行の中央値、hyperfine — プロセスレベルの指標。NDJSON：ファイル <code>data/events.ndjson</code> — 850,000 行（仕様形式で 65.34 MiB；チェックサム{" "}
+          <code>738462:313846546141:922703641</code> は {langs.length} 件すべてで同一）。日付：{esc(date)}。
         </p>
-        <p class="lead">
-          NDJSON：ファイル <code>data/events.ndjson</code> — 850,000 行（仕様形式で 65.34 MiB；チェックサム{" "}
-          <code>738462:313846546141:922703641</code> は {langs.length} 件すべてで同一）。
-        </p>
-        <h3 id="micro-workloads">
-          ワークロード — 中央値、ms <span class="hint">（低いほど良い）</span>
-        </h3>
-        <div class="grid two">{grid}</div>
-        {table}
-        {spreadHtml}
+        {grid}
+        
+        {leadersHtml}{spreadHtml}
         <h3 id="micro-hf">プロセスレベル (hyperfine)</h3>
         <div class="grid two">
           {hfChart}
@@ -617,22 +790,16 @@ export function buildMicro(): [body: string, date: string] {
   } else if (currentLang === "el") {
     body = (
       <section id="micro" class="tab-panel">
-        <h2>Μικρομετρήσεις / CLI (μόνο CPU)</h2>
+        <div class="cost-head"><h2>Μικρομετρήσεις / CLI (μόνο CPU)</h2>{microPicker}</div>
         <p class="lead">
           {MICRO_BENCHES.length} πανομοιότυπα workloads, με την ίδια είσοδο· κάθε γλώσσα βρίσκεται στο{" "}
           <code>{"micro/compute/&lt;lang&gt;/"}</code>. Διάμεσος {nRuns} εκτελέσεων, hyperfine — μετρήσεις σε επίπεδο
-          διεργασίας. Ημερομηνία: {esc(date)}. {checksumBadge}
+          διεργασίας. NDJSON: αρχείο <code>data/events.ndjson</code> — 850,000 γραμμές (65.34 MiB σύμφωνα με τη μορφή της
+          προδιαγραφής· checksum <code>738462:313846546141:922703641</code> πανομοιότυπο και στις {langs.length}). Ημερομηνία: {esc(date)}.
         </p>
-        <p class="lead">
-          NDJSON: αρχείο <code>data/events.ndjson</code> — 850,000 γραμμές (65.34 MiB σύμφωνα με τη μορφή της
-          προδιαγραφής· checksum <code>738462:313846546141:922703641</code> πανομοιότυπο και στις {langs.length}).
-        </p>
-        <h3 id="micro-workloads">
-          Φόρτοι εργασίας — διάμεσος, ms <span class="hint">(χαμηλότερο είναι καλύτερο)</span>
-        </h3>
-        <div class="grid two">{grid}</div>
-        {table}
-        {spreadHtml}
+        {grid}
+        
+        {leadersHtml}{spreadHtml}
         <h3 id="micro-hf">Σε επίπεδο διεργασίας (hyperfine)</h3>
         <div class="grid two">
           {hfChart}
@@ -683,22 +850,15 @@ export function buildMicro(): [body: string, date: string] {
   } else if (currentLang === "es") {
     body = (
       <section id="micro" class="tab-panel">
-        <h2>Micro / CLI (solo CPU)</h2>
+        <div class="cost-head"><h2>Micro / CLI (solo CPU)</h2>{microPicker}</div>
         <p class="lead">
           {MICRO_BENCHES.length} cargas de trabajo idénticas, la misma entrada; cada lenguaje vive en{" "}
-          <code>{"micro/compute/&lt;lang&gt;/"}</code>. Mediana de {nRuns} ejecuciones, hyperfine: métricas a nivel de proceso. Fecha:{" "}
-          {esc(date)}. {checksumBadge}
+          <code>{"micro/compute/&lt;lang&gt;/"}</code>. Mediana de {nRuns} ejecuciones, hyperfine: métricas a nivel de proceso. NDJSON: archivo <code>data/events.ndjson</code> — 850,000 líneas (65.34 MiB según el formato de la especificación; checksum{" "}
+          <code>738462:313846546141:922703641</code> idéntico en los {langs.length}). Fecha: {esc(date)}.
         </p>
-        <p class="lead">
-          NDJSON: archivo <code>data/events.ndjson</code> — 850,000 líneas (65.34 MiB según el formato de la especificación; checksum{" "}
-          <code>738462:313846546141:922703641</code> idéntico en los {langs.length}).
-        </p>
-        <h3 id="micro-workloads">
-          Cargas de trabajo — mediana, ms <span class="hint">(menor es mejor)</span>
-        </h3>
-        <div class="grid two">{grid}</div>
-        {table}
-        {spreadHtml}
+        {grid}
+        
+        {leadersHtml}{spreadHtml}
         <h3 id="micro-hf">A nivel de proceso (hyperfine)</h3>
         <div class="grid two">
           {hfChart}
@@ -748,22 +908,15 @@ export function buildMicro(): [body: string, date: string] {
   } else {
     body = (
       <section id="micro" class="tab-panel">
-        <h2>Микробенчмарки / CLI (только CPU)</h2>
+        <div class="cost-head"><h2>Микробенчмарки / CLI (только CPU)</h2>{microPicker}</div>
         <p class="lead">
           {MICRO_BENCHES.length} одинаковых нагрузок, один и тот же ввод; каждый язык в своей папке{" "}
-          <code>{"micro/compute/&lt;lang&gt;/"}</code>. Медиана {nRuns} запусков, hyperfine — процессные метрики. Дата:{" "}
-          {esc(date)}. {checksumBadge}
+          <code>{"micro/compute/&lt;lang&gt;/"}</code>. Медиана {nRuns} запусков, hyperfine — процессные метрики. NDJSON: файл <code>data/events.ndjson</code> — 850 000 строк (65.34 MiB по формату из спецификации; checksum{" "}
+          <code>738462:313846546141:922703641</code> одинаков у всех {langs.length}). Дата: {esc(date)}.
         </p>
-        <p class="lead">
-          NDJSON: файл <code>data/events.ndjson</code> — 850 000 строк (65.34 MiB по формату из спецификации; checksum{" "}
-          <code>738462:313846546141:922703641</code> одинаков у всех {langs.length}).
-        </p>
-        <h3 id="micro-workloads">
-          Нагрузки — медиана, мс <span class="hint">(меньше — лучше)</span>
-        </h3>
-        <div class="grid two">{grid}</div>
-        {table}
-        {spreadHtml}
+        {grid}
+        
+        {leadersHtml}{spreadHtml}
         <h3 id="micro-hf">Процессные метрики (hyperfine)</h3>
         <div class="grid two">
           {hfChart}
