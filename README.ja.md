@@ -2,16 +2,16 @@
 
 [English](README.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [Español](README.es.md) | [中文](README.zh.md) | [한국어](README.ko.md) | **日本語**
 
-![License](https://img.shields.io/badge/License-MIT-green) ![Languages](https://img.shields.io/badge/Languages-13-blue) ![Tests](https://img.shields.io/badge/Tests-42-blue) ![Offline](https://img.shields.io/badge/Offline-no_CDN-lightgrey)
+![License](https://img.shields.io/badge/License-MIT-green) ![Languages](https://img.shields.io/badge/Languages-14-blue) ![Tests](https://img.shields.io/badge/Tests-42-blue) ![Offline](https://img.shields.io/badge/Offline-no_CDN-lightgrey)
 
-十三件の実装が 42 件のテストに合格します。十二言語がそれぞれ一件の実装を提供し、Bun AOT が Bun コードのコンパイル済みバリアントを加えます。`realworld/` のスタンドは PostgreSQL、Redis、MinIO S3 上で HTTP アプリケーションを実行します。`micro/` のセットは CPU と CLI タスクを実行します。インタラクティブレポートは [`index.html`](index.html)（EN）と [`index.ru.html`](index.ru.html)（RU）にあります。レポートは CDN なしでオフラインで動作します。ローカルビルドは `bun run report/src/main.tsx` によって実行されます。`benchmarks` リポジトリが公開された後、GitHub Pages が [EN](https://kondratjev.github.io/language-benchmarks/index.html) と [RU](https://kondratjev.github.io/language-benchmarks/index.ru.html) ページを提供します。生データは `*/results/raw.json` にあります。
+十四件の実装が 42 件のテストに合格します。十三言語がそれぞれ一件の実装を提供し、Bun AOT が Bun コードのコンパイル済みバリアントを加えます。`realworld/` のスタンドは PostgreSQL、Redis、MinIO S3 上で HTTP アプリケーションを実行します。`micro/` のセットは CPU と CLI タスクを実行します。インタラクティブレポートは [`index.html`](index.html)（EN）と [`index.ru.html`](index.ru.html)（RU）にあります。レポートは CDN なしでオフラインで動作します。ローカルビルドは `bun run report/src/main.tsx` によって実行されます。`benchmarks` リポジトリが公開された後、GitHub Pages が [EN](https://kondratjev.github.io/language-benchmarks/index.html) と [RU](https://kondratjev.github.io/language-benchmarks/index.ru.html) ページを提供します。生データは `*/results/raw.json` にあります。
 
 ## ナビゲーション
 
 | 内容 | 場所 | 中身 |
 |---|---|---|
-| **レポート** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [ブラウザで開く](https://kondratjev.github.io/language-benchmarks/index.html)（`bun run report/src/main.tsx`）| ヘッダーのフラグ切替; 実装 13 件 × テスト 42 件; 表、SVG チャート、コンパクトなシナリオ行、言語フィルター、ツールチップ、チャートや表の PNG エクスポート; 通貨切替 € / $ / ₽ を備えた 13 プロバイダーの CPU 利用率、リソース同等性、フルスタックコスト（CIS を含む: Selectel、Timeweb Cloud、Yandex Cloud、VK Cloud; 各プロバイダーの出身国が示されます）|
-| **Real-world** | [`realworld/`](realworld/README.md) | Docker: 12 言語 + Bun AOT、HTTP + PostgreSQL 17 + Redis 7 + MinIO S3、38 シナリオ、アプリケーションあたり 2 vCPU / 512 MiB の制限 |
+| **レポート** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [ブラウザで開く](https://kondratjev.github.io/language-benchmarks/index.html)（`bun run report/src/main.tsx`）| ヘッダーのフラグ切替; 実装 14 件 × テスト 42 件; 表、SVG チャート、コンパクトなシナリオ行、言語フィルター、ツールチップ、チャートや表の PNG エクスポート; 通貨切替 € / $ / ₽ を備えた 14 プロバイダーの CPU 利用率、リソース同等性、フルスタックコスト（CIS を含む: Selectel、Timeweb Cloud、Yandex Cloud、VK Cloud; 各プロバイダーの出身国が示されます）|
+| **Real-world** | [`realworld/`](realworld/README.md) | Docker: 13 言語 + Bun AOT、HTTP + PostgreSQL 17 + Redis 7 + MinIO S3、38 シナリオ、アプリケーションあたり 2 vCPU / 512 MiB の制限 |
 | **Micro / CLI** | [`micro/`](micro/README.md) | 同一の CPU ワークロード 25 件 + hyperfine（wall/CPU/RSS）、ローカルまたは Linux コンテナ内 |
 | **サマリー** | `realworld/results/summary.md`、`micro/results/summary.md` | 最新実行の Markdown 表 |
 | **生データ** | `realworld/results/raw.json`、`micro/results/raw.json` | 全実行、中央値、メモリ、CPU（`cpu.stat`）、sweep、hyperfine |
@@ -25,7 +25,7 @@ python3 run.py --only argon2 --langs go,rust  # 単一シナリオ、約 1 分
 python3 run.py --ramp-only --langs go,rust   # 選択した言語に対する step-load（SLA 100 ms）
 
 # micro: ローカルツールチェーンなし（Docker のみ）
-cd micro && python3 run.py --docker           # 12 イメージ + compute + hyperfine
+cd micro && python3 run.py --docker           # 13 イメージ + compute + hyperfine
 python3 run.py --docker --only ndjson --langs go  # 増分実行
 python3 run.py --docker --langs rust --hyperfine
 
@@ -54,7 +54,7 @@ Go 実装（`realworld/apps/go/` と `micro/compute/go/`）ではこれが参照
 
 ### Real-world（Docker、アプリケーションあたり 2 vCPU / 512 MiB）
 
-`realworld/` では 13 件の実装が一つの HTTP アプリケーションを実行します。ほとんどのスタックは最小限のライブラリを使います。C++ は非同期の `DbClient`、`RedisClient`、`HttpClient` とともに Drogon 1.9 を使います。データベース層は libpq と prepared statement キャッシュを組み合わせます。libpq の pipeline モードが `pipeline20` を提供します。`drogon::HttpClient` は fan-out と S3 SigV4 リクエストを処理します。OpenSSL、`libargon2`、`libxcrypt` が暗号プリミティブを提供します。C++ は独自の QR と PNG コードも提供します。Go は `net/http` と `pgxpool` を使います。Rust は `axum` と `deadpool-postgres` を使います。Kotlin は Netty 上のコルーチンとともに `Ktor`、`HikariCP`、`Jedis`、`java.net.http` 上の手書き SigV4、`kotlinx.serialization` を使います。Node は `node:http` と `postgres.js` を使います。Bun JIT は `Bun.serve` と `Bun.sql` を使います。Bun AOT は `bun compile --trim --no-compile-function-source --obfuscate` 1.5.0 で同じコードを二つのプロセスにコンパイルします。Deno 2 は npm パッケージ `postgres` と `redis`、bcrypt と Argon2id 用の `hash-wasm` とともに `Deno.serve` 上で動作します。Elixir 1.19 は `Postgrex` と `Redix`、そして `bcrypt_elixir` と `argon2_elixir` とともに `Bandit` と `Plug` を使います。Python は `aiohttp` と `asyncpg` を使います。PHP 8.6 は `PDO` とともに worker モードで FrankenPHP を実行します。C# は .NET 10 上で ASP.NET Core Minimal API、`Npgsql`、`StackExchange.Redis`、`BCrypt.Net`、ネイティブ `libargon2` を使います。Java 25 は仮想スレッドとともに `HikariCP`、`pgjdbc`、`Jedis`、`jBCrypt` を使う JDK `HttpServer` を使います。完全なライブラリツリーは [`realworld/README.md`](realworld/README.md) にあります。
+`realworld/` では 14 件の実装が一つの HTTP アプリケーションを実行します。ほとんどのスタックは最小限のライブラリを使います。C++ は非同期の `DbClient`、`RedisClient`、`HttpClient` とともに Drogon 1.9 を使います。データベース層は libpq と prepared statement キャッシュを組み合わせます。libpq の pipeline モードが `pipeline20` を提供します。`drogon::HttpClient` は fan-out と S3 SigV4 リクエストを処理します。OpenSSL、`libargon2`、`libxcrypt` が暗号プリミティブを提供します。C++ は独自の QR と PNG コードも提供します。Go は `net/http` と `pgxpool` を使います。Rust は `axum` と `deadpool-postgres` を使います。Kotlin は Netty 上のコルーチンとともに `Ktor`、`HikariCP`、`Jedis`、`java.net.http` 上の手書き SigV4、`kotlinx.serialization` を使います。Node は `node:http` と `postgres.js` を使います。Bun JIT は `Bun.serve` と `Bun.sql` を使います。Bun AOT は `bun compile --trim --no-compile-function-source --obfuscate` 1.5.0 で同じコードを二つのプロセスにコンパイルします。Deno 2 は npm パッケージ `postgres` と `redis`、bcrypt と Argon2id 用の `hash-wasm` とともに `Deno.serve` 上で動作します。Elixir 1.19 は `Postgrex` と `Redix`、そして `bcrypt_elixir` と `argon2_elixir` とともに `Bandit` と `Plug` を使います。Python は `aiohttp` と `asyncpg` を使います。PHP 8.6 は `PDO` とともに worker モードで FrankenPHP を実行します。C# は .NET 10 上で ASP.NET Core Minimal API、`Npgsql`、`StackExchange.Redis`、`BCrypt.Net`、ネイティブ `libargon2` を使います。Java 25 は仮想スレッドとともに `HikariCP`、`pgjdbc`、`Jedis`、`jBCrypt` を使う JDK `HttpServer` を使います。 Dart 3.14 は共有ポートで 2 つの HTTP isolate とともに `shelf` を使い、`postgres` Pool、`redis`、`graphql_server2`、S3 用の `aws_client`、`shelf_multipart`、そして純粋な Dart の `argon2`/`bcrypt`/`cryptography` を使います。完全なライブラリツリーは [`realworld/README.md`](realworld/README.md) にあります。
 
 `/media` シナリオは 256 KB を MinIO RELEASE.2025-09-07（`bench-s3`、イメージ `elestio/minio:latest`、バケット `bench`）へ標準 S3 クライアントを通じて送り、メタデータを PostgreSQL に挿入します。クライアント: Bun.S3Client、Go/Node/Deno/C#/Java の AWS SDK、rust-s3、ExAws.S3、boto3、aws-sdk-php。ライブラリは JWT HS256 と multipart `/upload` も処理します: golang-jwt、jsonwebtoken、libjwt、jose、Joken、PyJWT、firebase/php-jwt、Microsoft.IdentityModel、Nimbus; axum::Multipart、wardrobe、req.formData()、Plug.Parsers、Mime4j、busboy、aiohttp、MultipartReader。Kotlin は `Jedis` 経由で Redis と通信し、Elixir は `Req`/`Finch` 経由で fan-out を計算します。
 
@@ -64,16 +64,16 @@ Go 実装（`realworld/apps/go/` と `micro/compute/go/`）ではこれが参照
 
 ### Micro / CLI（25 ワークロード）
 
-`fib(38)`、`sieve 50M`、`hash` FNV-1a 64 MiB×4、`sha256` 64 MiB、`gzip` 200×64 KiB、`brotli` Brotli q4 圧縮+解凍 200×64 KiB、`regex` 100k×16、`sort` 2M u32、`alloc` 500k、`json` 100k、`msgpack` 200k、`spawn` 100k タスク、`dot` 4M float64、`lru` 500k、`ed25519` 10k 署名+検証、`base64` 64 KiB × 200 エンコード+デコード、`html` UTF-8 検証 + HTML エスケープ 64 KiB × 1000、`hmac` HMAC-SHA256 4 KiB × 20 000、`matmul` 120×120 float64 × 3、`aesgcm` AES-256-GCM 4 KiB × 20 000 暗号化+復号、`url` URL と query/form パース（8 URL + 4 form ボディ × 2000）、`ndjson` ストリーミングパーサ 850k 行（65.34 MiB、チェックサム `738462:313846546141:922703641`）、`datetime`、`bigint`、`jsonschema`。5 実行の中央値; 全チェックサムが 13 件の実装（12 言語 + Bun AOT）で一致します。各ワークロードはプロセス内で一回実行されるため、JIT と初回呼び出しが測定時間に入ります。測定はコールド CLI の挙動を対象とします。5 実行のばらつきは `micro/results/summary.md` とレポートにあります。
+`fib(38)`、`sieve 50M`、`hash` FNV-1a 64 MiB×4、`sha256` 64 MiB、`gzip` 200×64 KiB、`brotli` Brotli q4 圧縮+解凍 200×64 KiB、`regex` 100k×16、`sort` 2M u32、`alloc` 500k、`json` 100k、`msgpack` 200k、`spawn` 100k タスク、`dot` 4M float64、`lru` 500k、`ed25519` 10k 署名+検証、`base64` 64 KiB × 200 エンコード+デコード、`html` UTF-8 検証 + HTML エスケープ 64 KiB × 1000、`hmac` HMAC-SHA256 4 KiB × 20 000、`matmul` 120×120 float64 × 3、`aesgcm` AES-256-GCM 4 KiB × 20 000 暗号化+復号、`url` URL と query/form パース（8 URL + 4 form ボディ × 2000）、`ndjson` ストリーミングパーサ 850k 行（65.34 MiB、チェックサム `738462:313846546141:922703641`）、`datetime`、`bigint`、`jsonschema`。5 実行の中央値; 全チェックサムが 14 件の実装（13 言語 + Bun AOT）で一致します。各ワークロードはプロセス内で一回実行されるため、JIT と初回呼び出しが測定時間に入ります。測定はコールド CLI の挙動を対象とします。5 実行のばらつきは `micro/results/summary.md` とレポートにあります。
 
 ## 測定結果が示すもの
 
 - コンパイル系スタックと JS ランタイムはデータベース読み取りで互いに近接しています。`db_read` では Rust が先行し、次に Bun JIT, Bun AOT, Go が続きます。`db_write` では Kotlin が先行します。高並行 sweep では Bun JIT と Bun AOT が先行します。`upload` では Bun AOT が先行し、次に Bun JIT と Rust が続きます。正確な数値は `index.html` と以下の表にあります。
 - `cache_mixed` では Rust が先行し、次に Bun JIT, Bun AOT, Java, C# が続きます。末尾遅延のばらつきはスループットよりはるかに大きく広がります。リクエストの約半分はキャッシュをミスして PostgreSQL へ向かい、残りはホットキーにヒットします。PHP は自身のワーカー間で分散 Redis ロックでホットキーを保護するため、ミスごとにネットワーク往復コストを払います。その他の実装はプロセス内で singleflight を使います。`cache_read` では Rust が先行し、次に Deno, Bun JIT, Bun AOT が続きます。このシナリオは エラーなし の状態で実行されました。
 - `mixed` では Rust が先行し、次に Bun AOT, Bun JIT, Go が続きます。ここでは p99 末尾劣化を混合シナリオと単独の `db_read` の比として計算します。C# と C++ が最も低い劣化を示します。idle RAM は Rust が最も低く、次が Go です。PHP が最も高い idle RAM を示します。
-- `pipeline20` ではドライバが結果を形作ります。Go が先行し、次に C#, C++, Deno が続きます。`transfer` の先頭グループは密接しています: Java, Kotlin, PHP, Bun AOT, Rust. Python がグループを締めます。`aggregate` では Bun AOT が先行します。そこでは Kotlin, PHP が最も低いグループです。
-- Argon2id はセマフォの下で hash と verify を実行します。Elixir, C# が先行し、次に Bun AOT, Bun JIT, C++ が続きます。Deno がグループを締めます。すべての実装がこの負荷のメモリ制限内に収まります。Bun AOT が最も低いピークメモリを示し、Kotlin が最も高い値を示します。負荷後に最も多くのメモリを保持するのは C#, Kotlin, Java で、最も少ないのは Rust です。Python は `MALLOC_ARENA_MAX=2` でアリーナを制限します。Elixir は `argon2_elixir` を `m_cost=14` とともに使います。Deno は Argon2id を 8 個の WASM ワーカーで計算します。このシナリオは エラーなし の状態で実行されました。
-- QR PNG: すべての実装が QR コードと PNG を自身で計算しエンコードします。すべての実装が同一のピクセルを生成します。QR シナリオでは Rust が先行し、次に Bun AOT, C++, Bun JIT が続き、PHP がグループを締めます。bcrypt では Elixir が先行し、次に Bun AOT, Bun JIT が続きます。
+- `pipeline20` ではドライバが結果を形作ります。Go が先行し、次に C#, C++, Deno が続きます。`transfer` の先頭グループは密接しています: Java, Kotlin, PHP, Bun AOT, Rust. Dart がグループを締めます。`aggregate` では Bun AOT が先行します。そこでは Kotlin, PHP が最も低いグループです。
+- Argon2id はセマフォの下で hash と verify を実行します。Elixir, C# が先行し、次に Bun AOT, Bun JIT, C++ が続きます。Dart がグループを締めます。すべての実装がこの負荷のメモリ制限内に収まります。Bun AOT が最も低いピークメモリを示し、Kotlin が最も高い値を示します。負荷後に最も多くのメモリを保持するのは C#, Kotlin, Java で、最も少ないのは Rust です。Python は `MALLOC_ARENA_MAX=2` でアリーナを制限します。Elixir は `argon2_elixir` を `m_cost=14` とともに使います。Deno は Argon2id を 8 個の WASM ワーカーで計算します。このシナリオは エラーが発生し、正確な数値はレポートにあります の状態で実行されました。
+- QR PNG: すべての実装が QR コードと PNG を自身で計算しエンコードします。すべての実装が同一のピクセルを生成します。QR シナリオでは Dart が先行し、次に Rust, Bun AOT, C++ が続き、PHP がグループを締めます。bcrypt では Elixir が先行し、次に Bun AOT, Bun JIT が続きます。
 - .NET の Kestrel と Npgsql を使う C# は Rust に次いで QR で二位です。このスタックは auth と cache_read で先頭グループに留まります。`pipeline20` では C# が Go の後に続きます。`mixed` における C# の末尾劣化はサンプル中で最も低くなっています。ピークメモリは上位グループに属する一方、idle RAM は低く保たれます。
 - JDK HttpServer と仮想スレッドを使う Java は `mixed`、auth、高並行 sweep で上位グループに留まります。このスタックは `pipeline20` で下位グループに属します。Java の Argon2id は先頭グループより目に見えて遅く実行されます。JVM は大きな idle メモリを使い、コールドスタートはサンプル中の遅いグループに属します。
 - Rust/Hyper 上の `Deno.serve` を使う Deno は cache_read で二位を保ちます。このスタックは upload と QR で下位グループに属します。Deno は Argon2id を `hash-wasm` を通じて 8 個の Web Worker で計算し、Argon2id グループの最下位に位置します。Deno は高い idle RAM を示し、コールドスタートは遅いグループに属します。
@@ -89,7 +89,7 @@ Go 実装（`realworld/apps/go/` と `micro/compute/go/`）ではこれが参照
 - gzip では Bun AOT が先行し、次に Bun JIT と C# が続きます。Go がグループを締めます。実装は API が許す箇所で圧縮レベルを明示的に設定します。C# は `CompressionLevel.Optimal` のみを使います。言語別の圧縮サイズは micro 表にあります。すべての実装で解凍出力の FNV-1a チェックサムが一致しました。
 - media では MinIO がボトルネックとなり、実装のスループットが収束します。Bun JIT, Bun AOT がグループをリードします。PHP がグループを締めます。すべての実装が `media` に同じオブジェクトを書きます。リクエストあたり最も低いアプリケーション CPU 使用量を示すのは Bun JIT です。SDK クライアントは CPU 使用量に目に見える割合を加えます。このシナリオは エラーなし の状態で実行されました。
 - step-load では Rust が最も高いクリーン RPS を示し、次に Bun JIT, Go, Bun AOT が続きます。破断点はエラーや遅い応答が SLA しきい値を超える最初のステップにあります。PHP がこのグループのクリーン RPS リストを締めます。
-- Linux VM の Docker における Micro: 総合最速は Rust で、次に Bun AOT, C++, Go が続きます。Python がリストを締め、その前は Elixir です。ワークロード別の先頭: fib: C++, sieve: C++, regex: Bun AOT, sort: Bun AOT, json: Bun AOT, spawn: Bun AOT, ndjson: Bun AOT, alloc: C++, msgpack: Rust, lru: C++, ed25519: Rust, gzip: Bun AOT, sha256: Bun AOT.
+- Linux VM の Docker における Micro: 総合最速は Rust で、次に Bun AOT, C++, Go が続きます。Dart がリストを締め、その前は Python です。ワークロード別の先頭: fib: C++, sieve: C++, regex: Bun AOT, sort: Bun AOT, json: Bun AOT, spawn: Bun AOT, ndjson: Bun AOT, alloc: C++, msgpack: Rust, lru: C++, ed25519: Rust, gzip: Bun AOT, sha256: Bun AOT.
 
 ## 平準化しない非等価性
 
@@ -98,11 +98,11 @@ Go 実装（`realworld/apps/go/` と `micro/compute/go/`）ではこれが参照
 - **HTTP とワーカー:** Go、Rust、Kotlin は 2 vCPU 上で一プロセスを実行します。Node、Bun JIT、Python、Deno は 2 ワーカーまたはプロセスを実行します。Elixir は一プロセスを実行します。PHP は 8 FrankenPHP ワーカーを実行します。C# と Java はスレッドプールと仮想スレッドを使います。ワーカーモデルはスタックに属し、スループットと末尾遅延を最も強く形作ります。
 - **キャッシュ singleflight:** Go、Rust、Kotlin、Deno、Elixir、C#、Java は singleflight をプロセス内に保持します。Node、Bun、Python はワーカーごとに inflight マップを保持します。PHP はポーリング付きで分散 Redis ロック（`SET NX PX 2000`）を使います。`cache_db_queries` は方法セクションのウォームアップと測定ウィンドウに対するデルタを数えます。
 - **`pipeline20`:** Go は `pgx.Batch` を使います。C# は `NpgsqlBatch` を使います。C++ は prepared statement とともに `PQenterPipelineMode` 経由の libpq pipeline を使います。Rust は `try_join_all` を使います。Node、Bun、Deno は接続を予約し `Promise.all` で promise を組み合わせます。Java と Kotlin は HikariCP 上で仮想スレッドとコルーチンを並行実行します。Elixir、Python、PHP はクエリを逐次実行するかプール経由で実行します。このシナリオは各ドライバを独自の pipeline スタイルで測定します。
-- **暗号バックエンド（`aesgcm`、`sha256`、`hmac`）:** Go、OpenSSL（C++ を含む）、.NET、JVM、Bun は AES と SHA をハードウェア命令に回します。このビルドでは RustCrypto `aes-gcm` が arm64 でソフトウェア経路を取ります。Rust は `asm` で `sha2` をビルドします。PHP は標準ライブラリで計算します。比較中はこれらのネイティブバックエンドを保持します。共通の OpenSSL バックエンドは検証対象のプラットフォーム差異を隠してしまいます。
+- **暗号バックエンド（`aesgcm`、`sha256`、`hmac`）:** Go、OpenSSL（C++ を含む）、.NET、JVM、Bun は AES と SHA をハードウェア命令に回します。このビルドでは RustCrypto `aes-gcm` が arm64 でソフトウェア経路を取ります。Rust は `asm` で `sha2` をビルドします。PHP は標準ライブラリで計算します。比較中はこれらのネイティブバックエンドを保持します。共通の OpenSSL バックエンドは検証対象のプラットフォーム差異を隠してしまいます。 Dart はネイティブバインディングなしで純粋な Dart 暗号を実行します（package:crypto のハッシュ、cryptography の AES-GCM/Ed25519）— どこもソフトウェア経路で、ハードウェア AES/SHA スタックからは数十倍から数百倍の開きがあります。
 - **Brotli/gzip:** Bun 1.5 は独自の Rust Brotli エンコーダを提供し、他のスタックより大きな結果を出します。C# `BrotliStream` は明示的な q4 をサポートせず `CompressionLevel.Optimal` を使います。実装は API が許す箇所で gzip レベル 6 を明示的に設定します。Deno と C# は依然として他のスタックの範囲外の gzip 出力サイズを生成します。
 - **JSON（`parse`、`large_json`、micro JSON/NDJSON）、S3 SDK（`media`/`media_read`）、JWT ライブラリ（`auth`）、KDF（`argon2`/`password`）、QR、regex、MessagePack、Ed25519/spawn:** 比較は各エコシステムのプラットフォームライブラリを使います。API、バッファリング、アロケーションの差異が結果の一部を成します。
 - **`url`:** C# はデコードに `WebUtility.UrlDecode` を使います。ペア分割と `+` から空白への変換は C# では手書きのままです。他のスタックは標準の form パーサを使います。
-- **`batch_write`:** 統一後は 13 件すべてが明示的トランザクションなしで 40 パラメータに対する一回のパラメータ付き multi-row `INSERT` を行います。残るのはパラメータ構文（`$n`、`?`、`@pN`）とドライバのみです。
+- **`batch_write`:** 統一後は 14 件すべてが明示的トランザクションなしで 40 パラメータに対する一回のパラメータ付き multi-row `INSERT` を行います。残るのはパラメータ構文（`$n`、`?`、`@pN`）とドライバのみです。
 
 ## どのスタックがどこで勝つか
 
@@ -111,11 +111,11 @@ Go 実装（`realworld/apps/go/` と `micro/compute/go/`）ではこれが参照
 | 純粋 I/O とデータベース（`db_read`、`db_write`、`auth`、`cache_read`）| **Bun AOT**: db_read 64.5k; **Bun JIT**: db_write 14.9k; **Rust**: cache_read 93.6k; **Rust**: auth 51.7k | Bun AOT/JIT: 最大 RPS を狙う TypeScript/BFF; Rust/Go: 予測可能な末尾、メモリ密度、速い auth フロー |
 | Mixed 70/15/10/5 と末尾耐性 | **Rust** 62.1k （劣化 0.75×), **Bun AOT** 55.4k (0.79×), **Go** 51.6k (1.12×), **Bun JIT** 55.2k (0.74×) | Rust/Go: 密な本番負荷; Bun: JS ランタイムで最大スループット |
 | SQL pipeline、stream、parse | **Go**: `pipeline20` 7 744 (p99 71 ms), stream 15.6k, parse 7.5k; C# `NpgsqlBatch` 6 613; Bun AOT parse 11.4k | Go: 汎用 I/O+CPU バックエンドとストリーミング処理 |
-| QR PNG、bcrypt、Argon2id | QR: **Rust** 51.6k, Bun AOT 41.8k, Bun AOT 41.8k. Argon2id: **Elixir** 64.8 rps, C# 58.6, Bun AOT 52.2; bcrypt: Elixir 17.0, Bun AOT 15.6 | Rust/Elixir: QR/暗号/CPU; Bun: ネイティブ password モジュール |
+| QR PNG、bcrypt、Argon2id | QR: **Dart** 51.9k, Rust 51.6k, Bun AOT 41.8k. Argon2id: **Elixir** 64.8 rps, C# 58.6, Bun AOT 52.2; bcrypt: Elixir 17.0, Bun AOT 15.6 | Rust/Elixir: QR/暗号/CPU; Bun: ネイティブ password モジュール |
 | Upload と Media S3+PG | Upload: **Bun AOT** 17.6k, Bun JIT 15.5k, Rust 14.7k; Media (MinIO 1 vCPU): **Bun JIT** 223, Bun AOT 223, Rust 203 RPS（範囲 69–223) | Bun: upload/media; Rust/Go: 速い multipart と予測可能性 |
 | Step-load / 破断点（SLA 100 ms）| **Rust** 70k→80k, Bun JIT 65k→70k, Go 60k→70k, Bun AOT 55k→65k, C++ 55k→60k, Java 40k→45k | Bun: ピーク RPS; Rust/Go: 予測可能な劣化; PHP/Deno は早く飽和します |
 | Transfer FOR UPDATE（ホット口座 10件）| **Java** 2 376, Kotlin 2 288, PHP 2 145, Bun AOT 2 001, Rust 1 952 | Rust/Go: 似た PostgreSQL ロック上限; FrankenPHP の PHP バリアントも競争力があります |
-| メモリとコールドスタート | idle: **Rust** 2.3 MiB, Go 2.7 MiB, C++ 11.4 MiB, Bun AOT 13.3 MiB; cold start: Rust 137 ms （最良）, Go 311; QR peak Rust 33.2 MiB | Rust/Go/Kotlin: 密な K8s ポッドと厳しい 512 MiB 制限 |
+| メモリとコールドスタート | idle: **Rust** 2.3 MiB, Go 2.7 MiB, C++ 11.4 MiB, Bun AOT 13.3 MiB; cold start: Dart 113 ms （最良）, Rust 137; QR peak Rust 33.2 MiB | Rust/Go/Kotlin: 密な K8s ポッドと厳しい 512 MiB 制限 |
 | Micro CPU/CLI（hyperfine ウォール）| **Rust** 2.210 秒, Bun AOT 2.477 秒, C++ 3.162 秒, Go 3.622 秒, C# 3.933 秒, Bun JIT 4.105 秒; NDJSON Bun AOT 171 ms; チェックサム 25/25 | Bun AOT: CPU/CLI; Rust: 予測可能な CPU とメモリ |
 | エンタープライズスタック | **C#**: auth 38.2k, cache_read 63.5k, QR 36.8k, pipeline20 6 613; **Java**: mixed 44.6k, sweep c=1000 42.7k, auth 33.2k | C#/.NET: .NET チームを持つ Windows/Azure/K8s; Java: 既存の JVM インフラ |
 
@@ -133,6 +133,7 @@ Go 実装（`realworld/apps/go/` と `micro/compute/go/`）ではこれが参照
 | C++ | 0.038 | 1.829× | 49.1 | 1.22× | 45.9 | 1.50× |
 | Go | 0.030 | 1.438× | 51.1 | 1.57× | 29.1 | 1.50× |
 | PHP | 0.181 | 8.605× | 277.6 | 0.56× | 276.8 | 2.19× |
+| Dart | 0.085 | 4.052× | 54.4 | 1.26× | 53.8 | 2.26× |
 | Node | 0.095 | 4.543× | 159.3 | 1.41× | 131.9 | 2.53× |
 | C# | 0.043 | 2.071× | 282.5 | 8.73× | 278.6 | 4.25× |
 | Deno | 0.068 | 3.248× | 293.0 | 6.25× | 283.8 | 4.50× |

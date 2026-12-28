@@ -69,44 +69,44 @@ Las tablas de las 13 implementaciones están en [`results/summary.md`](results/s
 
 | scenario | go | rust | kotlin | node | bun | bun-aot | deno | elixir | python | php | csharp | java | cpp |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| db_read | 62 726 | 71 166 | 25 274 | 32 861 | 65 525 | 64 475 | 39 626 | 25 235 | 17 849 | 8 078 | 36 328 | 54 690 | 52 492 |
-| db_write | 13 288 | 14 854 | 18 067 | 13 491 | 14 898 | 15 388 | 13 522 | 11 201 | 14 072 | 3 049 | 12 972 | 17 289 | 15 016 |
-| db_join | 3 609 | 3 544 | 3 895 | 3 773 | 3 394 | 3 410 | 3 639 | 3 403 | 4 478 | 3 543 | 3 452 | 3 686 | 3 509 |
-| batch_write | 10 817 | 10 918 | 11 709 | 8 230 | 11 299 | 11 723 | 9 217 | 8 982 | 9 107 | 2 869 | 9 535 | 12 927 | 12 303 |
-| pipeline20 | 7 744 | 5 437 | 3 668 | 5 047 | 5 581 | 5 226 | 5 975 | 1 619 | 1 185 | 3 428 | 6 613 | 3 451 | 6 566 |
-| transfer | 1 501 | 1 952 | 2 288 | 1 457 | 1 897 | 2 001 | 1 736 | 1 567 | 1 345 | 2 145 | 1 923 | 2 376 | 1 640 |
-| pg_types | 10 174 | 11 055 | 4 660 | 2 449 | 8 066 | 8 952 | 3 008 | 3 451 | 1 662 | 3 347 | 9 953 | 10 048 | 11 052 |
-| range_scan | 28 768 | 30 714 | 15 595 | 13 440 | 29 821 | 30 215 | 23 733 | 15 506 | 10 022 | 5 090 | 21 617 | 26 252 | 25 715 |
-| latency_floor | 1 017 | 1 016 | 1 015 | 1 017 | 1 014 | 1 016 | 1 016 | 1 014 | 1 014 | 1 013 | 1 015 | 1 014 | 1 017 |
-| cache_read | 47 917 | 93 647 | 53 214 | 65 593 | 69 823 | 68 716 | 71 241 | 34 746 | 22 694 | 9 405 | 63 520 | 68 109 | 61 513 |
-| cache_mixed | 39 459 | 70 207 | 29 885 | 29 402 | 61 706 | 60 681 | 34 720 | 21 508 | 10 731 | 6 424 | 45 594 | 45 780 | 38 595 |
-| media | 184 | 203 | 166 | 179 | 223 | 223 | 171 | 117 | 175 | 69.1 | 162 | 164 | 178 |
-| media_read | 683 | 476 | 672 | 675 | 689 | 696 | 658 | 535 | 553 | 234 | 683 | 688 | 684 |
-| upload | 6 113 | 14 712 | 2 793 | 4 936 | 15 464 | 17 580 | 2 270 | 1 969 | 5 544 | 2 855 | 2 953 | 6 398 | 6 225 |
-| stream | 15 632 | 15 477 | 1 648 | 12 054 | 10 861 | 10 638 | 11 464 | 8 904 | 12 761 | 5 877 | 4 047 | 12 296 | 12 834 |
-| aggregate | 801 | 700 | 266 | 744 | 794 | 803 | 790 | 663 | 736 | 94.5 | 780 | 730 | 798 |
-| sse | 20 000 | 20 760 | 20 300 | 20 627 | 20 000 | 20 000 | 20 000 | 19 631 | 20 035 | 15 204 | 21 064 | 20 000 | 20 000 |
-| ws | 18 504 | 19 536 | 0.0 | 19 871 | 19 660 | 19 647 | 18 778 | 19 524 | 19 930 | 20 000 | 19 984 | 19 963 | 18 435 |
-| ws_broadcast | 2 628 | 2 453 | 1 104 | 2 056 | 16 293 | 21 258 | 2 481 | 903 | 2 016 | 0.0 | 4 327 | 2 664 | 2 771 |
-| grpc | 19 981 | 20 691 | 19 846 | 19 038 | 20 138 | 20 081 | 16 736 | 20 354 | 20 175 | 0.0 | 20 160 | 20 138 | 20 407 |
-| grpc_unary | 55 393 | 63 112 | 41 950 | 11 788 | 29 600 | 23 451 | 9 896 | 21 742 | 14 409 | 0.0 | 54 616 | 39 070 | 56 385 |
-| grpc_client_stream | 42 980 | 57 946 | 15 246 | 9 537 | 21 580 | 14 899 | 8 079 | 18 856 | 9 000 | 0.0 | 44 473 | 13 070 | 33 018 |
-| delay | 65 754 | 69 937 | 64 931 | 68 865 | 74 719 | 73 459 | 68 226 | 54 609 | 54 990 | 683 | 69 284 | 49 489 | 70 648 |
-| static_file | 46 546 | 10 707 | 4 813 | 4 736 | 43 445 | 44 121 | 9 915 | 13 236 | 9 005 | 9 363 | 13 760 | 19 157 | 44 976 |
-| parse | 7 459 | 10 468 | 2 881 | 3 192 | 6 197 | 11 393 | 5 192 | 1 794 | 2 302 | 2 256 | 4 675 | 8 423 | 10 111 |
-| large_json | 3 889 | 4 240 | 3 463 | 3 132 | 5 744 | 6 363 | 4 111 | 742 | 1 451 | 3 086 | 3 036 | 5 262 | 7 597 |
-| nested | 3 427 | 11 098 | 7 132 | 5 503 | 7 523 | 11 721 | 7 311 | 1 067 | 742 | 2 533 | 3 799 | 16 749 | 9 887 |
-| compression | 1 480 | 1 098 | 1 145 | 1 420 | 2 080 | 2 133 | 1 929 | 568 | 836 | 1 177 | 1 637 | 1 374 | 1 759 |
-| csv_import | 15.8 | 19.3 | 15.2 | 23.4 | 21.3 | 22.4 | 24.4 | 25.8 | 17.9 | 12.1 | 23.6 | 16.3 | 14.1 |
-| csv_export | 540 | 1 405 | 2 271 | 155 | 430 | 570 | 196 | 24.8 | 134 | 436 | 696 | 1 338 | 2 438 |
-| graphql | 5 985 | 11 266 | 984 | 4 738 | 17 453 | 17 317 | 6 653 | 4 741 | 1 109 | 2 276 | 8 301 | 11 874 | 14 676 |
-| fortunes | 50 041 | 65 286 | 29 726 | 27 298 | 60 922 | 60 208 | 30 471 | 19 897 | 17 510 | 5 272 | 43 665 | 53 252 | 46 441 |
-| qr | 32 498 | 51 594 | 36 235 | 10 356 | 37 816 | 41 821 | 13 188 | 3 808 | 6 556 | 3 501 | 36 814 | 32 660 | 38 843 |
-| auth | 36 192 | 51 706 | 39 963 | 16 285 | 38 380 | 38 424 | 15 879 | 18 861 | 16 406 | 6 576 | 38 244 | 33 154 | 41 778 |
-| password | 14.9 | 10.3 | 8.0 | 13.4 | 15.5 | 15.6 | 9.2 | 17.0 | 10.6 | 9.6 | 13.2 | 13.1 | 12.6 |
-| argon2 | 43.1 | 34.0 | 19.9 | 43.4 | 52.2 | 52.2 | 18.8 | 64.8 | 34.2 | 28.0 | 58.6 | 36.9 | 50.9 |
-| hash | 1 677 | 553 | 1 295 | 991 | 2 047 | 2 257 | 2 042 | 1 867 | 2 122 | 124 | 1 576 | 2 235 | 1 285 |
-| mixed | 51 577 | 62 085 | 31 948 | 20 655 | 55 220 | 55 367 | 28 307 | 18 037 | 13 454 | 5 048 | 37 453 | 44 615 | 48 764 |
+| db_read | 62 726 | 71 166 | 25 274 | 32 861 | 65 525 | 64 475 | 39 626 | 25 235 | 17 849 | 8 078 | 36 328 | 54 690 | 52 492 | 21 731 |
+| db_write | 13 288 | 14 854 | 18 067 | 13 491 | 14 898 | 15 388 | 13 522 | 11 201 | 14 072 | 3 049 | 12 972 | 17 289 | 15 016 | 8 480 |
+| db_join | 3 609 | 3 544 | 3 895 | 3 773 | 3 394 | 3 410 | 3 639 | 3 403 | 4 478 | 3 543 | 3 452 | 3 686 | 3 509 | 3 674 |
+| batch_write | 10 817 | 10 918 | 11 709 | 8 230 | 11 299 | 11 723 | 9 217 | 8 982 | 9 107 | 2 869 | 9 535 | 12 927 | 12 303 | 8 441 |
+| pipeline20 | 7 744 | 5 437 | 3 668 | 5 047 | 5 581 | 5 226 | 5 975 | 1 619 | 1 185 | 3 428 | 6 613 | 3 451 | 6 566 | 1 806 |
+| transfer | 1 501 | 1 952 | 2 288 | 1 457 | 1 897 | 2 001 | 1 736 | 1 567 | 1 345 | 2 145 | 1 923 | 2 376 | 1 640 | 1 343 |
+| pg_types | 10 174 | 11 055 | 4 660 | 2 449 | 8 066 | 8 952 | 3 008 | 3 451 | 1 662 | 3 347 | 9 953 | 10 048 | 11 052 | 1 903 |
+| range_scan | 28 768 | 30 714 | 15 595 | 13 440 | 29 821 | 30 215 | 23 733 | 15 506 | 10 022 | 5 090 | 21 617 | 26 252 | 25 715 | 8 497 |
+| latency_floor | 1 017 | 1 016 | 1 015 | 1 017 | 1 014 | 1 016 | 1 016 | 1 014 | 1 014 | 1 013 | 1 015 | 1 014 | 1 017 | 1 015 |
+| cache_read | 47 917 | 93 647 | 53 214 | 65 593 | 69 823 | 68 716 | 71 241 | 34 746 | 22 694 | 9 405 | 63 520 | 68 109 | 61 513 | 33 889 |
+| cache_mixed | 39 459 | 70 207 | 29 885 | 29 402 | 61 706 | 60 681 | 34 720 | 21 508 | 10 731 | 6 424 | 45 594 | 45 780 | 38 595 | 19 856 |
+| media | 184 | 203 | 166 | 179 | 223 | 223 | 171 | 117 | 175 | 69.1 | 162 | 164 | 178 | 201 |
+| media_read | 683 | 476 | 672 | 675 | 689 | 696 | 658 | 535 | 553 | 234 | 683 | 688 | 684 | 643 |
+| upload | 6 113 | 14 712 | 2 793 | 4 936 | 15 464 | 17 580 | 2 270 | 1 969 | 5 544 | 2 855 | 2 953 | 6 398 | 6 225 | 734 |
+| stream | 15 632 | 15 477 | 1 648 | 12 054 | 10 861 | 10 638 | 11 464 | 8 904 | 12 761 | 5 877 | 4 047 | 12 296 | 12 834 | 12 152 |
+| aggregate | 801 | 700 | 266 | 744 | 794 | 803 | 790 | 663 | 736 | 94.5 | 780 | 730 | 798 | 747 |
+| sse | 20 000 | 20 760 | 20 300 | 20 627 | 20 000 | 20 000 | 20 000 | 19 631 | 20 035 | 15 204 | 21 064 | 20 000 | 20 000 | 19 817 |
+| ws | 18 504 | 19 536 | 0.0 | 19 871 | 19 660 | 19 647 | 18 778 | 19 524 | 19 930 | 20 000 | 19 984 | 19 963 | 18 435 | 19 891 |
+| ws_broadcast | 2 628 | 2 453 | 1 104 | 2 056 | 16 293 | 21 258 | 2 481 | 903 | 2 016 | 0.0 | 4 327 | 2 664 | 2 771 | 1 102 |
+| grpc | 19 981 | 20 691 | 19 846 | 19 038 | 20 138 | 20 081 | 16 736 | 20 354 | 20 175 | 0.0 | 20 160 | 20 138 | 20 407 | 20 388 |
+| grpc_unary | 55 393 | 63 112 | 41 950 | 11 788 | 29 600 | 23 451 | 9 896 | 21 742 | 14 409 | 0.0 | 54 616 | 39 070 | 56 385 | 20 856 |
+| grpc_client_stream | 42 980 | 57 946 | 15 246 | 9 537 | 21 580 | 14 899 | 8 079 | 18 856 | 9 000 | 0.0 | 44 473 | 13 070 | 33 018 | 9 200 |
+| delay | 65 754 | 69 937 | 64 931 | 68 865 | 74 719 | 73 459 | 68 226 | 54 609 | 54 990 | 683 | 69 284 | 49 489 | 70 648 | 39 856 |
+| static_file | 46 546 | 10 707 | 4 813 | 4 736 | 43 445 | 44 121 | 9 915 | 13 236 | 9 005 | 9 363 | 13 760 | 19 157 | 44 976 | 9 129 |
+| parse | 7 459 | 10 468 | 2 881 | 3 192 | 6 197 | 11 393 | 5 192 | 1 794 | 2 302 | 2 256 | 4 675 | 8 423 | 10 111 | 2 585 |
+| large_json | 3 889 | 4 240 | 3 463 | 3 132 | 5 744 | 6 363 | 4 111 | 742 | 1 451 | 3 086 | 3 036 | 5 262 | 7 597 | 1 268 |
+| nested | 3 427 | 11 098 | 7 132 | 5 503 | 7 523 | 11 721 | 7 311 | 1 067 | 742 | 2 533 | 3 799 | 16 749 | 9 887 | 863 |
+| compression | 1 480 | 1 098 | 1 145 | 1 420 | 2 080 | 2 133 | 1 929 | 568 | 836 | 1 177 | 1 637 | 1 374 | 1 759 | 812 |
+| csv_import | 15.8 | 19.3 | 15.2 | 23.4 | 21.3 | 22.4 | 24.4 | 25.8 | 17.9 | 12.1 | 23.6 | 16.3 | 14.1 | 23.8 |
+| csv_export | 540 | 1 405 | 2 271 | 155 | 430 | 570 | 196 | 24.8 | 134 | 436 | 696 | 1 338 | 2 438 | 246 |
+| graphql | 5 985 | 11 266 | 984 | 4 738 | 17 453 | 17 317 | 6 653 | 4 741 | 1 109 | 2 276 | 8 301 | 11 874 | 14 676 | 7 344 |
+| fortunes | 50 041 | 65 286 | 29 726 | 27 298 | 60 922 | 60 208 | 30 471 | 19 897 | 17 510 | 5 272 | 43 665 | 53 252 | 46 441 | 13 502 |
+| qr | 32 498 | 51 594 | 36 235 | 10 356 | 37 816 | 41 821 | 13 188 | 3 808 | 6 556 | 3 501 | 36 814 | 32 660 | 38 843 | 51 923 |
+| auth | 36 192 | 51 706 | 39 963 | 16 285 | 38 380 | 38 424 | 15 879 | 18 861 | 16 406 | 6 576 | 38 244 | 33 154 | 41 778 | 15 699 |
+| password | 14.9 | 10.3 | 8.0 | 13.4 | 15.5 | 15.6 | 9.2 | 17.0 | 10.6 | 9.6 | 13.2 | 13.1 | 12.6 | 6.4 |
+| argon2 | 43.1 | 34.0 | 19.9 | 43.4 | 52.2 | 52.2 | 18.8 | 64.8 | 34.2 | 28.0 | 58.6 | 36.9 | 50.9 | 6.4 |
+| hash | 1 677 | 553 | 1 295 | 991 | 2 047 | 2 257 | 2 042 | 1 867 | 2 122 | 124 | 1 576 | 2 235 | 1 285 | 158 |
+| mixed | 51 577 | 62 085 | 31 948 | 20 655 | 55 220 | 55 367 | 28 307 | 18 037 | 13 454 | 5 048 | 37 453 | 44 615 | 48 764 | 20 493 |
 
 ### Argon2id (m=16384 KiB, t=2, p=1, PHC hash+verify, semáforo 8, c=64)
 
@@ -125,6 +125,7 @@ Las tablas de las 13 implementaciones están en [`results/summary.md`](results/s
 | php | 28 | 2 267.5 | 2 495.1 | 399.0 | 271.2 / 68% |
 | kotlin | 20 | 3 127.9 | 3 500.5 | 461.0 | 459.0 / 100% |
 | deno | 19 | 3 189.5 | 3 988.0 | 419.1 | 183.9 / 44% |
+| dart | 6 | 10 001.2 | 10 001.5 | 281.0 | 253.8 / 90% |
 
 Ocho ranuras y el ancho de banda de memoria limitan el rendimiento de Argon2. La tabla anterior enumera RPS, p50, p99, memoria pico y memoria tras la carga. Ninguna ejecución superó el límite de 512 MiB.
 
@@ -142,6 +143,7 @@ Ocho ranuras y el ancho de banda de memoria limitan el rendimiento de Argon2. La
 | kotlin | 31 948 | 47.35 | 27.39 | 0.58× | 1.23 / 3.05 | 14.04 |
 | deno | 28 307 | 6.45 | 8.07 | 1.25× | 1.73 / 4.85 | 4.34 |
 | node | 20 655 | 12.47 | 13.18 | 1.06× | 2.47 / 5.54 | 5.26 |
+| dart | 20 493 | 5.63 | 6.61 | 1.18× | 3.14 / 5.28 | 3.13 |
 | elixir | 18 037 | 3.90 | 5.32 | 1.36× | 3.56 / 4.70 | 9.83 |
 | python | 13 454 | 7.53 | 11.32 | 1.50× | 5.08 / 8.84 | 5.45 |
 | php | 5 048 | 18.70 | 28.79 | 1.54× | 11.95 / 23.58 | 31.25 |
@@ -163,6 +165,7 @@ Ocho ranuras y el ancho de banda de memoria limitan el rendimiento de Argon2. La
 | go | 1 501 | 164.8 |
 | node | 1 457 | 146.4 |
 | python | 1 345 | 162.7 |
+| dart | 1 343 | 131.1 |
 
 ### Pipeline 20 SQL
 
@@ -179,6 +182,7 @@ Ocho ranuras y el ancho de banda de memoria limitan el rendimiento de Argon2. La
 | kotlin | 3 668 | 67.8 |
 | java | 3 451 | 63.3 |
 | php | 3 428 | 39.6 |
+| dart | 1 806 | 59.5 |
 | elixir | 1 619 | 63.5 |
 | python | 1 185 | 138.7 |
 
@@ -198,12 +202,13 @@ Ocho ranuras y el ancho de banda de memoria limitan el rendimiento de Argon2. La
 | node | 25 817 | 73 | 115.8 | 839 |
 | elixir | 22 003 | 54 | 85.8 | 532 |
 | python | 18 187 | 161 | 159.9 | 1010 |
+| dart | 15 719 | 80 | 15.7 | 113 |
 | php | 8 274 | 179 | 260.5 | 596 |
 
 ## Observaciones
 
 - En `mixed`, Rust, Bun AOT, Bun JIT y Go lideran la tabla de rendimiento. C++ los sigue. La degradación divide la p99 de lectura de mixed entre la p99 de db_read aislado. Valores por debajo de 1× significan que la ejecución mixed se mantuvo más suave. El calentamiento de JIT y el ruido pueden producir esa forma. Valores por encima de 1× apuntan a saturación del bucle de eventos o de la CPU.
-- `transfer` mantiene inalterada cada suma de saldos. Los bloqueos de fila de PostgreSQL sobre 10 filas calientes serializan el trabajo. Java encabeza la tabla transfer. Python la cierra. El orden completo está en la tabla transfer anterior.
+- `transfer` mantiene inalterada cada suma de saldos. Los bloqueos de fila de PostgreSQL sobre 10 filas calientes serializan el trabajo. Java encabeza la tabla transfer. Dart la cierra. El orden completo está en la tabla transfer anterior.
 - `pipeline20` clasifica primero a Go. Python cierra la tabla. La tabla pipeline anterior enumera todos los resultados.
 - La caché lee Redis mediante singleflight en `cache_read`. `cache_mixed` mezcla una clave caliente con muchas claves frías. Rust lidera `cache_read`. Rust lidera `cache_mixed`. PHP va por detrás en ambos escenarios de caché. PHP encamina los fallos de caché mediante un bloqueo distribuido de Redis entre 8 workers. Un viaje de ida y vuelta por la red ralentiza esa ruta. Las demás pilas resuelven los fallos dentro del proceso. Las tablas anteriores enumeran el rendimiento de caché y los valores p99.
 - Step-load eleva el tráfico en bucle abierto por pasos. Rust registra el mayor Max Clean RPS. PHP registra el menor. Breaking Point marca el primer paso con errores por encima del 1% o respuestas más lentas que el SLA de 100 ms. Los valores de step-load están en `results/summary.md` y `../index.html`.
@@ -213,8 +218,8 @@ Ocho ranuras y el ancho de banda de memoria limitan el rendimiento de Argon2. La
 - `batch_write` escribe 20 filas en un único INSERT multi-row con 40 parámetros. Java lidera la tabla batch. PHP va por detrás.
 - `media_read` lee el objeto sembrado desde MinIO mediante el cliente S3 de cada pila. Bun AOT lidera la tabla. PHP va por detrás.
 - `large_json` serializa 2000 objetos. C++ lidera la tabla. Elixir va por detrás. La serialización domina este escenario.
-- Cada pila genera los códigos QR por sí misma. Cada pila construye QR v2-M con mask 0 y un PNG de 1-bit. Los píxeles decodificados coinciden entre pilas. El hash de píxeles en la sección de limitaciones identifica la imagen compartida. Rust lidera la tabla qr. PHP va por detrás. Python precalcula las tablas GF y el diseño. Go agrupa buffers y comprime con zlib BestSpeed.
-- Los errores aparecen en `ws`, `grpc`, `grpc_unary`, `csv_export`, `grpc_client_stream`, `ws_broadcast` durante el establecimiento de streaming. Las tablas y `../index.html` enumeran errores y memoria pico por escenario. Ninguna ejecución superó el límite de 512 MiB.
+- Cada pila genera los códigos QR por sí misma. Cada pila construye QR v2-M con mask 0 y un PNG de 1-bit. Los píxeles decodificados coinciden entre pilas. El hash de píxeles en la sección de limitaciones identifica la imagen compartida. Dart lidera la tabla qr. PHP va por detrás. Python precalcula las tablas GF y el diseño. Go agrupa buffers y comprime con zlib BestSpeed.
+- Los errores aparecen en `password`, `argon2`, `ws`, `grpc`, `grpc_unary`, `csv_export`, `grpc_client_stream`, `ws_broadcast` durante el establecimiento de streaming. Las tablas y `../index.html` enumeran errores y memoria pico por escenario. Ninguna ejecución superó el límite de 512 MiB.
 
 ## Ejecución y limitaciones
 

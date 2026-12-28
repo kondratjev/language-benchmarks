@@ -1,6 +1,6 @@
 {
   "meta": {
-    "date": "2026-12-28 13:14:26 EET",
+    "date": "2026-12-28 18:37:12 EET",
     "partial": false,
     "docker": true
   },
@@ -15826,6 +15826,653 @@
             "checksum": "738462:313846546141:922703641"
           }
         ]
+      ],
+      "dart": [
+        [
+          {
+            "bench": "fib",
+            "ms": 211.202,
+            "checksum": "39088169"
+          },
+          {
+            "bench": "sieve",
+            "ms": 262.955,
+            "checksum": "3001134"
+          },
+          {
+            "bench": "hash",
+            "ms": 689.657,
+            "checksum": "1092394437"
+          },
+          {
+            "bench": "sha256",
+            "ms": 446.166,
+            "checksum": "601fc533f64b11042a9ae821c272064871306a99496652afb5758c8979d8834d"
+          },
+          {
+            "bench": "gzip",
+            "ms": 26.411,
+            "checksum": "1002184871:13107200",
+            "size": 282
+          },
+          {
+            "bench": "brotli",
+            "ms": 79.208,
+            "checksum": "1002184871:13107200",
+            "size": 60
+          },
+          {
+            "bench": "regex",
+            "ms": 792.588,
+            "checksum": "1000000"
+          },
+          {
+            "bench": "sort",
+            "ms": 364.501,
+            "checksum": "4293887824790887"
+          },
+          {
+            "bench": "alloc",
+            "ms": 162.594,
+            "checksum": "124750000"
+          },
+          {
+            "bench": "json",
+            "ms": 344.372,
+            "checksum": "20400000"
+          },
+          {
+            "bench": "msgpack",
+            "ms": 487.171,
+            "checksum": "2509800000"
+          },
+          {
+            "bench": "dot",
+            "ms": 28.079,
+            "checksum": "1058808434432"
+          },
+          {
+            "bench": "lru",
+            "ms": 1915.765,
+            "checksum": "247706353"
+          },
+          {
+            "bench": "ed25519",
+            "ms": 37006.875,
+            "checksum": "1830844481"
+          },
+          {
+            "bench": "base64",
+            "ms": 62.328,
+            "checksum": "17550000"
+          },
+          {
+            "bench": "html",
+            "ms": 619.719,
+            "checksum": "4285275589"
+          },
+          {
+            "bench": "hmac",
+            "ms": 591.225,
+            "checksum": "ca51e70e321cefcc85acbd2f20b0d146bf6103393ab75ade8a720720bbb5d758"
+          },
+          {
+            "bench": "matmul",
+            "ms": 5.765,
+            "checksum": "430443408"
+          },
+          {
+            "bench": "aesgcm",
+            "ms": 11612.95,
+            "checksum": "041425e5d64b21002ec65e68d1ad38fc"
+          },
+          {
+            "bench": "url",
+            "ms": 37.707,
+            "checksum": "136780000"
+          },
+          {
+            "bench": "datetime",
+            "ms": 13.176,
+            "checksum": "17500299965000"
+          },
+          {
+            "bench": "bigint",
+            "ms": 0.347,
+            "checksum": "100292593"
+          },
+          {
+            "bench": "jsonschema",
+            "ms": 5.854,
+            "checksum": "400"
+          },
+          {
+            "bench": "ndjson",
+            "ms": 841.324,
+            "checksum": "738462:313846546141:922703641"
+          },
+          {
+            "bench": "spawn",
+            "ms": 51.632,
+            "checksum": "49950000"
+          }
+        ],
+        [
+          {
+            "bench": "fib",
+            "ms": 211.793,
+            "checksum": "39088169"
+          },
+          {
+            "bench": "sieve",
+            "ms": 268.992,
+            "checksum": "3001134"
+          },
+          {
+            "bench": "hash",
+            "ms": 689.262,
+            "checksum": "1092394437"
+          },
+          {
+            "bench": "sha256",
+            "ms": 452.131,
+            "checksum": "601fc533f64b11042a9ae821c272064871306a99496652afb5758c8979d8834d"
+          },
+          {
+            "bench": "gzip",
+            "ms": 28.421,
+            "checksum": "1002184871:13107200",
+            "size": 282
+          },
+          {
+            "bench": "brotli",
+            "ms": 83.19,
+            "checksum": "1002184871:13107200",
+            "size": 60
+          },
+          {
+            "bench": "regex",
+            "ms": 789.643,
+            "checksum": "1000000"
+          },
+          {
+            "bench": "sort",
+            "ms": 365.471,
+            "checksum": "4293887824790887"
+          },
+          {
+            "bench": "alloc",
+            "ms": 168.203,
+            "checksum": "124750000"
+          },
+          {
+            "bench": "json",
+            "ms": 336.248,
+            "checksum": "20400000"
+          },
+          {
+            "bench": "msgpack",
+            "ms": 493.535,
+            "checksum": "2509800000"
+          },
+          {
+            "bench": "dot",
+            "ms": 29.817,
+            "checksum": "1058808434432"
+          },
+          {
+            "bench": "lru",
+            "ms": 1916.043,
+            "checksum": "247706353"
+          },
+          {
+            "bench": "ed25519",
+            "ms": 36943.694,
+            "checksum": "1830844481"
+          },
+          {
+            "bench": "base64",
+            "ms": 61.976,
+            "checksum": "17550000"
+          },
+          {
+            "bench": "html",
+            "ms": 625.314,
+            "checksum": "4285275589"
+          },
+          {
+            "bench": "hmac",
+            "ms": 602.463,
+            "checksum": "ca51e70e321cefcc85acbd2f20b0d146bf6103393ab75ade8a720720bbb5d758"
+          },
+          {
+            "bench": "matmul",
+            "ms": 5.864,
+            "checksum": "430443408"
+          },
+          {
+            "bench": "aesgcm",
+            "ms": 11402.853,
+            "checksum": "041425e5d64b21002ec65e68d1ad38fc"
+          },
+          {
+            "bench": "url",
+            "ms": 39.674,
+            "checksum": "136780000"
+          },
+          {
+            "bench": "datetime",
+            "ms": 13.435,
+            "checksum": "17500299965000"
+          },
+          {
+            "bench": "bigint",
+            "ms": 0.302,
+            "checksum": "100292593"
+          },
+          {
+            "bench": "jsonschema",
+            "ms": 5.75,
+            "checksum": "400"
+          },
+          {
+            "bench": "ndjson",
+            "ms": 872.352,
+            "checksum": "738462:313846546141:922703641"
+          },
+          {
+            "bench": "spawn",
+            "ms": 52.361,
+            "checksum": "49950000"
+          }
+        ],
+        [
+          {
+            "bench": "fib",
+            "ms": 212.476,
+            "checksum": "39088169"
+          },
+          {
+            "bench": "sieve",
+            "ms": 255.43,
+            "checksum": "3001134"
+          },
+          {
+            "bench": "hash",
+            "ms": 700.535,
+            "checksum": "1092394437"
+          },
+          {
+            "bench": "sha256",
+            "ms": 448.382,
+            "checksum": "601fc533f64b11042a9ae821c272064871306a99496652afb5758c8979d8834d"
+          },
+          {
+            "bench": "gzip",
+            "ms": 28.848,
+            "checksum": "1002184871:13107200",
+            "size": 282
+          },
+          {
+            "bench": "brotli",
+            "ms": 111.138,
+            "checksum": "1002184871:13107200",
+            "size": 60
+          },
+          {
+            "bench": "regex",
+            "ms": 809.61,
+            "checksum": "1000000"
+          },
+          {
+            "bench": "sort",
+            "ms": 370.378,
+            "checksum": "4293887824790887"
+          },
+          {
+            "bench": "alloc",
+            "ms": 146.876,
+            "checksum": "124750000"
+          },
+          {
+            "bench": "json",
+            "ms": 342.614,
+            "checksum": "20400000"
+          },
+          {
+            "bench": "msgpack",
+            "ms": 505.529,
+            "checksum": "2509800000"
+          },
+          {
+            "bench": "dot",
+            "ms": 34.321,
+            "checksum": "1058808434432"
+          },
+          {
+            "bench": "lru",
+            "ms": 2040.151,
+            "checksum": "247706353"
+          },
+          {
+            "bench": "ed25519",
+            "ms": 38196.495,
+            "checksum": "1830844481"
+          },
+          {
+            "bench": "base64",
+            "ms": 64.48,
+            "checksum": "17550000"
+          },
+          {
+            "bench": "html",
+            "ms": 644.478,
+            "checksum": "4285275589"
+          },
+          {
+            "bench": "hmac",
+            "ms": 591.224,
+            "checksum": "ca51e70e321cefcc85acbd2f20b0d146bf6103393ab75ade8a720720bbb5d758"
+          },
+          {
+            "bench": "matmul",
+            "ms": 5.827,
+            "checksum": "430443408"
+          },
+          {
+            "bench": "aesgcm",
+            "ms": 11471.895,
+            "checksum": "041425e5d64b21002ec65e68d1ad38fc"
+          },
+          {
+            "bench": "url",
+            "ms": 38.592,
+            "checksum": "136780000"
+          },
+          {
+            "bench": "datetime",
+            "ms": 13.905,
+            "checksum": "17500299965000"
+          },
+          {
+            "bench": "bigint",
+            "ms": 0.303,
+            "checksum": "100292593"
+          },
+          {
+            "bench": "jsonschema",
+            "ms": 6.486,
+            "checksum": "400"
+          },
+          {
+            "bench": "ndjson",
+            "ms": 863.697,
+            "checksum": "738462:313846546141:922703641"
+          },
+          {
+            "bench": "spawn",
+            "ms": 62.582,
+            "checksum": "49950000"
+          }
+        ],
+        [
+          {
+            "bench": "fib",
+            "ms": 213.098,
+            "checksum": "39088169"
+          },
+          {
+            "bench": "sieve",
+            "ms": 265.717,
+            "checksum": "3001134"
+          },
+          {
+            "bench": "hash",
+            "ms": 706.707,
+            "checksum": "1092394437"
+          },
+          {
+            "bench": "sha256",
+            "ms": 451.399,
+            "checksum": "601fc533f64b11042a9ae821c272064871306a99496652afb5758c8979d8834d"
+          },
+          {
+            "bench": "gzip",
+            "ms": 29.056,
+            "checksum": "1002184871:13107200",
+            "size": 282
+          },
+          {
+            "bench": "brotli",
+            "ms": 133.619,
+            "checksum": "1002184871:13107200",
+            "size": 60
+          },
+          {
+            "bench": "regex",
+            "ms": 840.465,
+            "checksum": "1000000"
+          },
+          {
+            "bench": "sort",
+            "ms": 375.543,
+            "checksum": "4293887824790887"
+          },
+          {
+            "bench": "alloc",
+            "ms": 168.442,
+            "checksum": "124750000"
+          },
+          {
+            "bench": "json",
+            "ms": 361.77,
+            "checksum": "20400000"
+          },
+          {
+            "bench": "msgpack",
+            "ms": 486.605,
+            "checksum": "2509800000"
+          },
+          {
+            "bench": "dot",
+            "ms": 30.628,
+            "checksum": "1058808434432"
+          },
+          {
+            "bench": "lru",
+            "ms": 1960.263,
+            "checksum": "247706353"
+          },
+          {
+            "bench": "ed25519",
+            "ms": 37460.314,
+            "checksum": "1830844481"
+          },
+          {
+            "bench": "base64",
+            "ms": 68.155,
+            "checksum": "17550000"
+          },
+          {
+            "bench": "html",
+            "ms": 642.483,
+            "checksum": "4285275589"
+          },
+          {
+            "bench": "hmac",
+            "ms": 610.811,
+            "checksum": "ca51e70e321cefcc85acbd2f20b0d146bf6103393ab75ade8a720720bbb5d758"
+          },
+          {
+            "bench": "matmul",
+            "ms": 6.521,
+            "checksum": "430443408"
+          },
+          {
+            "bench": "aesgcm",
+            "ms": 11121.537,
+            "checksum": "041425e5d64b21002ec65e68d1ad38fc"
+          },
+          {
+            "bench": "url",
+            "ms": 39.857,
+            "checksum": "136780000"
+          },
+          {
+            "bench": "datetime",
+            "ms": 13.939,
+            "checksum": "17500299965000"
+          },
+          {
+            "bench": "bigint",
+            "ms": 0.297,
+            "checksum": "100292593"
+          },
+          {
+            "bench": "jsonschema",
+            "ms": 6.757,
+            "checksum": "400"
+          },
+          {
+            "bench": "ndjson",
+            "ms": 855.051,
+            "checksum": "738462:313846546141:922703641"
+          },
+          {
+            "bench": "spawn",
+            "ms": 56.675,
+            "checksum": "49950000"
+          }
+        ],
+        [
+          {
+            "bench": "fib",
+            "ms": 211.874,
+            "checksum": "39088169"
+          },
+          {
+            "bench": "sieve",
+            "ms": 262.292,
+            "checksum": "3001134"
+          },
+          {
+            "bench": "hash",
+            "ms": 711.37,
+            "checksum": "1092394437"
+          },
+          {
+            "bench": "sha256",
+            "ms": 450.359,
+            "checksum": "601fc533f64b11042a9ae821c272064871306a99496652afb5758c8979d8834d"
+          },
+          {
+            "bench": "gzip",
+            "ms": 30.27,
+            "checksum": "1002184871:13107200",
+            "size": 282
+          },
+          {
+            "bench": "brotli",
+            "ms": 108.221,
+            "checksum": "1002184871:13107200",
+            "size": 60
+          },
+          {
+            "bench": "regex",
+            "ms": 797.765,
+            "checksum": "1000000"
+          },
+          {
+            "bench": "sort",
+            "ms": 377.068,
+            "checksum": "4293887824790887"
+          },
+          {
+            "bench": "alloc",
+            "ms": 147.567,
+            "checksum": "124750000"
+          },
+          {
+            "bench": "json",
+            "ms": 356.756,
+            "checksum": "20400000"
+          },
+          {
+            "bench": "msgpack",
+            "ms": 471.862,
+            "checksum": "2509800000"
+          },
+          {
+            "bench": "dot",
+            "ms": 33.816,
+            "checksum": "1058808434432"
+          },
+          {
+            "bench": "lru",
+            "ms": 1977.037,
+            "checksum": "247706353"
+          },
+          {
+            "bench": "ed25519",
+            "ms": 37350.527,
+            "checksum": "1830844481"
+          },
+          {
+            "bench": "base64",
+            "ms": 63.21,
+            "checksum": "17550000"
+          },
+          {
+            "bench": "html",
+            "ms": 640.546,
+            "checksum": "4285275589"
+          },
+          {
+            "bench": "hmac",
+            "ms": 600.53,
+            "checksum": "ca51e70e321cefcc85acbd2f20b0d146bf6103393ab75ade8a720720bbb5d758"
+          },
+          {
+            "bench": "matmul",
+            "ms": 5.952,
+            "checksum": "430443408"
+          },
+          {
+            "bench": "aesgcm",
+            "ms": 11146.578,
+            "checksum": "041425e5d64b21002ec65e68d1ad38fc"
+          },
+          {
+            "bench": "url",
+            "ms": 39.455,
+            "checksum": "136780000"
+          },
+          {
+            "bench": "datetime",
+            "ms": 13.4,
+            "checksum": "17500299965000"
+          },
+          {
+            "bench": "bigint",
+            "ms": 0.328,
+            "checksum": "100292593"
+          },
+          {
+            "bench": "jsonschema",
+            "ms": 6.283,
+            "checksum": "400"
+          },
+          {
+            "bench": "ndjson",
+            "ms": 860.985,
+            "checksum": "738462:313846546141:922703641"
+          },
+          {
+            "bench": "spawn",
+            "ms": 60.343,
+            "checksum": "49950000"
+          }
+        ]
       ]
     },
     "median_ms": {
@@ -16153,7 +16800,32 @@
       "kotlin:ndjson": 493.111,
       "kotlin:datetime": 40.123,
       "kotlin:bigint": 2.177,
-      "kotlin:jsonschema": 82.897
+      "kotlin:jsonschema": 82.897,
+      "dart:fib": 211.874,
+      "dart:sieve": 262.955,
+      "dart:hash": 700.535,
+      "dart:sha256": 450.359,
+      "dart:gzip": 28.848,
+      "dart:brotli": 108.221,
+      "dart:regex": 797.765,
+      "dart:sort": 370.378,
+      "dart:alloc": 162.594,
+      "dart:json": 344.372,
+      "dart:msgpack": 487.171,
+      "dart:dot": 30.628,
+      "dart:lru": 1960.263,
+      "dart:ed25519": 37350.527,
+      "dart:base64": 63.21,
+      "dart:html": 640.546,
+      "dart:hmac": 600.53,
+      "dart:matmul": 5.864,
+      "dart:aesgcm": 11402.853,
+      "dart:url": 39.455,
+      "dart:datetime": 13.435,
+      "dart:bigint": 0.303,
+      "dart:jsonschema": 6.283,
+      "dart:ndjson": 860.985,
+      "dart:spawn": 56.675
     }
   },
   "hyperfine": {
@@ -18339,6 +19011,174 @@
             "median": 3.140647406,
             "min": 3.136085783,
             "max": 3.255701808
+          }
+        }
+      },
+      {
+        "command": "/app/bench /data/events.ndjson",
+        "name": "dart",
+        "measurements": [
+          {
+            "time_wall_clock": {
+              "value": 56.331824999,
+              "unit": "second"
+            },
+            "time_cpu": {
+              "value": 56.438748,
+              "unit": "second"
+            },
+            "time_user": {
+              "value": 56.334987,
+              "unit": "second"
+            },
+            "time_system": {
+              "value": 0.10376099999999999,
+              "unit": "second"
+            },
+            "memory_peak_resident": {
+              "value": 238833664.0,
+              "unit": "byte"
+            },
+            "exit_code": 0
+          },
+          {
+            "time_wall_clock": {
+              "value": 57.734160117,
+              "unit": "second"
+            },
+            "time_cpu": {
+              "value": 57.328925,
+              "unit": "second"
+            },
+            "time_user": {
+              "value": 57.245597,
+              "unit": "second"
+            },
+            "time_system": {
+              "value": 0.083328,
+              "unit": "second"
+            },
+            "memory_peak_resident": {
+              "value": 238960640.0,
+              "unit": "byte"
+            },
+            "exit_code": 0
+          },
+          {
+            "time_wall_clock": {
+              "value": 56.97177219,
+              "unit": "second"
+            },
+            "time_cpu": {
+              "value": 56.94408,
+              "unit": "second"
+            },
+            "time_user": {
+              "value": 56.842732,
+              "unit": "second"
+            },
+            "time_system": {
+              "value": 0.101348,
+              "unit": "second"
+            },
+            "memory_peak_resident": {
+              "value": 239153152.0,
+              "unit": "byte"
+            },
+            "exit_code": 0
+          },
+          {
+            "time_wall_clock": {
+              "value": 56.19766552,
+              "unit": "second"
+            },
+            "time_cpu": {
+              "value": 56.358251,
+              "unit": "second"
+            },
+            "time_user": {
+              "value": 56.256588,
+              "unit": "second"
+            },
+            "time_system": {
+              "value": 0.10166299999999999,
+              "unit": "second"
+            },
+            "memory_peak_resident": {
+              "value": 237903872.0,
+              "unit": "byte"
+            },
+            "exit_code": 0
+          },
+          {
+            "time_wall_clock": {
+              "value": 56.215155683,
+              "unit": "second"
+            },
+            "time_cpu": {
+              "value": 56.361543,
+              "unit": "second"
+            },
+            "time_user": {
+              "value": 56.284312,
+              "unit": "second"
+            },
+            "time_system": {
+              "value": 0.077231,
+              "unit": "second"
+            },
+            "memory_peak_resident": {
+              "value": 244158464.0,
+              "unit": "byte"
+            },
+            "exit_code": 0
+          }
+        ],
+        "summary": {
+          "memory_peak_resident": {
+            "unit": "byte",
+            "count": 5,
+            "mean": 239801958.4,
+            "stddev": 2482349.3642428336,
+            "median": 238960640.0,
+            "min": 237903872.0,
+            "max": 244158464.0
+          },
+          "time_cpu": {
+            "unit": "second",
+            "count": 5,
+            "mean": 56.68630939999999,
+            "stddev": 0.4341032903403287,
+            "median": 56.438748,
+            "min": 56.358251,
+            "max": 57.328925
+          },
+          "time_system": {
+            "unit": "second",
+            "count": 5,
+            "mean": 0.0934662,
+            "stddev": 0.012264359204622145,
+            "median": 0.101348,
+            "min": 0.077231,
+            "max": 0.10376099999999999
+          },
+          "time_user": {
+            "unit": "second",
+            "count": 5,
+            "mean": 56.59284319999999,
+            "stddev": 0.43682971984481406,
+            "median": 56.334987,
+            "min": 56.256588,
+            "max": 57.245597
+          },
+          "time_wall_clock": {
+            "unit": "second",
+            "count": 5,
+            "mean": 56.690115701799996,
+            "stddev": 0.6644218439707075,
+            "median": 56.331824999,
+            "min": 56.19766552,
+            "max": 57.734160117
           }
         }
       }

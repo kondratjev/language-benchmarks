@@ -398,6 +398,35 @@
      "en": "<code>Drogon RedisClient</code> (20, async), <code>drogon::HttpClient</code> (fan-out, connection pool), drogon::HttpClient S3 SigV4, Drogon MultiPartParser, libjwt HS256, Argon2, libxcrypt bcrypt, own QR/PNG"
     }
    }
+  },
+  {
+   "id": "dart",
+   "name": "Dart",
+   "badgeName": "Dart",
+   "color": "#0175C2",
+   "colorDark": "#13B9FD",
+   "runtimeVersion": "3.14.5",
+   "runtimeDesc": "shelf + shelf_router + postgres Pool + redis; pure-Dart argon2/bcrypt; micro: msgpack, cryptography; AOT (dart compile exe), 2 HTTP isolates",
+   "dir": "dart",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "/app/bench",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>shelf</code>, 2 изолята (shared port)",
+     "en": "<code>shelf</code>, 2 isolates (shared port)"
+    },
+    "db": {
+     "ru": "<code>postgres</code> Pool (10×2 изолята)",
+     "en": "<code>postgres</code> Pool (10×2 isolates)"
+    },
+    "misc": {
+     "ru": "<code>redis</code> (пул), <code>graphql_server2</code>, чистый Dart <code>argon2</code>/<code>bcrypt</code> (пул KDF-изолятов), ручной HS256 JWT",
+     "en": "<code>redis</code> (pool), <code>graphql_server2</code>, pure-Dart <code>argon2</code>/<code>bcrypt</code> (KDF isolate pool), hand-rolled HS256 JWT"
+    }
+   }
   }
  ]
 }

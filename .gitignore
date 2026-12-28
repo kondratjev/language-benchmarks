@@ -10,6 +10,7 @@ __pycache__/
 micro/.venv/
 
 # Build outputs and local dependencies
+.dart_tool/
 target/
 target-native/
 _build/

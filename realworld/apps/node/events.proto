@@ -2,8 +2,6 @@ syntax = "proto3";
 
 package bench.events;
 
-option go_package = "events";
-
 // Server-streaming tick events: Subscribe sends tick 0 immediately,
 // then one TickEvent every 250 ms until the client cancels.
 service EventStream {

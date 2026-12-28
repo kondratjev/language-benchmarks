@@ -2,16 +2,16 @@
 
 [English](README.md) | [Русский](README.ru.md) | [Ελληνικά](README.el.md) | [Español](README.es.md) | **中文** | [한국어](README.ko.md) | [日本語](README.ja.md)
 
-![License](https://img.shields.io/badge/License-MIT-green) ![Languages](https://img.shields.io/badge/Languages-13-blue) ![Tests](https://img.shields.io/badge/Tests-42-blue) ![Offline](https://img.shields.io/badge/Offline-no_CDN-lightgrey)
+![License](https://img.shields.io/badge/License-MIT-green) ![Languages](https://img.shields.io/badge/Languages-14-blue) ![Tests](https://img.shields.io/badge/Tests-42-blue) ![Offline](https://img.shields.io/badge/Offline-no_CDN-lightgrey)
 
-十三个实现通过了 42 项测试。十二种语言各贡献一个实现，Bun AOT 则为 Bun 代码增加一个编译变体。`realworld/` 中的测试台运行基于 PostgreSQL、Redis 和 MinIO S3 的 HTTP 应用。`micro/` 中的集合运行 CPU 和 CLI 任务。交互式报告位于 [`index.html`](index.html)（EN）和 [`index.ru.html`](index.ru.html)（RU）。报告无需 CDN 即可离线工作。本地构建通过 `bun run report/src/main.tsx` 运行。GitHub Pages 在 `benchmarks` 仓库发布后提供 [EN](https://kondratjev.github.io/language-benchmarks/index.html) 和 [RU](https://kondratjev.github.io/language-benchmarks/index.ru.html) 页面。原始数据位于 `*/results/raw.json`。
+十四个实现通过了 42 项测试。十三种语言各贡献一个实现，Bun AOT 则为 Bun 代码增加一个编译变体。`realworld/` 中的测试台运行基于 PostgreSQL、Redis 和 MinIO S3 的 HTTP 应用。`micro/` 中的集合运行 CPU 和 CLI 任务。交互式报告位于 [`index.html`](index.html)（EN）和 [`index.ru.html`](index.ru.html)（RU）。报告无需 CDN 即可离线工作。本地构建通过 `bun run report/src/main.tsx` 运行。GitHub Pages 在 `benchmarks` 仓库发布后提供 [EN](https://kondratjev.github.io/language-benchmarks/index.html) 和 [RU](https://kondratjev.github.io/language-benchmarks/index.ru.html) 页面。原始数据位于 `*/results/raw.json`。
 
 ## 导航
 
 | 内容 | 位置 | 包含什么 |
 |---|---|---|
-| **报告** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [在浏览器中打开](https://kondratjev.github.io/language-benchmarks/index.html)（`bun run report/src/main.tsx`）| 页眉中的旗帜切换器；13 个实现 × 42 项测试；表格、SVG 图表、紧凑的场景行、语言过滤器、工具提示、将图表或表格导出为 PNG；13 家供应商的 CPU 利用率、资源等价性和全栈成本，带货币切换器 € / $ / ₽（包括独联体：Selectel、Timeweb Cloud、Yandex Cloud、VK Cloud；注明每家供应商的来源国家）|
-| **真实世界** | [`realworld/`](realworld/README.md) | Docker：12 种语言 + Bun AOT，HTTP + PostgreSQL 17 + Redis 7 + MinIO S3，38 个场景，每应用限额 2 vCPU / 512 MiB |
+| **报告** | [`index.html`](index.html) / [`index.ru.html`](index.ru.html) · [在浏览器中打开](https://kondratjev.github.io/language-benchmarks/index.html)（`bun run report/src/main.tsx`）| 页眉中的旗帜切换器；14 个实现 × 42 项测试；表格、SVG 图表、紧凑的场景行、语言过滤器、工具提示、将图表或表格导出为 PNG；14 家供应商的 CPU 利用率、资源等价性和全栈成本，带货币切换器 € / $ / ₽（包括独联体：Selectel、Timeweb Cloud、Yandex Cloud、VK Cloud；注明每家供应商的来源国家）|
+| **真实世界** | [`realworld/`](realworld/README.md) | Docker：13 种语言 + Bun AOT，HTTP + PostgreSQL 17 + Redis 7 + MinIO S3，38 个场景，每应用限额 2 vCPU / 512 MiB |
 | **Micro / CLI** | [`micro/`](micro/README.md) | 25 项相同的 CPU 工作负载 + hyperfine（wall/CPU/RSS），本地或在 Linux 容器中运行 |
 | **汇总** | `realworld/results/summary.md`、`micro/results/summary.md` | 最新运行的 Markdown 表格 |
 | **原始数据** | `realworld/results/raw.json`、`micro/results/raw.json` | 全部运行、中位数、内存、CPU（`cpu.stat`）、sweep、hyperfine |
@@ -25,7 +25,7 @@ python3 run.py --only argon2 --langs go,rust  # 单个场景，约 1 分钟
 python3 run.py --ramp-only --langs go,rust   # 选定语言的阶梯负载（SLA 100 ms）
 
 # micro：无需本地工具链（仅 Docker）
-cd micro && python3 run.py --docker           # 12 个镜像 + compute + hyperfine
+cd micro && python3 run.py --docker           # 13 个镜像 + compute + hyperfine
 python3 run.py --docker --only ndjson --langs go  # 增量运行
 python3 run.py --docker --langs rust --hyperfine
 
@@ -54,7 +54,7 @@ bun run report/src/main.tsx
 
 ### 真实世界（Docker，每应用 2 vCPU / 512 MiB）
 
-在 `realworld/` 中，13 个实现运行同一个 HTTP 应用。大多数技术栈使用极简库。C++ 使用 Drogon 1.9 与异步的 `DbClient`、`RedisClient` 和 `HttpClient`。其数据库层结合 libpq 与预备语句缓存。libpq pipeline 模式服务于 `pipeline20`。`drogon::HttpClient` 处理 fan-out 和 S3 SigV4 请求。OpenSSL、`libargon2` 和 `libxcrypt` 提供密码学原语。C++ 还自带 QR 与 PNG 代码。Go 使用 `net/http` 和 `pgxpool`。Rust 使用 `axum` 和 `deadpool-postgres`。Kotlin 使用基于 Netty 与协程的 `Ktor`、`HikariCP`、`Jedis`、基于 `java.net.http` 的手工 SigV4 以及 `kotlinx.serialization`。Node 使用 `node:http` 和 `postgres.js`。Bun JIT 使用 `Bun.serve` 和 `Bun.sql`。Bun AOT 用 `bun compile --trim --no-compile-function-source --obfuscate` 1.5.0 把同一代码编译为两个进程。Deno 2 运行于 `Deno.serve`，使用 npm 包 `postgres` 和 `redis`，并以 `hash-wasm` 完成 bcrypt 与 Argon2id。Elixir 1.19 使用 `Bandit` 和 `Plug`，结合 `Postgrex` 与 `Redix`，以及 `bcrypt_elixir` 和 `argon2_elixir`。Python 使用 `aiohttp` 和 `asyncpg`。PHP 8.6 以 worker 模式运行 FrankenPHP 与 `PDO`。C# 在 .NET 10 上使用 ASP.NET Core Minimal API、`Npgsql`、`StackExchange.Redis`、`BCrypt.Net` 和原生 `libargon2`。Java 25 使用带虚拟线程的 JDK `HttpServer`、`HikariCP`、`pgjdbc`、`Jedis` 和 `jBCrypt`。完整的库树见 [`realworld/README.md`](realworld/README.md)。
+在 `realworld/` 中，14 个实现运行同一个 HTTP 应用。大多数技术栈使用极简库。C++ 使用 Drogon 1.9 与异步的 `DbClient`、`RedisClient` 和 `HttpClient`。其数据库层结合 libpq 与预备语句缓存。libpq pipeline 模式服务于 `pipeline20`。`drogon::HttpClient` 处理 fan-out 和 S3 SigV4 请求。OpenSSL、`libargon2` 和 `libxcrypt` 提供密码学原语。C++ 还自带 QR 与 PNG 代码。Go 使用 `net/http` 和 `pgxpool`。Rust 使用 `axum` 和 `deadpool-postgres`。Kotlin 使用基于 Netty 与协程的 `Ktor`、`HikariCP`、`Jedis`、基于 `java.net.http` 的手工 SigV4 以及 `kotlinx.serialization`。Node 使用 `node:http` 和 `postgres.js`。Bun JIT 使用 `Bun.serve` 和 `Bun.sql`。Bun AOT 用 `bun compile --trim --no-compile-function-source --obfuscate` 1.5.0 把同一代码编译为两个进程。Deno 2 运行于 `Deno.serve`，使用 npm 包 `postgres` 和 `redis`，并以 `hash-wasm` 完成 bcrypt 与 Argon2id。Elixir 1.19 使用 `Bandit` 和 `Plug`，结合 `Postgrex` 与 `Redix`，以及 `bcrypt_elixir` 和 `argon2_elixir`。Python 使用 `aiohttp` 和 `asyncpg`。PHP 8.6 以 worker 模式运行 FrankenPHP 与 `PDO`。C# 在 .NET 10 上使用 ASP.NET Core Minimal API、`Npgsql`、`StackExchange.Redis`、`BCrypt.Net` 和原生 `libargon2`。Java 25 使用带虚拟线程的 JDK `HttpServer`、`HikariCP`、`pgjdbc`、`Jedis` 和 `jBCrypt`。Dart 3.14 使用 `shelf`，在共享端口上运行 2 个 HTTP isolate，使用 `postgres` Pool、`redis`、`graphql_server2`、S3 的 `aws_client`、`shelf_multipart`，以及纯 Dart 的 `argon2`/`bcrypt`/`cryptography`。完整的库树见 [`realworld/README.md`](realworld/README.md)。
 
 `/media` 场景把 256 KB 发送到 MinIO RELEASE.2025-09-07（`bench-s3`，镜像 `elestio/minio:latest`，存储桶 `bench`），通过标准 S3 客户端，并把元数据插入 PostgreSQL。客户端：Bun.S3Client、Go/Node/Deno/C#/Java 中的 AWS SDK、rust-s3、ExAws.S3、boto3、aws-sdk-php。这些库还处理 JWT HS256 与 multipart `/upload`：golang-jwt、jsonwebtoken、libjwt、jose、Joken、PyJWT、firebase/php-jwt、Microsoft.IdentityModel、Nimbus；axum::Multipart、wardrobe、req.formData()、Plug.Parsers、Mime4j、busboy、aiohttp、MultipartReader。Kotlin 通过 `Jedis` 访问 Redis；Elixir 通过 `Req`/`Finch` 计算 fan-out。
 
@@ -64,16 +64,16 @@ bun run report/src/main.tsx
 
 ### Micro / CLI（25 项工作负载）
 
-`fib(38)`、`sieve 50M`、`hash` FNV-1a 64 MiB×4、`sha256` 64 MiB、`gzip` 200×64 KiB、`brotli` Brotli q4 压缩+解压 200×64 KiB、`regex` 100k×16、`sort` 2M u32、`alloc` 500k、`json` 100k、`msgpack` 200k、`spawn` 100k 任务、`dot` 4M float64、`lru` 500k、`ed25519` 10k 签名+验证、`base64` 64 KiB × 200 编码+解码、`html` UTF-8 验证 + HTML 转义 64 KiB × 1000、`hmac` HMAC-SHA256 4 KiB × 20 000、`matmul` 120×120 float64 × 3、`aesgcm` AES-256-GCM 4 KiB × 20 000 加密+解密、`url` URL 与 query/form 解析（8 个 URL + 4 个表单体 × 2000）、`ndjson` 流式解析器 850k 行（65.34 MiB，校验和 `738462:313846546141:922703641`）、`datetime`、`bigint`、`jsonschema`。5 次运行的中位数；13 个实现（12 种语言 + Bun AOT）的全部校验和一致。每项工作负载在进程内运行一次，因此 JIT 与首次调用都进入测量时间。测量覆盖冷 CLI 行为。5 次运行的波动见 `micro/results/summary.md` 和报告。
+`fib(38)`、`sieve 50M`、`hash` FNV-1a 64 MiB×4、`sha256` 64 MiB、`gzip` 200×64 KiB、`brotli` Brotli q4 压缩+解压 200×64 KiB、`regex` 100k×16、`sort` 2M u32、`alloc` 500k、`json` 100k、`msgpack` 200k、`spawn` 100k 任务、`dot` 4M float64、`lru` 500k、`ed25519` 10k 签名+验证、`base64` 64 KiB × 200 编码+解码、`html` UTF-8 验证 + HTML 转义 64 KiB × 1000、`hmac` HMAC-SHA256 4 KiB × 20 000、`matmul` 120×120 float64 × 3、`aesgcm` AES-256-GCM 4 KiB × 20 000 加密+解密、`url` URL 与 query/form 解析（8 个 URL + 4 个表单体 × 2000）、`ndjson` 流式解析器 850k 行（65.34 MiB，校验和 `738462:313846546141:922703641`）、`datetime`、`bigint`、`jsonschema`。5 次运行的中位数；14 个实现（13 种语言 + Bun AOT）的全部校验和一致。每项工作负载在进程内运行一次，因此 JIT 与首次调用都进入测量时间。测量覆盖冷 CLI 行为。5 次运行的波动见 `micro/results/summary.md` 和报告。
 
 ## 测量结果显示什么
 
 - 编译型技术栈与 JS 运行时在数据库读取上非常接近。在 `db_read` 中，Rust 领先，其次是 Bun JIT, Bun AOT, Go。在 `db_write` 中，Kotlin 领先。在高并发 sweep 中，Bun JIT 与 Bun AOT 领先。在 `upload` 中，Bun AOT 领先，其次是 Bun JIT 和 Rust。确切数字见 `index.html` 和下方表格。
 - 在 `cache_mixed` 中，Rust 领先，其次是 Bun JIT, Bun AOT, Java, C#。尾延迟的离散程度明显大于吞吐量的离散程度。约一半请求未命中缓存而访问 PostgreSQL，其余请求命中热点键。PHP 在其各 worker 之间用分布式 Redis 锁保护热点键，因此每次未命中都要支付一次网络往返开销。其他实现都在进程内使用合并请求（singleflight）。在 `cache_read` 中，Rust 领先，其次是 Deno, Bun JIT, Bun AOT。该场景运行结果：无错误。
 - 在 `mixed` 中，Rust 领先，其次是 Bun AOT, Bun JIT, Go。这里的 p99 尾延迟退化定义为混合场景与单独 `db_read` 之比。C# 和 C++ 的退化最低。在空闲内存方面，Rust 最低，Go 第二。PHP 的空闲内存最高。
-- 在 `pipeline20` 中，驱动决定结果。Go 领先，其次是 C#, C++, Deno。在 `transfer` 中，领先集团非常密集：Java, Kotlin, PHP, Bun AOT, Rust。Python 排在该集团末尾。在 `aggregate` 中，Bun AOT 领先。最低组是 Kotlin, PHP。
-- Argon2id 在信号量下执行 hash 和 verify。Elixir, C# 领先，其次是 Bun AOT, Bun JIT, C++。Deno 排在末尾。所有实现都在该负载的内存限额内。Bun AOT 的峰值内存最低，Kotlin 最高。负载结束后保留内存最多的是 C#, Kotlin, Java，保留最少的是 Rust。Python 通过 `MALLOC_ARENA_MAX=2` 限制其竞技场。Elixir 使用 `argon2_elixir`，其中 `m_cost=14`。Deno 计算 Argon2id 时使用 8 个 WASM worker。该场景运行结果：无错误。
-- QR PNG：每个实现都自行计算二维码并编码 PNG。所有实现生成的像素完全相同。在 QR 场景中，Rust 领先，其次是 Bun AOT, C++, Bun JIT。PHP 排在末尾。在 bcrypt 中，Elixir 领先，其次是 Bun AOT, Bun JIT。
+- 在 `pipeline20` 中，驱动决定结果。Go 领先，其次是 C#, C++, Deno。在 `transfer` 中，领先集团非常密集：Java, Kotlin, PHP, Bun AOT, Rust。Dart 排在该集团末尾。在 `aggregate` 中，Bun AOT 领先。最低组是 Kotlin, PHP。
+- Argon2id 在信号量下执行 hash 和 verify。Elixir, C# 领先，其次是 Bun AOT, Bun JIT, C++。Dart 排在末尾。所有实现都在该负载的内存限额内。Bun AOT 的峰值内存最低，Kotlin 最高。负载结束后保留内存最多的是 C#, Kotlin, Java，保留最少的是 Rust。Python 通过 `MALLOC_ARENA_MAX=2` 限制其竞技场。Elixir 使用 `argon2_elixir`，其中 `m_cost=14`。Deno 计算 Argon2id 时使用 8 个 WASM worker。该场景运行结果：出现错误，确切数字见报告。
+- QR PNG：每个实现都自行计算二维码并编码 PNG。所有实现生成的像素完全相同。在 QR 场景中，Dart 领先，其次是 Rust, Bun AOT, C++。PHP 排在末尾。在 bcrypt 中，Elixir 领先，其次是 Bun AOT, Bun JIT。
 - C# 在 .NET 上结合 Kestrel 与 Npgsql，在 QR 中位居 Rust 之后的第二名。该技术栈在 auth 和 cache_read 中保持领先集团。在 `pipeline20` 中，C# 紧随 Go 之后。C# 在 `mixed` 中的尾延迟退化为样本中最低。它的峰值内存属于上层，而空闲内存保持很低。
 - Java 使用虚拟线程与 JDK HttpServer，在 `mixed`、auth 和高并发 sweep 中保持上层表现。该技术栈在 `pipeline20` 中属于下层。Java 的 Argon2id 明显慢于领先集团。JVM 的空闲内存占用很大，冷启动在本样本中属于较慢一档。
 - Deno 基于 `Deno.serve` 与 Rust/Hyper，在 cache_read 中保持第二名。该技术栈在 upload 和 QR 中属于下层。Deno 计算 Argon2id 时通过 `hash-wasm` 使用 8 个 Web Worker，并在 Argon2id 集团中排在最末。Deno 的空闲内存很高，冷启动属于较慢一档。
@@ -89,7 +89,7 @@ bun run report/src/main.tsx
 - 在 gzip 中，Bun AOT 领先，其次是 Bun JIT 和 C#。Go 排在末尾。各实现都在 API 允许时显式设置压缩级别。C# 只使用 `CompressionLevel.Optimal`。各语言的压缩大小见 micro 表格。所有实现的解压输出 FNV-1a 校验和均一致。
 - 在 media 中，MinIO 构成瓶颈，因此各实现的吞吐量趋于收敛。Bun JIT, Bun AOT 领先该集团。PHP 排在末尾。所有实现都向 `media` 写入同一对象。Bun JIT 的每请求应用 CPU 消耗最低。SDK 客户端在 CPU 消耗中占显著份额。该场景运行结果：无错误。
 - 在阶梯负载中，Rust 的无错误 RPS 最高，其次是 Bun JIT, Go, Bun AOT。崩溃点落在错误或慢响应首次越过 SLA 阈值的台阶上。PHP 排在该无错误 RPS 列表末尾。
-- Linux 虚拟机 Docker 中的 Micro：Rust 总时间最佳，其次是 Bun AOT, C++, Go。Python 排在末尾，其前是 Elixir。各工作负载的领先者：fib: C++, sieve: C++, regex: Bun AOT, sort: Bun AOT, json: Bun AOT, spawn: Bun AOT, ndjson: Bun AOT, alloc: C++, msgpack: Rust, lru: C++, ed25519: Rust, gzip: Bun AOT, sha256: Bun AOT。
+- Linux 虚拟机 Docker 中的 Micro：Rust 总时间最佳，其次是 Bun AOT, C++, Go。Dart 排在末尾，其前是 Python。各工作负载的领先者：fib: C++, sieve: C++, regex: Bun AOT, sort: Bun AOT, json: Bun AOT, spawn: Bun AOT, ndjson: Bun AOT, alloc: C++, msgpack: Rust, lru: C++, ed25519: Rust, gzip: Bun AOT, sha256: Bun AOT。
 
 ## 不予抹平的不可比之处
 
@@ -98,11 +98,11 @@ bun run report/src/main.tsx
 - **HTTP 与 worker：** Go、Rust 和 Kotlin 在 2 vCPU 上运行一个进程。Node、Bun JIT、Python 和 Deno 运行 2 个 worker 或进程。Elixir 运行一个进程。PHP 运行 8 个 FrankenPHP worker。C# 和 Java 使用线程池和虚拟线程。worker 模型属于技术栈本身，对吞吐量和尾延迟影响最强。
 - **缓存 singleflight：** Go、Rust、Kotlin、Deno、Elixir、C# 和 Java 在进程内保持 singleflight。Node、Bun 和 Python 每个 worker 维护一个 inflight map。PHP 使用带轮询的分布式 Redis 锁（`SET NX PX 2000`）。`cache_db_queries` 统计方法部分所述预热与测量窗口的增量。
 - **`pipeline20`：** Go 使用 `pgx.Batch`。C# 使用 `NpgsqlBatch`。C++ 通过带预备语句的 `PQenterPipelineMode` 使用 libpq pipeline。Rust 使用 `try_join_all`。Node、Bun 和 Deno 预留连接并用 `Promise.all` 组合 promise。Java 和 Kotlin 通过 HikariCP 并行运行虚拟线程和协程。Elixir、Python 和 PHP 顺序执行查询或通过连接池执行。该场景以各自 pipeline 风格测量每个驱动。
-- **密码学后端（`aesgcm`、`sha256`、`hmac`）：** Go、OpenSSL（包括 C++）、.NET、JVM 和 Bun 通过硬件指令路由 AES 与 SHA。RustCrypto `aes-gcm` 在此构建中于 arm64 上走软件路径。Rust 以 `asm` 构建 `sha2`。PHP 通过标准库计算。比较中保留这些原生后端。共享的 OpenSSL 后端会掩盖被测的平台差异。
+- **密码学后端（`aesgcm`、`sha256`、`hmac`）：** Go、OpenSSL（包括 C++）、.NET、JVM 和 Bun 通过硬件指令路由 AES 与 SHA。RustCrypto `aes-gcm` 在此构建中于 arm64 上走软件路径。Rust 以 `asm` 构建 `sha2`。PHP 通过标准库计算。比较中保留这些原生后端。共享的 OpenSSL 后端会掩盖被测的平台差异。Dart 运行纯 Dart 加密（package:crypto 哈希、cryptography AES-GCM/Ed25519），无原生绑定——全是软件路径，比硬件 AES/SHA 栈慢几十到几百倍。
 - **Brotli/gzip：** Bun 1.5 自带 Rust Brotli 编码器，输出大于其他技术栈。C# `BrotliStream` 不支持显式 q4，使用 `CompressionLevel.Optimal`。各实现都在 API 允许处显式设置 gzip 级别 6。Deno 和 C# 的 gzip 输出大小仍在其他技术栈范围之外。
 - **JSON（`parse`、`large_json`、micro JSON/NDJSON）、S3 SDK（`media`/`media_read`）、JWT 库（`auth`）、KDF（`argon2`/`password`）、QR、regex、MessagePack、Ed25519/spawn：** 比较使用各生态的平台库。API、缓冲和分配差异是结果的一部分。
 - **`url`：** C# 使用 `WebUtility.UrlDecode` 解码。键值对拆分与 `+` 转空格在 C# 中仍为手工。其他技术栈使用标准表单解析器。
-- **`batch_write`：** 统一后，全部 13 个实现都以单个参数化多行 `INSERT` 写入 40 个参数，不带显式事务；只剩参数语法（`$n`、`?`、`@pN`）与驱动差异。
+- **`batch_write`：** 统一后，全部 14 个实现都以单个参数化多行 `INSERT` 写入 40 个参数，不带显式事务；只剩参数语法（`$n`、`?`、`@pN`）与驱动差异。
 
 ## 各技术栈在何处胜出
 
@@ -111,11 +111,11 @@ bun run report/src/main.tsx
 | 纯 I/O 与数据库（`db_read`、`db_write`、`auth`、`cache_read`）| **Bun AOT**：db_read 64.5k; **Bun JIT**: db_write 14.9k; **Rust**: cache_read 93.6k; **Rust**: auth 51.7k | Bun AOT/JIT：追求最高 RPS 的 TypeScript/BFF；Rust/Go：可预测的尾延迟、内存密度与快速 auth 流程 |
 | Mixed 70/15/10/5 与尾延迟韧性 | **Rust** 62.1k （退化 0.75×), **Bun AOT** 55.4k (0.79×), **Go** 51.6k (1.12×), **Bun JIT** 55.2k (0.74×) | Rust/Go：紧凑的生产负载；Bun：在 JS 运行时上追求最高吞吐量 |
 | SQL pipeline、stream、parse | **Go**: `pipeline20` 7 744 (p99 71 ms), stream 15.6k, parse 7.5k; C# `NpgsqlBatch` 6 613; Bun AOT parse 11.4k | Go：通用 I/O+CPU 后端与流式处理 |
-| QR PNG、bcrypt、Argon2id | QR：**Rust** 51.6k, Bun AOT 41.8k, Bun AOT 41.8k. Argon2id: **Elixir** 64.8 rps, C# 58.6, Bun AOT 52.2; bcrypt: Elixir 17.0, Bun AOT 15.6 | Rust/Elixir：QR/密码学/CPU；Bun：原生 password 模块 |
+| QR PNG、bcrypt、Argon2id | QR：**Dart** 51.9k, Rust 51.6k, Bun AOT 41.8k. Argon2id: **Elixir** 64.8 rps, C# 58.6, Bun AOT 52.2; bcrypt: Elixir 17.0, Bun AOT 15.6 | Rust/Elixir：QR/密码学/CPU；Bun：原生 password 模块 |
 | Upload 与 Media S3+PG | Upload：**Bun AOT** 17.6k, Bun JIT 15.5k, Rust 14.7k; Media (MinIO 1 vCPU): **Bun JIT** 223, Bun AOT 223, Rust 203 RPS（范围 69–223) | Bun：upload/media；Rust/Go：快速 multipart 与可预测性 |
 | 阶梯负载 / 崩溃点（SLA 100 ms）| **Rust** 70k→80k, Bun JIT 65k→70k, Go 60k→70k, Bun AOT 55k→65k, C++ 55k→60k, Java 40k→45k | Bun：峰值 RPS；Rust/Go：可预测的退化；PHP/Deno 更早饱和 |
 | Transfer FOR UPDATE（10 个热点账户）| **Java** 2 376, Kotlin 2 288, PHP 2 145, Bun AOT 2 001, Rust 1 952 | Rust/Go：相近的 PostgreSQL 锁上限；FrankenPHP 的 PHP 变体具有竞争力 |
-| 内存与冷启动 | idle：**Rust** 2.3 MiB, Go 2.7 MiB, C++ 11.4 MiB, Bun AOT 13.3 MiB; cold start: Rust 137 ms （最佳）, Go 311; QR peak Rust 33.2 MiB | Rust/Go/Kotlin：紧凑的 K8s Pod 与严格的 512 MiB 限额 |
+| 内存与冷启动 | idle：**Rust** 2.3 MiB, Go 2.7 MiB, C++ 11.4 MiB, Bun AOT 13.3 MiB; cold start: Dart 113 ms （最佳）, Rust 137; QR peak Rust 33.2 MiB | Rust/Go/Kotlin：紧凑的 K8s Pod 与严格的 512 MiB 限额 |
 | Micro CPU/CLI（hyperfine 墙上时间）| **Rust** 2.210 秒, Bun AOT 2.477 秒, C++ 3.162 秒, Go 3.622 秒, C# 3.933 秒, Bun JIT 4.105 秒; NDJSON Bun AOT 171 ms；校验和 25/25 | Bun AOT：CPU/CLI；Rust：可预测的 CPU 与内存 |
 | 企业技术栈 | **C#**：auth 38.2k, cache_read 63.5k, QR 36.8k, pipeline20 6 613; **Java**: mixed 44.6k, sweep c=1000 42.7k, auth 33.2k | C#/.NET：有 .NET 团队的 Windows/Azure/K8s；Java：现有 JVM 基础设施 |
 
@@ -133,6 +133,7 @@ bun run report/src/main.tsx
 | C++ | 0.038 | 1.829× | 49.1 | 1.22× | 45.9 | 1.50× |
 | Go | 0.030 | 1.438× | 51.1 | 1.57× | 29.1 | 1.50× |
 | PHP | 0.181 | 8.605× | 277.6 | 0.56× | 276.8 | 2.19× |
+| Dart | 0.085 | 4.052× | 54.4 | 1.26× | 53.8 | 2.26× |
 | Node | 0.095 | 4.543× | 159.3 | 1.41× | 131.9 | 2.53× |
 | C# | 0.043 | 2.071× | 282.5 | 8.73× | 278.6 | 4.25× |
 | Deno | 0.068 | 3.248× | 293.0 | 6.25× | 283.8 | 4.50× |

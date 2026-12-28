@@ -188,3 +188,16 @@ COPY --from=cpp-build /out/bench_cpp /app/bench_cpp
 COPY --from=hyperfine /usr/local/bin/hyperfine /usr/local/bin/hyperfine
 WORKDIR /app
 ENTRYPOINT []
+
+FROM dart:3.14.5 AS dart-build
+WORKDIR /src
+COPY compute/dart/pubspec.yaml compute/dart/pubspec.lock ./
+RUN dart pub get
+COPY compute/dart/*.dart ./
+RUN mkdir -p /out && dart compile exe bench.dart -o /out/bench
+
+FROM dart:3.14.5 AS dart
+COPY --from=hyperfine /usr/local/bin/hyperfine /usr/local/bin/hyperfine
+WORKDIR /app
+COPY --from=dart-build /out/bench /app/bench
+ENTRYPOINT []

@@ -1,0 +1,10 @@
+name: micro_dart
+environment:
+  sdk: ^3.14.0
+dependencies:
+  archive: ^4.8.3
+  crypto: ^3.0.8
+  brotli: ^1.1.0
+  cryptography: ^2.9.0
+  json_schema: ^5.2.3
+  msgpack_dart: ^1.0.1

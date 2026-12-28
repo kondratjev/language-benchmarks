@@ -132,6 +132,7 @@ def compute_impls():
             ],
         ),
         ("cpp", [BIN / "cpp/bench_cpp", data]),
+        ("dart", [BIN / "dart-bench", data]),
     ]
 
 
@@ -301,6 +302,22 @@ def build(only_langs=None, rebuild=False):
             "-pthread",
         ]
     sh(cpp_args, cwd=ROOT)
+    if not only_langs or "dart" in only_langs:
+        if not shutil.which("dart"):
+            raise SystemExit("dart not found (use --docker for Dart)")
+        log("build: dart compute (AOT)")
+        sh(["dart", "pub", "get"], cwd=ROOT / "compute/dart")
+        sh(
+            [
+                "dart",
+                "compile",
+                "exe",
+                "bench.dart",
+                "-o",
+                str(BIN / "dart-bench"),
+            ],
+            cwd=ROOT / "compute/dart",
+        )
     log("build: done")
 
 
