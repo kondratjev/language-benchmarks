@@ -427,6 +427,37 @@
      "en": "<code>redis</code> (pool), <code>graphql_server2</code>, pure-Dart <code>argon2</code>/<code>bcrypt</code> (KDF isolate pool), hand-rolled HS256 JWT"
     }
    }
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "badgeName": "Ruby",
+   "color": "#CC342D",
+   "colorDark": "#FF6B60",
+   "runtimeVersion": "3.4.13",
+   "runtimeDesc": "sinatra + puma (2 workers) + pg + redis + graphql-ruby; micro: msgpack, openssl; bundle exec puma",
+   "dir": "ruby",
+   "dockerfile": "Dockerfile",
+   "microCmd": [
+    "ruby",
+    "--yjit",
+    "/app/bench.rb",
+    "/data/events.ndjson"
+   ],
+   "stack": {
+    "server": {
+     "ru": "<code>sinatra</code> + <code>puma</code>, 2 воркера",
+     "en": "<code>sinatra</code> + <code>puma</code>, 2 workers"
+    },
+    "db": {
+     "ru": "<code>pg</code> (пул 10×2)",
+     "en": "<code>pg</code> (pool 10x2)"
+    },
+    "misc": {
+     "ru": "<code>redis</code> (пул), <code>aws-sdk-s3</code>, <code>graphql-ruby</code>, <code>jwt</code>, <code>argon2</code>/<code>bcrypt</code> (семафор 8), <code>websocket-driver</code>, stdlib <code>csv</code>",
+     "en": "<code>redis</code> (pool), <code>aws-sdk-s3</code>, <code>graphql-ruby</code>, <code>jwt</code>, <code>argon2</code>/<code>bcrypt</code> (semaphore 8), <code>websocket-driver</code>, stdlib <code>csv</code>"
+    }
+   }
   }
  ]
 }

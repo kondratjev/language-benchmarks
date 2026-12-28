@@ -1,0 +1,172 @@
+GEM
+  remote: https://rubygems.org/
+  specs:
+    argon2 (2.3.3)
+      ffi (~> 1.15)
+      ffi-compiler (~> 1.0)
+    aws-eventstream (1.4.1)
+    aws-partitions (1.1327.0)
+    aws-sdk-core (3.278.1)
+      aws-eventstream (~> 1, >= 1.4.1)
+      aws-partitions (~> 1, >= 1.992.0)
+      aws-sigv4 (~> 1.9)
+      base64
+      bigdecimal
+      jmespath (~> 1, >= 1.6.1)
+      logger
+      rexml (~> 3.4, >= 3.4.2)
+    aws-sdk-kms (1.149.0)
+      aws-sdk-core (~> 3, >= 3.278.0)
+      aws-sigv4 (~> 1.5)
+    aws-sdk-s3 (1.250.0)
+      aws-sdk-core (~> 3, >= 3.278.0)
+      aws-sdk-kms (~> 1)
+      aws-sigv4 (~> 1.5)
+    aws-sigv4 (1.12.1)
+      aws-eventstream (~> 1, >= 1.0.2)
+    base64 (0.3.0)
+    bcrypt (3.1.22)
+    bigdecimal (4.1.4)
+    connection_pool (3.0.3)
+    csv (3.4.0)
+    ffi (1.17.4)
+    ffi (1.17.4-aarch64-linux-gnu)
+    ffi (1.17.4-aarch64-linux-musl)
+    ffi (1.17.4-arm-linux-gnu)
+    ffi (1.17.4-arm-linux-musl)
+    ffi (1.17.4-arm64-darwin)
+    ffi (1.17.4-x86-linux-gnu)
+    ffi (1.17.4-x86-linux-musl)
+    ffi (1.17.4-x86_64-darwin)
+    ffi (1.17.4-x86_64-linux-gnu)
+    ffi (1.17.4-x86_64-linux-musl)
+    ffi-compiler (1.4.3)
+      ffi (>= 1.15.5)
+      rake
+    fiber-storage (1.0.1)
+    google-protobuf (4.37.1)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-aarch64-linux-gnu)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-aarch64-linux-musl)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-arm64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86-linux-gnu)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86-linux-musl)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86_64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86_64-linux-gnu)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86_64-linux-musl)
+      rake (~> 13.3)
+    googleapis-common-protos-types (1.25.0)
+      google-protobuf (~> 4.26)
+    graphql (2.6.17)
+      base64
+      fiber-storage
+      logger
+    grpc (1.86.0)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    grpc (1.86.0-aarch64-linux-gnu)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    grpc (1.86.0-aarch64-linux-musl)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    grpc (1.86.0-arm64-darwin)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    grpc (1.86.0-x86-linux-gnu)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    grpc (1.86.0-x86-linux-musl)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    grpc (1.86.0-x86_64-darwin)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    grpc (1.86.0-x86_64-linux-gnu)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    grpc (1.86.0-x86_64-linux-musl)
+      google-protobuf (>= 3.25, < 5.0)
+      googleapis-common-protos-types (~> 1.0)
+    jmespath (1.7.0)
+    jwt (3.5.0)
+      base64
+    logger (1.7.0)
+    msgpack (1.8.8)
+    mustermann (3.1.1)
+    nio4r (2.8.1)
+    pg (1.7.1)
+    pg (1.7.1-aarch64-linux)
+    pg (1.7.1-aarch64-linux-musl)
+    pg (1.7.1-arm64-darwin)
+    pg (1.7.1-x86_64-darwin)
+    pg (1.7.1-x86_64-linux)
+    pg (1.7.1-x86_64-linux-musl)
+    puma (8.2.1)
+      nio4r (~> 2.0)
+    rack (3.2.9)
+    rack-protection (4.2.2)
+      base64 (>= 0.1.0)
+      logger (>= 1.6.0)
+      rack (>= 3.0.0, < 4)
+    rack-session (2.1.2)
+      base64 (>= 0.1.0)
+      rack (>= 3.0.0)
+    rake (13.4.2)
+    redis (6.1.1)
+      redis-client (= 0.31.0)
+    redis-client (0.31.0)
+      connection_pool
+    rexml (3.5.3)
+    sinatra (4.2.2)
+      logger (>= 1.6.0)
+      mustermann (~> 3.0)
+      rack (>= 3.0.0, < 4)
+      rack-protection (= 4.2.2)
+      rack-session (>= 2.0.0, < 3)
+      tilt (~> 2.0)
+    tilt (2.10.0)
+    websocket-driver (0.9.2)
+      base64
+      websocket-extensions (>= 0.2.0)
+    websocket-extensions (0.3.0)
+
+PLATFORMS
+  aarch64-linux-gnu
+  aarch64-linux-musl
+  arm-linux-gnu
+  arm-linux-musl
+  arm64-darwin
+  ruby
+  x86-linux-gnu
+  x86-linux-musl
+  x86_64-darwin
+  x86_64-linux
+  x86_64-linux-gnu
+  x86_64-linux-musl
+
+DEPENDENCIES
+  argon2
+  aws-sdk-s3
+  bcrypt
+  connection_pool
+  csv
+  graphql
+  grpc
+  jwt
+  msgpack
+  pg
+  puma
+  redis
+  sinatra
+  websocket-driver
+
+BUNDLED WITH
+   2.6.9

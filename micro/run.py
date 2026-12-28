@@ -133,6 +133,7 @@ def compute_impls():
         ),
         ("cpp", [BIN / "cpp/bench_cpp", data]),
         ("dart", [BIN / "dart-bench", data]),
+        ("ruby", ["ruby", "--yjit", ROOT / "compute/ruby/bench.rb", data]),
     ]
 
 
@@ -318,6 +319,11 @@ def build(only_langs=None, rebuild=False):
             ],
             cwd=ROOT / "compute/dart",
         )
+    if not only_langs or "ruby" in only_langs:
+        if not shutil.which("ruby"):
+            raise SystemExit("ruby not found (use --docker for Ruby)")
+        log("build: ruby compute")
+        sh(["bundle", "install", "--quiet"], cwd=ROOT / "compute/ruby")
     log("build: done")
 
 

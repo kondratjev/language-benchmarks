@@ -189,6 +189,25 @@ COPY --from=hyperfine /usr/local/bin/hyperfine /usr/local/bin/hyperfine
 WORKDIR /app
 ENTRYPOINT []
 
+FROM ruby:3.4-slim AS ruby-build
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential libbrotli-dev \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /src
+COPY compute/ruby/Gemfile compute/ruby/Gemfile.lock* ./
+RUN bundle install --jobs=4
+COPY compute/ruby/*.rb ./
+
+FROM ruby:3.4-slim AS ruby
+RUN apt-get update && apt-get install -y --no-install-recommends libbrotli1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=hyperfine /usr/local/bin/hyperfine /usr/local/bin/hyperfine
+WORKDIR /app
+COPY --from=ruby-build /usr/local/bundle /usr/local/bundle
+COPY --from=ruby-build /src /app
+COPY compute/ruby/Gemfile compute/ruby/Gemfile.lock* ./
+ENTRYPOINT []
+
 FROM dart:3.14.5 AS dart-build
 WORKDIR /src
 COPY compute/dart/pubspec.yaml compute/dart/pubspec.lock ./
