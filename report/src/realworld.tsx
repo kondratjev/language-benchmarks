@@ -1158,7 +1158,7 @@ export function buildRealworld(): [string, string, string] {
       rows.push(
         `<div class="srow" data-lang="${l}">` +
           `<span class="slang" style="color:${COLORS[l]}">${LANG_NAMES[l]}</span>` +
-          `<div class="srps"><div class="strack"><i style="width:${fmtFixed(Math.max(2.0, (100.0 * vals[l]) / mx), 1)}%;background:${COLORS[l]}"></i></div><b>${n(vals[l], rps_digits)}</b><span class="lat-hint" data-tip="${esc(lat_tip)}" data-tip-html="${esc(lat_tip_html)}" role="img" aria-label="${esc(lat_tip)}">⏱</span></div>` +
+          `<div class="srps"><div class="strack"><i style="width:${fmtFixed(Math.max(2.0, (100.0 * vals[l]) / mx), 1)}%;background:${COLORS[l]}"></i></div><span class="srps-n"><b>${n(vals[l], rps_digits)}</b><span class="lat-hint" data-tip="${esc(lat_tip)}" data-tip-html="${esc(lat_tip_html)}" role="img" aria-label="${esc(lat_tip)}">⏱</span></span></div>` +
           `<div class="smem"><span>${pk ? n(pk, 1) : "—"}${pk ? t("rw123") : ""}</span>${post_txt}</div>` +
           `<div class="scpu">${cpu_txt}</div>` +
           `</div>`,
@@ -1886,7 +1886,7 @@ export function buildRealworld(): [string, string, string] {
   <p class="lead">${cost_lead}</p>
   ${provider_table}
   ${micro_cost_html}
-  <p><button type="button" id="egressToggle" class="view-toggle" aria-pressed="false" data-on="${t("rw199")}" data-off="${t("rw200")}">${t("rw201")}</button> <span class="hint" id="egressMode" data-total="${t("rw202")}" data-compute="${t("rw203")}">${t("rw204")}</span></p>
+  <p><span class="view-switch" role="group" aria-label="${t("rw214")}"><button type="button" data-egress="total" aria-pressed="true">${t("rw199")}</button><button type="button" data-egress="compute" aria-pressed="false">${t("rw201")}</button></span></p>
   ${cost_tabs_html}
   <div class="prov-panels">${cost_tables_html}</div>
   <div class="notes-card">

@@ -28,7 +28,7 @@ export function fitLabelW(entries: ReadonlyArray<readonly unknown[]>, base = 62)
     const name = LANG_NAMES[key as string] ?? key;
     longest = Math.max(longest, cpLen(String(name)));
   }
-  return Math.max(base, Math.trunc(longest * 8.0) + 16);
+  return Math.max(base, Math.trunc(longest * 9.8) + 16);
 }
 
 export type HbarEntry = readonly [label: string, value: number | null, color: string, display?: string];
@@ -65,7 +65,7 @@ export function hbarChart(
   const rows = entries.length;
   const top = 10;
   const displays = entries.map((item) => (item.length > 3 ? (item[3] as string) : `${fmt(item[1])}${unit}`));
-  valueW = Math.max(valueW, Math.min(160, Math.trunc(Math.max(...displays.map(cpLen)) * 6.6) + 16));
+  valueW = Math.max(valueW, Math.min(176, Math.trunc(Math.max(...displays.map(cpLen)) * 8.8) + 16));
   labelW = fitLabelW(entries, labelW);
   const height = top + rows * rowH + 8;
   const plotW = width - labelW - valueW - 12;
@@ -111,7 +111,7 @@ export function hbarChart(
           const disp = langName(label);
           return (
             <g data-lang={esc(label)} data-rank={i}>
-              <text x={labelW - 8} y={y + 13} text-anchor="end" font-size="12" fill={labelCol} font-weight="700">
+              <text class="cl" x={labelW - 8} y={y + 13} text-anchor="end" font-size="12" fill={labelCol} font-weight="700">
                 {esc(disp)}
               </text>
               <rect x={labelW} y={y + 3} width={plotW} height={rowH - 8} rx="3" fill="var(--track)" />
@@ -122,7 +122,7 @@ export function hbarChart(
                 x={width - 8}
                 y={y + 13}
                 text-anchor="end"
-                font-size="11.5"
+                class="cv" font-size="11.5"
                 fill="var(--ink)"
                 font-weight="600"
                 font-variant-numeric="tabular-nums"
@@ -173,7 +173,7 @@ export function groupedLatencyChart(
         <h4>{esc(title)}</h4>
         <span class="chart-sub">{`${esc(subtitle)} · ${t("chart001")}`}</span>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} class="chart" role="img" aria-label={esc(title)}>
+      <svg viewBox={`0 0 ${width} ${height}`} class="chart glat" role="img" aria-label={esc(title)}>
         {rows.map((row, i) => {
           const [label, p50, p95, p99] = row;
           const vals = [p50, p95, p99];
@@ -182,7 +182,7 @@ export function groupedLatencyChart(
           const disp = langName(label);
           return (
             <g data-lang={esc(label)}>
-              <text x={labelW - 8} y={y0 + 24} text-anchor="end" font-size="12" fill={col} font-weight="700">
+              <text class="cl" x={labelW - 8} y={y0 + 24} text-anchor="end" font-size="12" fill={col} font-weight="700">
                 {esc(disp)}
               </text>
               {bars.map(([name, op], j) => {
@@ -204,7 +204,7 @@ export function groupedLatencyChart(
                       <title>{`${esc(disp)} ${name}: ${esc(fmt(val))} ms`}</title>
                     </rect>
                     <text
-                      x={width - 8}
+                      class="cv" x={width - 8}
                       y={y + 9}
                       text-anchor="end"
                       font-size="10.5"
@@ -251,7 +251,7 @@ export function stackedMemChart(
         <h4>{esc(title)}</h4>
         <span class="chart-sub">{esc(subtitle)}</span>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} class="chart" role="img" aria-label={esc(title)}>
+      <svg viewBox={`0 0 ${width} ${height}`} class="chart stkmem" role="img" aria-label={esc(title)}>
         {sorted.map((row, i) => {
           const [lang, idle, peak] = row;
           const y = top + i * rowH;
@@ -262,7 +262,7 @@ export function stackedMemChart(
           const deltaW = Math.max(0.0, (plotW * delta) / mx);
           return (
             <g data-lang={esc(lang)}>
-              <text x={labelW - 8} y={y + 14} text-anchor="end" font-size="12" fill={col} font-weight="700">
+              <text class="cl" x={labelW - 8} y={y + 14} text-anchor="end" font-size="12" fill={col} font-weight="700">
                 {esc(disp)}
               </text>
               <rect x={labelW} y={y + 4} width={plotW} height={rowH - 9} rx="2" fill="var(--track)" />
@@ -283,7 +283,7 @@ export function stackedMemChart(
                 </rect>
               ) : null}
               <text
-                x={width - 8}
+                class="cv" x={width - 8}
                 y={y + 14}
                 text-anchor="end"
                 font-size="10.5"
@@ -328,7 +328,7 @@ export function groupedPostChart(
         <h4>{esc(title)}</h4>
         <span class="chart-sub">{esc(subtitle)}</span>
       </div>
-      <svg viewBox={`0 0 ${width} ${height}`} class="chart" role="img" aria-label={esc(title)}>
+      <svg viewBox={`0 0 ${width} ${height}`} class="chart gpost" role="img" aria-label={esc(title)}>
         {sorted.map((row, i) => {
           const [lang, post, peak] = row;
           const vals = [peak, post];
@@ -338,7 +338,7 @@ export function groupedPostChart(
           const pct = peak > 0 ? (post / peak) * 100.0 : 0.0;
           return (
             <g data-lang={esc(lang)}>
-              <text x={labelW - 8} y={y0 + 18} text-anchor="end" font-size="12" fill={col} font-weight="700">
+              <text class="cl" x={labelW - 8} y={y0 + 18} text-anchor="end" font-size="12" fill={col} font-weight="700">
                 {esc(disp)}
               </text>
               {bars.map(([name, op], j) => {
@@ -363,7 +363,7 @@ export function groupedPostChart(
                 );
               })}
               <text
-                x={width - 10}
+                class="cv" x={width - 10}
                 y={y0 + 9}
                 text-anchor="end"
                 font-size="10.5"
@@ -398,7 +398,7 @@ export function compositeAxesChart(
   const labelW = 104;
   const valueW = 44;
   const plotW = width - labelW - valueW - 12;
-  const barH = 11;
+  const barH = 13;
   const groupH = 3 * barH + 2 * 3 + 14;
   const legendH = 22;
   const top = 8;
@@ -411,12 +411,12 @@ export function compositeAxesChart(
   const legendEls = legend.map((lab, li) => {
     const x0 = lxFloat ? floatRepr(lx) : String(lx);
     const x1 = lxFloat ? floatRepr(lx + 15) : String(lx + 15);
-    lx += 16 + cpLen(lab) * 6.5 + 20;
+    lx += 16 + cpLen(lab) * 8.8 + 20;
     lxFloat = true;
     return (
       <>
         <rect x={x0} y={top + 2} width="10" height="10" fill={axisColors[li]} />
-        <text x={x1} y={top + 12} font-size="11" fill="var(--ink)">
+        <text class="cl" x={x1} y={top + 12} font-size="11" fill="var(--ink)">
           {esc(lab)}
         </text>
       </>
@@ -429,7 +429,7 @@ export function compositeAxesChart(
         <h4>{esc(title)}</h4>
         <span class="chart-sub">{esc(subtitle)}</span>
       </div>
-      <svg class="chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={esc(title)}>
+      <svg class="chart comp" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={esc(title)}>
         {legendEls}
         {[0.0, 0.25, 0.5, 0.75, 1.0].map((gv) => {
           const gx = x(gv);
@@ -458,7 +458,7 @@ export function compositeAxesChart(
           return (
             <g data-lang={esc(lang)}>
               <text
-                x={labelW - 8}
+                class="cl" x={labelW - 8}
                 y={floatRepr(mid - 1)}
                 text-anchor="end"
                 font-size="12"
@@ -467,24 +467,19 @@ export function compositeAxesChart(
               >
                 {esc(disp)}
               </text>
-              <text x={labelW - 8} y={floatRepr(mid + 13)} text-anchor="end" font-size="10.5" fill="var(--muted)">
+              <text class="cs" x={labelW - 8} y={floatRepr(mid + 13)} text-anchor="end" font-size="10.5" fill="var(--muted)">
                 {n(comp, 2)}
               </text>
               {axes.map((v, j) => {
                 const by = gy + j * (barH + 3);
                 return (
-                  <>
-                    <rect
-                      x={labelW}
-                      y={by}
-                      width={fmtFixed(Math.max(1.5, x(v) - labelW), 1)}
-                      height={barH}
-                      fill={axisColors[j]}
-                    />
-                    <text x={floatRepr(x(v) + 5)} y={by + barH - 2} font-size="10.5" fill="var(--muted)">
-                      {n(v, 2)}
-                    </text>
-                  </>
+                  <rect
+                    x={labelW}
+                    y={by}
+                    width={fmtFixed(Math.max(1.5, x(v) - labelW), 1)}
+                    height={barH}
+                    fill={axisColors[j]}
+                  />
                 );
               })}
               <line
@@ -495,6 +490,14 @@ export function compositeAxesChart(
                 stroke="var(--ink)"
                 stroke-width="2"
               />
+              {axes.map((v, j) => {
+                const by = gy + j * (barH + 3);
+                return (
+                  <text class="cv" x={floatRepr(x(v) + 5)} y={by + barH - 2} font-size="10.5" fill="var(--muted)">
+                    {n(v, 2)}
+                  </text>
+                );
+              })}
             </g>
           );
         })}

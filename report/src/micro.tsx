@@ -248,7 +248,7 @@ export function buildMicro(): [body: string, date: string] {
         rowHtml.push(
           `<div class="srow" data-lang="${l}">` +
             `<span class="slang" style="color:${COLORS[l]}">${LANG_NAMES[l]}</span>` +
-            `<div class="srps"><div class="strack"><i style="width:${n(barW, 1)}%;background:${COLORS[l]}"></i></div><b>${n(v, digits)} ms</b><span class="lat-hint" data-tip="${esc(tip)}" data-tip-html="${esc(tipHtml)}" role="img" aria-label="${esc(tip)}">⏱</span></div>` +
+            `<div class="srps"><div class="strack"><i style="width:${n(barW, 1)}%;background:${COLORS[l]}"></i></div><span class="srps-n"><b>${n(v, digits)} ms</b><span class="lat-hint" data-tip="${esc(tip)}" data-tip-html="${esc(tipHtml)}" role="img" aria-label="${esc(tip)}">⏱</span></span></div>` +
             `<div class="smem"><span>${rss ? n(rss, 1) : "—"}${rss ? t("rw123") : ""}</span></div>` +
             `<div class="scpu">${cpuMs !== undefined && cpuCores !== undefined ? `<span>CPU ${n(cpuCores, 2)} c / ${n((cpuCores / 2) * 100, 0)}%</span><span class="cpu-ms">${n(cpuMs, cpuMs < 1 ? 4 : 2)} ms</span>` : cpuMs !== undefined ? `<span class="cpu-ms">${n(cpuMs, cpuMs < 1 ? 4 : 2)} ms</span>` : ""}</div>` +
             `</div>`,

@@ -191,6 +191,7 @@ details.fold h3:first-of-type { margin-top:18px; }
 .strack { flex:1; height:8px; border-radius:2px; background:var(--track); overflow:hidden; }
 .strack i { display:block; height:100%; border-radius:2px; }
 .srps b { min-width:58px; text-align:right; font-weight:700; }
+.srps-n { display:inline-flex; align-items:center; gap:6px; flex:0 0 auto; }
 .lat-hint { flex:0 0 auto; color:var(--muted); font-size:10px; line-height:1; cursor:help; border:1px solid var(--rule); border-radius:999px; padding:2px 5px; transition:color .12s ease,border-color .12s ease; }
 .lat-hint:hover { color:var(--teal); border-color:var(--teal); }
 .smem { display:flex; flex-direction:column; align-items:flex-end; gap:1px; color:var(--muted); white-space:nowrap; font-size:10.5px; line-height:1.25; }
@@ -204,9 +205,10 @@ body.lang-filtering svg [data-lang].lang-off { opacity:.08; }
 body.lang-filtering .srow[data-lang].lang-off { opacity:.22; }
 body.lang-filtering table [data-lang].lang-off { opacity:.22; }
 body.lang-filtering table [data-lang].lang-off { background-color:transparent !important; }
-.png-btn { font-family:var(--ui); font-size:10px; font-weight:700; letter-spacing:.04em; height:20px; display:inline-flex; align-items:center; justify-content:center; padding:0 7px; border-radius:3px;
+.png-btn { font-family:var(--ui); font-size:0; font-weight:700; letter-spacing:.04em; width:25px; height:25px; display:inline-flex; align-items:center; justify-content:center; padding:0; border-radius:3px;
   border:1px solid var(--rule-strong); background:var(--surface-2); color:var(--muted); cursor:pointer; flex:0 0 auto; box-sizing:border-box; line-height:1;
   transition:background-color .15s ease, color .15s ease, border-color .15s ease, transform .1s ease; }
+.png-btn::before { content:"↓"; font-size:12px; line-height:1; }
 .png-btn:active { transform:translateY(1px); }
 .png-btn:hover { color:var(--ink); border-color:var(--ink); }
 .lang-chip:focus-visible, .view-toggle:focus-visible, .png-btn:focus-visible, .toc a:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
@@ -289,13 +291,27 @@ html { scroll-behavior:smooth; scroll-padding-top:calc(var(--topbar-h, 48px) + 1
   .topbar { padding: 6px 14px; gap: 6px 10px; }
   .scen-head span { display: none; }
   .grid.two { grid-template-columns: 1fr; }
-  .chart-head { flex-wrap: wrap; gap: 2px 8px; }
-  .chart-head h4 { white-space: normal; min-width: 0; flex-shrink: 1; } .chart-head h4 .nobr { white-space: normal; }
-  .srow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "lang rps" "mem cpu"; row-gap: 2px; }
-  .slang { grid-area: lang; }
-  .srps { grid-area: rps; }
-  .smem { grid-area: mem; text-align: left; white-space: normal; }
-  .scpu { grid-area: cpu; align-items:flex-end; text-align: right; }
+  section { margin-top: 16px; }
+  .chart-head { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"t b" "s b"; gap:2px 10px; align-items:start; }
+  .chart-head h4 { grid-area:t; white-space:normal; min-width:0; font-size:15px; } .chart-head h4 .nobr { white-space: normal; }
+  .chart-sub { grid-area:s; text-align:left; font-size:12px; }
+  .chart-head .png-btn { grid-area:b; }
+  svg.chart text { font-size:13px; }
+  svg.chart text.cl, svg.chart text.cv { font-size:17px; transform:translateY(2px); }
+  svg.chart text.cs { font-size:15px; transform:translateY(1.5px); }
+  svg.chart.hbar text.cl, svg.chart.hbar text.cv { transform:translateY(2.5px); }
+  svg.chart.glat text.cl, svg.chart.gpost text.cl { transform:none; }
+  svg.chart.stkmem text.cl, svg.chart.stkmem text.cv { transform:translateY(4px); }
+  svg.chart.comp text.cl, svg.chart.comp text.cs { transform:translateY(3px); }
+  svg.chart.comp text.cv { transform:translateY(1.5px); }
+  .scen-head b { font-size:14px; }
+  .srow { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"lang val" "bar bar" "mem cpu"; row-gap:3px; font-size:12.5px; }
+  .slang { grid-area:lang; align-self:center; }
+  .srps { display:contents; }
+  .srps-n { grid-area:val; justify-self:end; }
+  .strack { grid-area:bar; height:11px; }
+  .smem { grid-area:mem; align-items:flex-start; justify-self:start; text-align:left; white-space:normal; font-size:11.5px; }
+  .scpu { grid-area:cpu; align-items:flex-end; justify-self:end; text-align:right; font-size:11.5px; }
 }
 @media (max-width: 600px) {
   header { padding: 20px 16px 16px; }

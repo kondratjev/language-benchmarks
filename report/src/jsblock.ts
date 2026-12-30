@@ -46,9 +46,33 @@ export function mainScript(v: MainScriptVars, pngJson: string, usdRate: string, 
     if (v) el.dataset.tip = v;
     el.removeAttribute("title");
   });
+  const textRect = (el) => {
+    try {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.textContent.trim()) {
+          const range = document.createRange();
+          range.selectNode(node);
+          const r = range.getBoundingClientRect();
+          if (r.width > 0) return r;
+        }
+      }
+    } catch (_) {}
+    return el.getBoundingClientRect();
+  };
   const placeTip = (x, y) => {
     const w = tip.offsetWidth;
     const h = tip.offsetHeight;
+    if (window.innerWidth <= 700 && tipEl) {
+      const r = textRect(tipEl);
+      let nx = r.left + r.width / 2 - w / 2;
+      let ny = r.top - h - 14;
+      if (ny < 8) ny = r.bottom + 14;
+      tip.style.left = Math.max(8, Math.min(nx, window.innerWidth - w - 8)) + "px";
+      tip.style.top = Math.max(8, Math.min(ny, window.innerHeight - h - 8)) + "px";
+      return;
+    }
     let px = x + 14;
     let py = y + 14;
     if (px + w > window.innerWidth - 8) px = x - w - 12;
@@ -779,15 +803,12 @@ export function mainScript(v: MainScriptVars, pngJson: string, usdRate: string, 
     try { localStorage.setItem(curKey, code); } catch {}
   }));
   applyCurrency(savedCur);
-  const egressBtn = document.getElementById("egressToggle");
-  if (egressBtn) egressBtn.addEventListener("click", () => {
-    egressMode = egressMode === "compute" ? "total" : "compute";
-    egressBtn.textContent = egressMode === "compute" ? egressBtn.dataset.on : egressBtn.dataset.off;
-    egressBtn.setAttribute("aria-pressed", String(egressMode === "compute"));
-    const modeEl = document.getElementById("egressMode");
-    if (modeEl) modeEl.textContent = egressMode === "compute" ? modeEl.dataset.compute : modeEl.dataset.total;
+  const egressBtns = Array.from(document.querySelectorAll("[data-egress]"));
+  egressBtns.forEach((b) => b.addEventListener("click", () => {
+    egressMode = b.dataset.egress;
+    egressBtns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     applyCurrency(curCode);
-  });
+  }));
   const spyLinks = Array.from(document.querySelectorAll(".toc a[href^='#']"));
   const spySections = spyLinks
     .map((a) => ({
